@@ -522,6 +522,27 @@ if (fs.existsSync(robotsPath)) {
   checkTrue("robots-sitemap-listed", /^sitemap:\s*https:\/\//im.test(robots))
 }
 
+// 15. Security surface: the webhook fails closed, the CSP is published, the
+// favicon is a real icon file, and the large generated documents carry the
+// shared validator so a poller is not billed the whole body again.
+const webhookSrc = fs.readFileSync(path.resolve(__dirname, "../app/api/github-refresh/route.ts"), "utf8")
+checkTrue("webhook-fails-closed", webhookSrc.includes("webhook_not_configured") && /if \(!secret\)/.test(webhookSrc))
+const nextConfigSrc = fs.readFileSync(path.resolve(__dirname, "../next.config.mjs"), "utf8")
+checkTrue("csp-published", nextConfigSrc.includes("Content-Security-Policy-Report-Only"))
+checkTrue("favicon-ico", fs.existsSync(path.resolve(__dirname, "../app/favicon.ico")))
+const middlewareSrc = fs.readFileSync(path.resolve(__dirname, "../middleware.ts"), "utf8")
+checkTrue(
+  "mirror-host-redirected",
+  middlewareSrc.includes('"modelregistry.vercel.app"') && middlewareSrc.includes("CANONICAL_HOST"),
+)
+checkTrue(
+  "env-example-documents-webhook-secret",
+  fs.readFileSync(path.resolve(__dirname, "../.env.example"), "utf8").includes("GITHUB_WEBHOOK_SECRET"),
+)
+for (const rel of ["app/api/v1/snapshot/route.ts", "app/llms.txt/route.ts", "app/llms-full.txt/route.ts"]) {
+  checkTrue(`validator:${rel}`, fs.readFileSync(path.resolve(__dirname, "..", rel), "utf8").includes("conditionalDocument"))
+}
+
 if (failures.length > 0) {
   console.error(`\n❌ Agent-readiness failed with ${failures.length} mismatch(es).`)
   process.exit(1)

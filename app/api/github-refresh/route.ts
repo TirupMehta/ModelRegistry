@@ -12,9 +12,9 @@
  * When GITHUB_WEBHOOK_SECRET is configured, the HMAC signature (sha256, per
  * the GitHub webhook spec) is verified with a timing-safe comparison and
  * unverified payloads are rejected outright. Without the secret the route
- * still only acts on payloads that name this exact repository, so a random
- * third party cannot trigger revalidations by POSTing junk; but treat the
- * unverified mode as availability-only, never a security boundary.
+ * refuses every request with 503 rather than acting on unverified input: an
+ * endpoint anyone can POST to is a free way to churn the cache and spend the
+ * request budget, so the unverified mode was removed.
  */
 
 import { createHmac, timingSafeEqual } from "crypto"
@@ -38,12 +38,25 @@ export async function POST(request: Request) {
   const event = request.headers.get("x-github-event") ?? "unknown"
 
   const secret = process.env.GITHUB_WEBHOOK_SECRET
-  if (secret) {
-    const received = request.headers.get("x-hub-signature-256")
-    const expected = `sha256=${createHmac("sha256", secret).update(body, "utf8").digest("hex")}`
-    if (!received || !signaturesMatch(received, expected)) {
-      return Response.json({ status: "error", code: "invalid_signature" }, { status: 403 })
-    }
+  if (!secret) {
+    // Fail closed. Without a secret there is nothing to verify, and an endpoint
+    // that accepts unsigned POSTs from anyone is a free way to churn the cache
+    // and spend the request budget. /open-source still revalidates on its own
+    // schedule; only the push-triggered early refresh stops until this is set.
+    return Response.json(
+      {
+        status: "error",
+        code: "webhook_not_configured",
+        hint: "Set GITHUB_WEBHOOK_SECRET in the project environment, and the same value on the GitHub webhook.",
+      },
+      { status: 503 },
+    )
+  }
+
+  const received = request.headers.get("x-hub-signature-256")
+  const expected = `sha256=${createHmac("sha256", secret).update(body, "utf8").digest("hex")}`
+  if (!received || !signaturesMatch(received, expected)) {
+    return Response.json({ status: "error", code: "invalid_signature" }, { status: 403 })
   }
 
   let payload: unknown

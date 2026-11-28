@@ -25,9 +25,28 @@ import { prefersMarkdown } from "@/lib/content-negotiation"
 const NON_PAGE_PREFIXES = ["/_next/", "/api/", "/ingest/"]
 const FILE_EXTENSION = /\.[a-z0-9]{1,8}$/i
 
+// One hostname serves the registry. The project's auto-assigned domain still
+// answers 200 for every page, so a crawler that finds it spends requests on a
+// second copy of the same records. mr.tirup.in already redirects at the domain
+// level; this closes the remaining public duplicate.
+const CANONICAL_HOST = "modelregistry.tirup.in"
+const MIRROR_HOSTS = new Set(["modelregistry.vercel.app"])
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const method = request.method.toUpperCase()
+
+  // The Host header, not nextUrl: behind a proxy the two can differ, and this
+  // rule must survive whichever one the platform fills in.
+  const host = ((request.headers.get("host") || request.nextUrl.hostname) ?? "").split(":")[0].toLowerCase()
+  if (MIRROR_HOSTS.has(host)) {
+    const target = new URL(request.url)
+    target.protocol = "https:"
+    target.hostname = CANONICAL_HOST
+    target.port = ""
+    if (target.pathname.length > 1) target.pathname = target.pathname.replace(/\/+$/, "")
+    return NextResponse.redirect(target, 308)
+  }
 
   // One URL per resource. `/ingest` never reaches middleware, so the proxy keeps
   // the trailing slashes its endpoints depend on.

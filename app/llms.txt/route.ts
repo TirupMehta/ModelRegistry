@@ -2,6 +2,7 @@ import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
 import { SITE_URL } from "@/lib/site"
+import { conditionalDocument } from "@/lib/http-cache"
 
 export const dynamic = "force-dynamic"
 
@@ -20,7 +21,7 @@ function link(label: string, url: string): string {
   return `[${label}](${url})`
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   let oldestVerificationDate: string | null = null
   for (const m of modelsData) {
     if (!oldestVerificationDate || m.lastVerifiedAt < oldestVerificationDate) {
@@ -189,10 +190,8 @@ An MLOps model registry (MLflow, SageMaker, Vertex AI) stores the artifacts a te
     }
   })
 
-  return new Response(text, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-    },
+  return conditionalDocument(request, text, {
+    contentType: "text/plain; charset=utf-8",
+    variant: "llms.txt",
   })
 }

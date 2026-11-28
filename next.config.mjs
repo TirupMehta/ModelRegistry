@@ -45,6 +45,31 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            // Report-only on purpose. The site is statically prerendered, so a
+            // nonce-based script policy would force every page to render per
+            // request and undo the request budget work. This policy blocks every
+            // injection vector that does not depend on a nonce (object, base,
+            // forms, unknown script and style hosts) and reports the rest, so it
+            // can be watched for a week before it is enforced by dropping the
+            // -Report-Only suffix.
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'none'",
+              "form-action 'self'",
+              "script-src 'self' 'unsafe-inline' https://*.vercel-scripts.com https://*.vercel-insights.com",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob:",
+              "font-src 'self' data:",
+              "connect-src 'self' https://*.vercel-insights.com https://*.vercel-scripts.com",
+              "manifest-src 'self'",
+              "worker-src 'self' blob:",
+              "upgrade-insecure-requests",
+            ].join("; "),
+          },
         ],
       },
       { source: "/api", headers: RATE_LIMIT_HEADERS },
