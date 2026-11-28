@@ -5,6 +5,7 @@ import {
   compareBenchmarks,
 } from "./benchmarks"
 import { isCurrent } from "./currency"
+import { independentFor } from "./independent"
 import { isUsdPriced } from "./utils"
 import { SITE_URL } from "./site"
 
@@ -203,6 +204,40 @@ export function comparisonPairs(models: ModelItem[]): { a: ModelItem; b: ModelIt
     }
   }
   return pairs
+}
+
+/**
+ * The comparisons the registry publishes for search: two recent flagships, each
+ * with an independent result. This is the set the sitemap lists, and the only
+ * set a comparison page allows itself to be indexed for.
+ *
+ * Everything else the picker's URL space can address stays reachable, but stays
+ * out of the index: 78 model ids enumerate into ~3,000 pairs, and a crawler that
+ * walks them costs one render per pair. On 2026-11-28 Meta's indexer alone
+ * rendered 488 of them.
+ */
+export function publishedComparisons(models: ModelItem[]): { a: ModelItem; b: ModelItem }[] {
+  const flagshipIds = new Set(
+    models
+      .filter((model) => model.isCompanyFlagship)
+      .slice()
+      .sort((x, y) => y.releaseDate.localeCompare(x.releaseDate))
+      .slice(0, 12)
+      .map((model) => model.id),
+  )
+
+  return comparisonPairs(models).filter(
+    ({ a, b }) =>
+      flagshipIds.has(a.id) &&
+      flagshipIds.has(b.id) &&
+      Boolean(independentFor(a.id)) &&
+      Boolean(independentFor(b.id)),
+  )
+}
+
+/** The slugs of {@link publishedComparisons}, for a metadata lookup. */
+export function publishedComparisonSlugs(models: ModelItem[]): Set<string> {
+  return new Set(publishedComparisons(models).map(({ a, b }) => compareSlug(a.id, b.id)))
 }
 
 /** Resolve a slug against the real pair set - never string-split a slug. */
