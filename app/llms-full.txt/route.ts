@@ -6,6 +6,7 @@ import { STANDING_VERSION } from "@/lib/standing"
 import { buildIndependentStanding } from "@/lib/independent"
 import { AGREEMENT_LABEL } from "@/lib/standing"
 import { splitLineup } from "@/lib/currency"
+import { conditionalDocument } from "@/lib/http-cache"
 
 export const dynamic = "force-dynamic"
 
@@ -16,7 +17,7 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const siteUrl = "https://modelregistry.tirup.in"
 
   let text = `# ModelRegistry: Exhaustive Frontier AI Model & Checkpoint Matrix
@@ -107,10 +108,8 @@ EXECUTIVE KNOWLEDGE SUMMARY (GEO GROUNDING)
     }
   })
 
-  return new Response(text, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-    },
+  return conditionalDocument(request, text, {
+    contentType: "text/plain; charset=utf-8",
+    variant: "llms-full.txt",
   })
 }

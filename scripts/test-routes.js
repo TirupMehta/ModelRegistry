@@ -886,6 +886,80 @@ async function main() {
     fail("api payload probe", e.message)
   }
 
+  // ---- caching contract for generated documents -------------------------
+  // The snapshot (~577 KB) and the llms files are polled by agents. Without a
+  // validator every poll is a full download from an account with a small
+  // monthly budget, so a 304 with no body is the contract.
+  for (const [path, minBytes] of [
+    ["/api/v1/snapshot", 100_000],
+    ["/llms.txt", 10_000],
+    ["/llms-full.txt", 50_000],
+  ]) {
+    try {
+      const first = await get(path)
+      const etag = first.res.headers.get("etag")
+      const body = Buffer.from(await first.res.arrayBuffer())
+      if (!etag) {
+        fail(`${path} etag`, "missing ETag")
+      } else if (body.byteLength < minBytes) {
+        fail(`${path} size`, `${body.byteLength}B, expected at least ${minBytes}B`)
+      } else {
+        const second = await get(path, { headers: { "if-none-match": etag } })
+        const revalidated = Buffer.from(await second.res.arrayBuffer())
+        if (second.res.status === 304 && revalidated.byteLength === 0) {
+          pass(`${path} revalidates with 304`, `${(body.byteLength / 1024).toFixed(0)}KB -> 0B`)
+        } else {
+          fail(`${path} revalidate`, `status ${second.res.status}, ${revalidated.byteLength}B`)
+        }
+      }
+    } catch (e) {
+      fail(`${path} cache contract`, e.message)
+    }
+  }
+
+  // ---- security surface --------------------------------------------------
+  try {
+    const { res } = await get("/")
+    const csp = res.headers.get("content-security-policy-report-only")
+    if (csp && csp.includes("frame-ancestors 'none'") && csp.includes("object-src 'none'")) {
+      pass("security headers: CSP report-only published")
+    } else {
+      fail("security headers: CSP", csp || "missing")
+    }
+  } catch (e) {
+    fail("security headers: CSP", e.message)
+  }
+
+  try {
+    const { res } = await get("/favicon.ico")
+    const bytes = Buffer.from(await res.arrayBuffer())
+    const isIco = bytes.length >= 6 && bytes[0] === 0 && bytes[1] === 0 && bytes[2] === 1 && bytes[3] === 0
+    if (res.status === 200 && isIco) pass("favicon.ico is a real icon", `${bytes.length}B`)
+    else fail("favicon.ico", `status ${res.status}, ico magic ${isIco}`)
+  } catch (e) {
+    fail("favicon.ico", e.message)
+  }
+
+  // Unsigned input must never trigger work. Unconfigured (CI) answers 503;
+  // a configured deployment answers 403 for a bad signature.
+  try {
+    const res = await fetch(`${BASE}/api/github-refresh`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-github-event": "push" },
+      body: JSON.stringify({ repository: { full_name: "TirupMehta/ModelRegistry" } }),
+    })
+    const body = await res.json().catch(() => ({}))
+    if (res.status === 503 && body.code === "webhook_not_configured") {
+      pass("webhook refuses unsigned input", "unconfigured -> 503")
+    } else if (res.status === 403 && body.code === "invalid_signature") {
+      pass("webhook refuses unsigned input", "bad signature -> 403")
+    } else {
+      fail("webhook unsigned input", `status ${res.status} ${body.code || ""}`)
+    }
+  } catch (e) {
+    fail("webhook unsigned input", e.message)
+  }
+
   console.log(`\n${checked - failures.length}/${checked} route checks passed.`)
   if (failures.length > 0) {
     console.error(`❌ Route tests failed: ${failures.join(", ")}`)

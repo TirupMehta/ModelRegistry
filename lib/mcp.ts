@@ -12,6 +12,7 @@ import { companies, type Company } from "@/data/companies"
 import { modelsData, type ModelItem } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { renderMarkdown } from "@/lib/markdown"
+import { SITE_URL } from "@/lib/site"
 
 export type McpToolResult = { text: string; isError: boolean }
 
@@ -636,8 +637,9 @@ export const RESOURCE_TEMPLATES = [
 export async function readResource(uri: string): Promise<{ contents: Array<{ uri: string; mimeType: string; text: string }> } | null> {
   if (uri === "modelregistry://llms.txt") {
     try {
-      const mod = (await import("@/app/llms.txt/route")) as { GET: () => Promise<Response> | Response }
-      const res = await mod.GET()
+      const mod = (await import("@/app/llms.txt/route")) as { GET: (request: Request) => Promise<Response> | Response }
+      // A synthetic request with no validators: this path always wants the body.
+      const res = await mod.GET(new Request(`${SITE_URL}/llms.txt`))
       const text = await res.text()
       if (text && text.length > 100) {
         return { contents: [{ uri, mimeType: "text/plain", text }] }

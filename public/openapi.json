@@ -552,7 +552,7 @@
         }
       },
       "TooManyRequests": {
-        "description": "The client is over the advisory rate budget, or the waitlist throttler tripped.",
+        "description": "The waitlist throttler tripped. Read endpoints publish an advisory budget and do not return 429 for it.",
         "headers": {
           "Retry-After": {
             "description": "Seconds to wait before retrying.",
