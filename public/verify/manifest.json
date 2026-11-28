@@ -1,9 +1,9 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.11.27-r6",
-  "revisedAt": "2026-11-27",
-  "generatedAt": "2026-11-27",
+  "datasetVersion": "2026.11.28",
+  "revisedAt": "2026-11-28",
+  "generatedAt": "2026-11-28",
   "recordCount": 78,
   "files": [
     {
@@ -38,8 +38,8 @@
     },
     {
       "path": "data/independent-benchmarks.ts",
-      "sha256": "bd39804d3e9658b3241014e9741a5095046d36f6cb245726e2b8353d2e7add73",
-      "bytes": 31111
+      "sha256": "28c891cc16490927aced625bc49e197d0f497dd829a5ea2dcddce6072fa2a597",
+      "bytes": 31117
     },
     {
       "path": "data/irt-anchors.ts",
@@ -83,8 +83,8 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "5611e67587e3942bb8ee57580182a89cef4208c44afcd2fc6bd8f385e26fb3c6",
-      "bytes": 410
+      "sha256": "f7129f21e35039fb6b37e3d536b37b8f61aaa1a632abda7339b9c73624fa9dde",
+      "bytes": 407
     }
   ],
   "canonicalDataset": {
@@ -94,10 +94,10 @@
   },
   "scores": {
     "methodVersion": "3.0.0",
-    "sha256": "57e46c0091ae12f5c70c4fb5049388ccb2d0a550f0946f9135895a8d59d33d85",
+    "sha256": "67c9a663bb53654433c0529f539a230ed1cbd9bfb26afd03804d09469ae45cfe",
     "bytes": 3348,
     "models": 30,
     "observations": 293
   },
-  "rootSha256": "1f452a54b88a0874f7cc6527eb87887baebbd1d0ab54ff8e18b85b3cb8fd5e70"
+  "rootSha256": "b189cd0b6dd77213150585c98206b1ec478fd07706202feab3d47cb36c9304e8"
 }
