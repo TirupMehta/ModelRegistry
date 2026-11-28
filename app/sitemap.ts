@@ -2,8 +2,7 @@ import { MetadataRoute } from "next";
 import { modelsData } from "@/data/models";
 import { companies } from "@/data/companies";
 import { datasetRevision } from "@/data/revision";
-import { comparisonPairs } from "@/lib/seo";
-import { independentFor } from "@/lib/independent";
+import { compareSlug, publishedComparisons } from "@/lib/seo";
 import { bestSlug, buildBestAnswers } from "@/lib/best";
 import { buildAlternatives, hasAlternatives } from "@/lib/alternatives";
 import { SITE_URL } from "@/lib/site";
@@ -233,28 +232,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   //    subdomain pushes Google toward "Discovered - currently not indexed".
   // Only the 12 newest flagships are paired: those are the comparisons people
   // actually search for, and a short list gets crawled where a long one stalls.
-  const topFlagshipIds = new Set(
-    modelsData
-      .filter((m) => m.isCompanyFlagship)
-      .slice()
-      .sort((x, y) => y.releaseDate.localeCompare(x.releaseDate))
-      .slice(0, 12)
-      .map((m) => m.id),
-  );
-  const compareRoutes: MetadataRoute.Sitemap = comparisonPairs(modelsData)
-    .filter(
-      ({ a, b }) =>
-        topFlagshipIds.has(a.id) &&
-        topFlagshipIds.has(b.id) &&
-        independentFor(a.id) &&
-        independentFor(b.id),
-    )
-    .map(({ a, b }) => ({
-      url: `${baseUrl}/compare/${[a.id, b.id].sort().join("-vs-")}`,
-      lastModified: revisedAt,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    }));
+  // The same rule is exported so a comparison page can tell whether it is one of
+  // these, and keep every other pairing out of the index.
+  const compareRoutes: MetadataRoute.Sitemap = publishedComparisons(modelsData).map(({ a, b }) => ({
+    url: `${baseUrl}/compare/${compareSlug(a.id, b.id)}`,
+    lastModified: revisedAt,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
 
   // 5a. Data stories: the pages most likely to be linked to and cited.
   const insightRoutes: MetadataRoute.Sitemap = [

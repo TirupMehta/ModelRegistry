@@ -14,6 +14,7 @@ import {
   compareHref,
   comparisonPairs,
   faqPage,
+  publishedComparisonSlugs,
   resolveComparison,
 } from "@/lib/seo"
 import { ArrowLeft, ArrowUpRight, Check, ChevronDown } from "lucide-react"
@@ -40,6 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  // Only the pairs the sitemap advertises are published for search. Any other
+  // pairing the URL space can address stays reachable but is kept out of the
+  // index: 78 model ids enumerate into ~3,000 pairs, and a crawler that walks
+  // them costs one render each. See publishedComparisons in lib/seo.
+  const published = publishedComparisonSlugs(modelsData)
+
   const { a, b } = pair
   const { summary } = buildComparison(a, b)
   const title = `${a.name} vs ${b.name}: context, price and benchmarks`
@@ -48,6 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    robots: published.has(slug) ? undefined : { index: false, follow: true },
     alternates: { canonical: `${SITE}/compare/${slug}` },
     openGraph: {
       title: `${a.name} vs ${b.name}`,

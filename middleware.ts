@@ -37,6 +37,22 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(target, 308)
   }
 
+  // Meta's indexer re-reads the site in bulk: on 2026-11-28 it rendered ~118
+  // pages 50-215 times in two hours and spent 70% of the day's edge requests on
+  // one crawl. robots.txt says the same thing, but a crawler that ignores it
+  // must not get a full JS render (and its beacons) each time, so the block is
+  // enforced here too. Link previews use facebookexternalhit, which is a
+  // different agent and keeps working.
+  if ((request.headers.get("user-agent") || "").toLowerCase().includes("meta-webindexer")) {
+    return new NextResponse("This crawler is not permitted. See /robots.txt.\n", {
+      status: 403,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=86400",
+      },
+    })
+  }
+
   // Read-only API: answer method misuse with the shared JSON error contract.
   if (pathname === "/api/v1" || pathname.startsWith("/api/v1/")) {
     if (method === "OPTIONS") {

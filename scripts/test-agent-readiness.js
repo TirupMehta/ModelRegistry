@@ -494,6 +494,34 @@ if (fs.existsSync(docsNavPath)) {
   checkTrue("docs-nav-label-type", docsNavSrc.includes("text-caption"), "REFERENCE label uses the caption size token")
 }
 
+// 14. Crawl policy. Content pages stay open to search and answer engines, but
+// machine endpoints and the crawler that re-rendered the site in bulk are kept
+// out. A regression here costs requests, not correctness, so it needs a guard.
+const robotsPath = path.resolve(__dirname, "../public/robots.txt")
+checkTrue("robots-exists", fs.existsSync(robotsPath))
+if (fs.existsSync(robotsPath)) {
+  const robots = fs.readFileSync(robotsPath, "utf8")
+  const lines = robots.split("\n").map((line) => line.trim())
+  const group = (agent) => {
+    const start = lines.findIndex((line) => line.toLowerCase() === `user-agent: ${agent}`)
+    if (start === -1) return null
+    const rules = []
+    for (const line of lines.slice(start + 1)) {
+      if (/^user-agent:/i.test(line)) break
+      if (line && !line.startsWith("#")) rules.push(line)
+    }
+    return rules
+  }
+  const everyone = group("*")
+  const metaIndexer = group("meta-webindexer")
+  checkTrue("robots-meta-webindexer-blocked", Boolean(metaIndexer) && metaIndexer.some((rule) => /^disallow:\s*\/$/i.test(rule)))
+  checkTrue("robots-api-not-crawled", Boolean(everyone) && everyone.some((rule) => /^disallow:\s*\/api\//i.test(rule)))
+  checkTrue("robots-data-not-crawled", Boolean(everyone) && everyone.some((rule) => /^disallow:\s*\/data\//i.test(rule)))
+  checkTrue("robots-model-pages-crawled", Boolean(everyone) && everyone.some((rule) => /^allow:\s*\/$/i.test(rule)))
+  checkTrue("robots-no-zero-crawl-delay", !/^crawl-delay:\s*0\s*$/im.test(robots))
+  checkTrue("robots-sitemap-listed", /^sitemap:\s*https:\/\//im.test(robots))
+}
+
 if (failures.length > 0) {
   console.error(`\n❌ Agent-readiness failed with ${failures.length} mismatch(es).`)
   process.exit(1)
