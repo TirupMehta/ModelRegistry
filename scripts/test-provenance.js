@@ -89,6 +89,11 @@ check(
 const sitemap = read("app/sitemap.ts")
 check("sitemap core routes use revision date", sitemap.includes("lastModified: revisedAt"))
 check("sitemap has no bare build-time lastmod", !/lastModified: now\b/.test(sitemap))
+// Prose pages change when the project changes, not when the data does. Giving
+// them the dataset revision taught a crawler that eleven static pages moved on
+// every data edit, which is how a sitemap gets its lastmod ignored.
+const proseBlock = sitemap.slice(sitemap.indexOf("const proseRoutes"), sitemap.indexOf("// 2. Canonical"))
+check("prose routes carry no lastModified", proseBlock.length > 0 && !proseBlock.includes("lastModified"))
 for (const p of ["methodology", "editorial-policy", "changelog", "flagships", "pricing", "context", "licenses", "modalities", "retired", "feed.json", "open-source"]) {
   check(`sitemap covers /${p}`, sitemap.includes(`/${p}`))
 }
