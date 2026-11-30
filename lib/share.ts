@@ -134,11 +134,21 @@ export function withShare(meta: Metadata, image: ShareImage, path?: string): Met
   const canonical = plain(meta.alternates?.canonical)
   const url = og.url ? String(og.url) : canonical ?? (path ? `${SITE_URL}${path}` : undefined)
   const src = ogImageUrl(image)
+  const type = (og as { type?: string }).type ?? "website"
+  // A page that calls itself an article must say who wrote it and when. These are living reference
+  // pages, so the date is the dataset revision (the same date their sitemap entries carry) and the
+  // author is the site itself, never an invented person.
+  const article =
+    type === "article"
+      ? { publishedTime: `${datasetRevision.revisedAt}T00:00:00Z`, authors: [SITE_NAME] }
+      : {}
   return {
     ...meta,
+    ...(type === "article" && !meta.authors ? { authors: [{ name: SITE_NAME }] } : {}),
     openGraph: {
       siteName: SITE_NAME,
       type: "website",
+      ...article,
       ...og,
       title,
       description,
