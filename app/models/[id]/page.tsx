@@ -6,6 +6,7 @@ import { companies } from "@/data/companies"
 import { resolveAlias } from "@/lib/canonical"
 import { resolveCompanyFallback } from "@/lib/model-fallback"
 import { modelSiblings, modelFolio } from "@/lib/registry"
+import { articleShareFields } from "@/lib/share"
 import { ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from "@/lib/entities"
 import { measuredProperties } from "@/lib/seo"
 import { buildAlternatives } from "@/lib/alternatives"
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://modelregistry.tirup.in/models/${model.id}`,
       siteName: "ModelRegistry",
       type: "article",
+      ...articleShareFields(),
       images: [
         {
           url: `https://modelregistry.tirup.in/api/og?model=${model.id}`,

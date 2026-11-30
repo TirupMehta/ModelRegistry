@@ -119,6 +119,17 @@ export function ogImageUrl(image: ShareImage): string {
 }
 
 /**
+ * Fields an og:type article page must carry: who published it and when. These
+ * are living reference pages, so the date is the dataset revision - the same
+ * date their sitemap entry carries - and the author is the site itself, never an
+ * invented person. Pages that build their own Open Graph block use this too, so
+ * the rule cannot drift between the two paths.
+ */
+export function articleShareFields(): { publishedTime: string; authors: string[] } {
+  return { publishedTime: `${datasetRevision.revisedAt}T00:00:00Z`, authors: [SITE_NAME] }
+}
+
+/**
  * Fill in the share preview of a page's metadata. Anything the page already
  * set (its own social title or description) is kept; the image and every
  * missing piece is added so Open Graph and Twitter always agree.
@@ -135,13 +146,7 @@ export function withShare(meta: Metadata, image: ShareImage, path?: string): Met
   const url = og.url ? String(og.url) : canonical ?? (path ? `${SITE_URL}${path}` : undefined)
   const src = ogImageUrl(image)
   const type = (og as { type?: string }).type ?? "website"
-  // A page that calls itself an article must say who wrote it and when. These are living reference
-  // pages, so the date is the dataset revision (the same date their sitemap entries carry) and the
-  // author is the site itself, never an invented person.
-  const article =
-    type === "article"
-      ? { publishedTime: `${datasetRevision.revisedAt}T00:00:00Z`, authors: [SITE_NAME] }
-      : {}
+  const article = type === "article" ? articleShareFields() : {}
   return {
     ...meta,
     ...(type === "article" && !meta.authors ? { authors: [{ name: SITE_NAME }] } : {}),

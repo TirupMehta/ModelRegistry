@@ -7,6 +7,7 @@ import { companies } from "@/data/companies"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { formatDate, safeJsonLd } from "@/lib/utils"
+import { articleShareFields } from "@/lib/share"
 import {
   SITE,
   breadcrumbList,
@@ -63,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE}/compare/${slug}`,
       siteName: "ModelRegistry",
       type: "article",
+      ...articleShareFields(),
       images: [
         {
           url: `${SITE}/api/og?a=${a.id}&b=${b.id}`,

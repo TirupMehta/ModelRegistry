@@ -6,6 +6,7 @@ import TextWithBlur from "@/components/text-with-blur"
 import { companies } from "@/data/companies"
 import { modelsData } from "@/data/models"
 import { formatDate, getRelativeTimeString, parseLocalDate, safeJsonLd } from "@/lib/utils"
+import { articleShareFields } from "@/lib/share"
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react"
 
 interface Props {
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE_URL}/companies/${lab.id}`,
       siteName: "ModelRegistry",
       type: "article",
+      ...articleShareFields(),
       images: [
         {
           url: `${SITE_URL}/api/og?lab=${lab.id}`,

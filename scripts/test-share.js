@@ -43,6 +43,20 @@ for (const rel of walk("app")) {
   check(`share-image ${rel}`, ok, "has metadata but no share image")
 }
 
+// 1b. A page that declares og:type article must say who published it and when.
+//     withShare adds both; a page with its own Open Graph block has to spread
+//     the shared fields, or the two paths drift apart.
+console.log("Article metadata")
+for (const rel of walk("app")) {
+  const src = read(rel)
+  if (!/type: "article"/.test(src)) continue
+  check(
+    `article metadata ${rel}`,
+    src.includes("withShare(") || src.includes("articleShareFields()"),
+    "og:type article without an author and published time",
+  )
+}
+
 // 2. Every page card a route asks for exists in lib/share.ts.
 console.log("Page cards")
 const share = read("lib/share.ts")
