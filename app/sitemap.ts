@@ -13,8 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const revisedAt = new Date(`${datasetRevision.revisedAt}T00:00:00Z`);
   const now = new Date();
 
-  // 1. Primary Hub Pages
-  const coreRoutes: MetadataRoute.Sitemap = [
+  // 1a. Primary hub pages. Every one of these renders the dataset (prices,
+  //     scores, licences, context), so the dataset revision is a truthful
+  //     last-modified date for them.
+  const dataRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: revisedAt,
@@ -46,12 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/trust`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/companies`,
       lastModified: revisedAt,
       changeFrequency: "daily",
@@ -65,72 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/open-source`,
-      lastModified: revisedAt,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/docs`,
-      lastModified: revisedAt,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/cli`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/methodology`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/verify`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/why`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: revisedAt,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: revisedAt,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/editorial-policy`,
-      lastModified: revisedAt,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/changelog`,
       lastModified: revisedAt,
       changeFrequency: "weekly",
       priority: 0.6,
@@ -171,7 +101,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.4,
     },
+    {
+      url: `${baseUrl}/changelog`,
+      lastModified: revisedAt,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
   ];
+
+  // 1b. Prose pages: method, policy and the project itself. Their words change
+  //     when the project changes, not when the dataset does, so they carry no
+  //     lastModified at all. Stamping them with the dataset revision told a
+  //     crawler that eleven static pages changed on every data edit, which is
+  //     how a sitemap teaches Google to discount lastmod for the whole file.
+  const proseRoutes: MetadataRoute.Sitemap = (
+    [
+      ["/trust", "monthly", 0.7],
+      ["/docs", "weekly", 0.7],
+      ["/cli", "monthly", 0.6],
+      ["/methodology", "monthly", 0.6],
+      ["/verify", "monthly", 0.5],
+      ["/about", "monthly", 0.7],
+      ["/why", "monthly", 0.3],
+      ["/contact", "monthly", 0.6],
+      ["/privacy", "yearly", 0.4],
+      ["/terms", "yearly", 0.4],
+      ["/editorial-policy", "monthly", 0.5],
+    ] as const
+  ).map(([path, changeFrequency, priority]) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency,
+    priority,
+  }));
 
   // 2. Canonical Dedicated Model Specification Pages (every tracked model)
   //    lastModified is the LATER of release and last source verification, not
@@ -264,7 +225,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  // 6. Alternatives pages ("X alternatives"): one per token-priced text model with at least three real options.
+  // 6. Alternatives pages ("X alternatives"): advertised for flagship models
+  //    with at least three real options. The rest of the route stays indexable
+  //    but unlisted - one page per model answers a real query, so it is not
+  //    noindexed the way the combinatorial /compare pairing is; it just is not
+  //    worth spending crawl on until the subdomain has any.
   const alternativeRoutes: MetadataRoute.Sitemap = modelsData
     .filter(
       (m) =>
@@ -288,7 +253,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // robots.txt, llms.txt, and the page footers.
 
   return [
-    ...coreRoutes,
+    ...dataRoutes,
+    ...proseRoutes,
     ...insightRoutes,
     ...bestRoutes,
     ...labRoutes,
