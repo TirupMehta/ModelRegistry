@@ -57,7 +57,7 @@ export const recordedPriceHistory: Record<string, RecordedPrice[]> = {
       currency: "USD",
       unit: "per_1m_tokens",
       sourceUrl: "https://aistudio.google.com/docs/pricing",
-      note: "Introductory price, ended 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
+      note: "Introductory rate through 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
     },
   ],
   "gemini-4-carbon": [
@@ -69,7 +69,7 @@ export const recordedPriceHistory: Record<string, RecordedPrice[]> = {
       currency: "USD",
       unit: "per_1m_tokens",
       sourceUrl: "https://aistudio.google.com/docs/pricing",
-      note: "Introductory price, ended 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
+      note: "Introductory rate through 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
     },
   ],
 }

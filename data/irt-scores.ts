@@ -299,9 +299,9 @@ export const IRT_SCORES: IrtModelScore[] = [
     ],
     "confidenceStatus": "Supported",
     "providerOnly": false,
-    "blendedCostUsd": 8,
+    "blendedCostUsd": 4,
     "isParetoOptimal": true,
-    "savingsVsTop": 0.5
+    "savingsVsTop": 0.75
   },
   {
     "slug": "gemini-4-neon",
@@ -322,7 +322,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "confidenceStatus": "Supported",
     "providerOnly": false,
     "blendedCostUsd": 6,
-    "isParetoOptimal": true,
+    "isParetoOptimal": false,
     "savingsVsTop": 0.625
   },
   {
@@ -388,7 +388,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "confidenceStatus": "Supported",
     "providerOnly": false,
     "blendedCostUsd": 4,
-    "isParetoOptimal": true,
+    "isParetoOptimal": false,
     "savingsVsTop": 0.75
   },
   {
@@ -497,9 +497,9 @@ export const IRT_SCORES: IrtModelScore[] = [
     ],
     "confidenceStatus": "Supported",
     "providerOnly": false,
-    "blendedCostUsd": 8,
+    "blendedCostUsd": 4,
     "isParetoOptimal": false,
-    "savingsVsTop": 0.5
+    "savingsVsTop": 0.75
   },
   {
     "slug": "kimi-k3-1-pro",

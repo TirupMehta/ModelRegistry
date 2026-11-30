@@ -1,7 +1,7 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.11.30-r2",
+  "datasetVersion": "2026.11.30-r3",
   "revisedAt": "2026-11-30",
   "generatedAt": "2026-11-30",
   "recordCount": 78,
@@ -23,8 +23,8 @@
     },
     {
       "path": "data/companies.ts",
-      "sha256": "8aba35e45e360e84e2cbee9cd8e00b0cc160820ac461560ff35b4898ba66747e",
-      "bytes": 12415
+      "sha256": "0ddab39a2de17fa281080f3e483b5cd21c15e62ecbb6ce1f16c4381bfbd4006e",
+      "bytes": 12399
     },
     {
       "path": "data/epoch-eci.ts",
@@ -48,8 +48,8 @@
     },
     {
       "path": "data/irt-scores.ts",
-      "sha256": "c6fdc6a9d72243d39d8dc5952b04548e23013156a64205f2020a2096aba8e725",
-      "bytes": 19280
+      "sha256": "45a901218b7d740492d9a967a50190b7f16a1abadacf66f842386d47be01c9bc",
+      "bytes": 19284
     },
     {
       "path": "data/leaderboard.ts",
@@ -68,12 +68,12 @@
     },
     {
       "path": "data/models.ts",
-      "sha256": "be8b1916f892f6fa77fe5a3841f0acc6e2d8e158d585b64edead455e2c52855f",
-      "bytes": 521355
+      "sha256": "8ced778eb88550c80a67557387d4014340348234b4722eb4859260e2f76beb57",
+      "bytes": 521199
     },
     {
       "path": "data/price-history.ts",
-      "sha256": "87740c0d10d684afdaeff59df9773e85a7fe90cb5044da4f12dc89df432b4f82",
+      "sha256": "467efc91a8eb472bd9d22e11639dd29f42ec1217f950008338cc1c90732d748d",
       "bytes": 3181
     },
     {
@@ -83,13 +83,13 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "8239eb23931f4d834a39403aaf9709036e414453646acdb560c29e12b06d2025",
+      "sha256": "015d73567c9c2f118ea223db150db01faf1e6d48624150d1ee69aa03c4a935a0",
       "bytes": 410
     }
   ],
   "canonicalDataset": {
-    "sha256": "229a93d5f605fafd61649d443a7ca31bb6a579b1ab9d4859df1671fb83662230",
-    "bytes": 494989,
+    "sha256": "89e062855c1879d2f071554f45643a19a02d27c94e07e4c6bb2eca33c4c6e7d9",
+    "bytes": 494833,
     "records": 78
   },
   "scores": {
@@ -99,5 +99,5 @@
     "models": 30,
     "observations": 293
   },
-  "rootSha256": "e752241a32fe77e55849761585bd215332052c2ee9a0806873d2d6f0818d290f"
+  "rootSha256": "9d92b6cc942a255fe060c16d2e3c130c1726b5171a6cdde226f9ef1c1e3b440f"
 }

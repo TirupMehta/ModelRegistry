@@ -43,7 +43,7 @@ export const companies: Record<string, Company> = {
     website: "https://deepmind.google",
     headquarters: "London, UK / Mountain View, CA",
     accentColor: "#4285f4",
-    description: "Creators of the Gemini 4 family: Gemini 4 Carbon, the strongest model with state-of-the-art cybersecurity at $4/$20 per 1M tokens (introductory $2/$10 ended Nov 30, 2026); Gemini 4 Argon for long-horizon engineering and 1M-token output, also $4/$20 from Dec 1, 2026; Gemini 4 Neon, the balanced middle tier shipped Nov 18 at $3/$15 with a 1M-token context; Gemini 4 Hydrogen, the fast execution tier shipped Nov 12 at $1.50/$7.50; plus Gemini Omni 1.2 Flash for native 15-second video with multi-turn edits.",
+    description: "Creators of the Gemini 4 family: Gemini 4 Carbon, the strongest model with state-of-the-art cybersecurity at $2/$10 per 1M tokens through Nov 30, 2026, then $4/$20; Gemini 4 Argon for long-horizon engineering and 1M-token output on the same schedule; Gemini 4 Neon, the balanced middle tier shipped Nov 18 at $3/$15 with a 1M-token context; Gemini 4 Hydrogen, the fast execution tier shipped Nov 12 at $1.50/$7.50; plus Gemini Omni 1.2 Flash for native 15-second video with multi-turn edits.",
     latestFlagship: "Gemini 4 Carbon",
     latestReasoning: "Gemini 4 Carbon / Gemini 4 Neon",
     openWeightsAdvocate: true,
