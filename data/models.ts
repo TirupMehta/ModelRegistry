@@ -12816,7 +12816,7 @@ export const modelsData: ModelItem[] = [
     highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 60 on Artificial Analysis Intelligence Index v5.0.1, with state-of-the-art cybersecurity; the introductory $2/$10 per 1M tokens (cached input at 95% off) ended Nov 30, 2026, and the list rate is $4/$20 from Dec 1, 2026.",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
-      terminalBench: "65.2% (AA)",
+      terminalBench: "65.2% (Terminal-Bench 4.0, AA)",
     },
     links: {
       announcement: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
@@ -12846,6 +12846,14 @@ export const modelsData: ModelItem[] = [
         title: "Gemini 4 Carbon announcement",
         accessedAt: "2026-11-19",
         sourceType: "announcement",
+        live: true,
+      },
+      {
+        url: "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+        publisher: "Artificial Analysis",
+        title: "Terminal-Bench 4.0 leaderboard: Gemini 4 Carbon (High) 65.2%",
+        accessedAt: "2026-11-30",
+        sourceType: "benchmark",
         live: true,
       },
     ],
@@ -12942,11 +12950,11 @@ export const modelsData: ModelItem[] = [
       ],
       benchmarks: [
         {
-          url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-          publisher: "Google DeepMind",
-          title: "Gemini 4 Carbon: Artificial Analysis comparison page: Terminal-Bench 4.0 65.2%",
-          accessedAt: "2026-11-19",
-          sourceType: "announcement",
+          url: "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+          publisher: "Artificial Analysis",
+          title: "Artificial Analysis: Terminal-Bench 4.0, Gemini 4 Carbon (High) 65.2%",
+          accessedAt: "2026-11-30",
+          sourceType: "benchmark",
           live: true,
         },
       ],
@@ -12959,6 +12967,13 @@ export const modelsData: ModelItem[] = [
         summary: "Introductory pricing ended. The $2/$10 per 1M token rate that applied through Nov 30, 2026 is replaced by the $4/$20 list rate Google's pricing page states for Dec 1, 2026; the introductory rate is kept in the price history.",
         sources: [
           "https://aistudio.google.com/docs/pricing",
+        ],
+      },
+      {
+        date: "2026-11-30",
+        summary: "Benchmark provenance fixed: the 65.2% Terminal-Bench figure is now labelled Terminal-Bench 4.0 and cited to Artificial Analysis's leaderboard, which publishes the score for Gemini 4 Carbon (High). The earlier citation pointed at the launch post, where the number does not appear.",
+        sources: [
+          "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
         ],
       },
       {
