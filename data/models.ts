@@ -1559,8 +1559,8 @@ export const modelsData: ModelItem[] = [
     parameters: "Undisclosed",
     openWeights: false,
     license: "Proprietary API",
-    pricing: { input: 2.0, output: 10.0 },
-    highlight: "Announced Sept 30, 2026; Gemini 4 Argon is Google DeepMind's model for long-horizon software engineering and enterprise knowledge work, with a 1,048,576-token context, an output limit raised to 1M tokens with long decode, and an introductory price of $2/$10 per 1M tokens that Google says rises to $4/$20 after the introductory period. Google reports 77.9% on DeepSWE v1.1 (lab-reported).",
+    pricing: { input: 4.0, output: 20.0 },
+    highlight: "Announced Sept 30, 2026; Gemini 4 Argon is Google DeepMind's model for long-horizon software engineering and enterprise knowledge work, with a 1,048,576-token context, an output limit raised to 1M tokens with long decode, and a list price of $4/$20 per 1M tokens from Dec 1, 2026, after the $2/$10 introductory rate that ran through Nov 30, 2026. Google reports 77.9% on DeepSWE v1.1 (lab-reported).",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
       sweBench: "77.9% (DeepSWE v1.1)",
@@ -1583,7 +1583,7 @@ export const modelsData: ModelItem[] = [
         url: "https://aistudio.google.com/docs/pricing",
         publisher: "Google DeepMind",
         title: "Gemini API pricing: Gemini 4 Argon",
-        accessedAt: "2026-11-19",
+        accessedAt: "2026-11-30",
         sourceType: "pricing",
         live: true,
       },
@@ -1651,8 +1651,8 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://aistudio.google.com/docs/pricing",
           publisher: "Google DeepMind",
-          title: "Gemini 4 Argon: $2 input / $10 output per 1M tokens through Nov 30, 2026, then $4 / $20",
-          accessedAt: "2026-11-19",
+          title: "Gemini 4 Argon: $4 input / $20 output per 1M tokens from Dec 1, 2026, after the $2/$10 introductory rate that ended Nov 30, 2026",
+          accessedAt: "2026-11-30",
           sourceType: "pricing",
           live: true,
         },
@@ -1698,9 +1698,16 @@ export const modelsData: ModelItem[] = [
         },
       ],
     },
-    lastVerifiedAt: "2026-11-19",
+    lastVerifiedAt: "2026-11-30",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-11-30",
+        summary: "Introductory pricing ended. The $2/$10 per 1M token rate that applied through Nov 30, 2026 is replaced by the $4/$20 list rate Google's pricing page states for Dec 1, 2026; the introductory rate is kept in the price history.",
+        sources: [
+          "https://aistudio.google.com/docs/pricing",
+        ],
+      },
       {
         date: "2026-11-19",
         summary: "Re-read against Google's model page, pricing page and launch post: output limit corrected to 65,536 tokens by default (1,048,576 with long decode; the record said 1,000,000), modalities now include audio and video, and the price rise to $4/$20 after the introductory period is stated.",
@@ -12805,8 +12812,8 @@ export const modelsData: ModelItem[] = [
     parameters: "Undisclosed",
     openWeights: false,
     license: "Proprietary API",
-    pricing: { input: 2.0, output: 10.0 },
-    highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 60 on Artificial Analysis Intelligence Index v5.0.1, with state-of-the-art cybersecurity; introductory $2/$10 per 1M tokens (cached 95% off), reverting to $4/$20 after Nov 30, 2026.",
+    pricing: { input: 4.0, output: 20.0 },
+    highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 60 on Artificial Analysis Intelligence Index v5.0.1, with state-of-the-art cybersecurity; the introductory $2/$10 per 1M tokens (cached input at 95% off) ended Nov 30, 2026, and the list rate is $4/$20 from Dec 1, 2026.",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
       terminalBench: "65.2% (AA)",
@@ -12829,7 +12836,7 @@ export const modelsData: ModelItem[] = [
         url: "https://aistudio.google.com/docs/pricing",
         publisher: "Google DeepMind",
         title: "Gemini API pricing: Gemini 4 Carbon",
-        accessedAt: "2026-11-19",
+        accessedAt: "2026-11-30",
         sourceType: "pricing",
         live: true,
       },
@@ -12897,8 +12904,8 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://aistudio.google.com/docs/pricing",
           publisher: "Google DeepMind",
-          title: "Gemini 4 Carbon: $2 input / $10 output per 1M tokens through Nov 30, 2026, then $4 / $20",
-          accessedAt: "2026-11-19",
+          title: "Gemini 4 Carbon: $4 input / $20 output per 1M tokens from Dec 1, 2026, after the $2/$10 introductory rate that ended Nov 30, 2026",
+          accessedAt: "2026-11-30",
           sourceType: "pricing",
           live: true,
         },
@@ -12944,9 +12951,16 @@ export const modelsData: ModelItem[] = [
         },
       ],
     },
-    lastVerifiedAt: "2026-11-19",
+    lastVerifiedAt: "2026-11-30",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-11-30",
+        summary: "Introductory pricing ended. The $2/$10 per 1M token rate that applied through Nov 30, 2026 is replaced by the $4/$20 list rate Google's pricing page states for Dec 1, 2026; the introductory rate is kept in the price history.",
+        sources: [
+          "https://aistudio.google.com/docs/pricing",
+        ],
+      },
       {
         date: "2026-11-19",
         summary: "Re-read against Google's model page and pricing page: context window 1,048,576 tokens and output 65,536 tokens (1,048,576 with long decode) are now recorded instead of Undisclosed, and modalities include audio and video.",

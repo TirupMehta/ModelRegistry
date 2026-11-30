@@ -44,4 +44,32 @@ export interface RecordedPrice {
 }
 
 /** Keyed by canonical slug, oldest first. */
-export const recordedPriceHistory: Record<string, RecordedPrice[]> = {}
+export const recordedPriceHistory: Record<string, RecordedPrice[]> = {
+  // Gemini 4 Argon and Carbon carried the same introductory rate on the same
+  // schedule. Cached at the observation date so the $2/$10 rate survives the
+  // switch to Google's list price on 2026-12-01.
+  "gemini-4-argon": [
+    {
+      observedAt: "2026-11-19",
+      effectiveDate: null,
+      input: 2,
+      output: 10,
+      currency: "USD",
+      unit: "per_1m_tokens",
+      sourceUrl: "https://aistudio.google.com/docs/pricing",
+      note: "Introductory price, ended 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
+    },
+  ],
+  "gemini-4-carbon": [
+    {
+      observedAt: "2026-11-19",
+      effectiveDate: null,
+      input: 2,
+      output: 10,
+      currency: "USD",
+      unit: "per_1m_tokens",
+      sourceUrl: "https://aistudio.google.com/docs/pricing",
+      note: "Introductory price, ended 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
+    },
+  ],
+}

@@ -25,7 +25,7 @@ export interface IrtMethod {
 export const IRT_METHOD: IrtMethod = {
   "version": "1.0.0",
   "name": "ModelRegistry IRT",
-  "asOf": "2026-11-27",
+  "asOf": "2026-11-30",
   "scale": {
     "mean": 50,
     "sd": 15
@@ -299,9 +299,9 @@ export const IRT_SCORES: IrtModelScore[] = [
     ],
     "confidenceStatus": "Supported",
     "providerOnly": false,
-    "blendedCostUsd": 4,
+    "blendedCostUsd": 8,
     "isParetoOptimal": true,
-    "savingsVsTop": 0.75
+    "savingsVsTop": 0.5
   },
   {
     "slug": "gemini-4-neon",
@@ -322,7 +322,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "confidenceStatus": "Supported",
     "providerOnly": false,
     "blendedCostUsd": 6,
-    "isParetoOptimal": false,
+    "isParetoOptimal": true,
     "savingsVsTop": 0.625
   },
   {
@@ -388,7 +388,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "confidenceStatus": "Supported",
     "providerOnly": false,
     "blendedCostUsd": 4,
-    "isParetoOptimal": false,
+    "isParetoOptimal": true,
     "savingsVsTop": 0.75
   },
   {
@@ -497,9 +497,9 @@ export const IRT_SCORES: IrtModelScore[] = [
     ],
     "confidenceStatus": "Supported",
     "providerOnly": false,
-    "blendedCostUsd": 4,
+    "blendedCostUsd": 8,
     "isParetoOptimal": false,
-    "savingsVsTop": 0.75
+    "savingsVsTop": 0.5
   },
   {
     "slug": "kimi-k3-1-pro",
