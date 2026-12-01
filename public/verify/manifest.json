@@ -1,9 +1,9 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.11.30-r3",
-  "revisedAt": "2026-11-30",
-  "generatedAt": "2026-11-30",
+  "datasetVersion": "2026.12.01",
+  "revisedAt": "2026-12-01",
+  "generatedAt": "2026-12-01",
   "recordCount": 78,
   "files": [
     {
@@ -48,8 +48,8 @@
     },
     {
       "path": "data/irt-scores.ts",
-      "sha256": "45a901218b7d740492d9a967a50190b7f16a1abadacf66f842386d47be01c9bc",
-      "bytes": 19284
+      "sha256": "c6fdc6a9d72243d39d8dc5952b04548e23013156a64205f2020a2096aba8e725",
+      "bytes": 19280
     },
     {
       "path": "data/leaderboard.ts",
@@ -68,8 +68,8 @@
     },
     {
       "path": "data/models.ts",
-      "sha256": "8ced778eb88550c80a67557387d4014340348234b4722eb4859260e2f76beb57",
-      "bytes": 521199
+      "sha256": "9ef4e978b0116906c739370c8c917e3a66fcff2f39841160a8b920220b90921c",
+      "bytes": 521885
     },
     {
       "path": "data/price-history.ts",
@@ -83,13 +83,13 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "015d73567c9c2f118ea223db150db01faf1e6d48624150d1ee69aa03c4a935a0",
-      "bytes": 410
+      "sha256": "68570cff1d8d52c8316963413c72e580152b493ee0f3199e273994a4e66a6ccc",
+      "bytes": 407
     }
   ],
   "canonicalDataset": {
-    "sha256": "89e062855c1879d2f071554f45643a19a02d27c94e07e4c6bb2eca33c4c6e7d9",
-    "bytes": 494833,
+    "sha256": "4ed9515ba3de80533aaf0a15ca185bb03a0c0ff05089a235220b001b0ea62b9d",
+    "bytes": 495399,
     "records": 78
   },
   "scores": {
@@ -99,5 +99,5 @@
     "models": 30,
     "observations": 293
   },
-  "rootSha256": "9d92b6cc942a255fe060c16d2e3c130c1726b5171a6cdde226f9ef1c1e3b440f"
+  "rootSha256": "456ce92c08adac55635d88d5cf629426813dc17ce585ff02b14b9d733881d344"
 }
