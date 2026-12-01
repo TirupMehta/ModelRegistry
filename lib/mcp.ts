@@ -29,6 +29,12 @@ export const SERVER_INFO = {
   name: "modelregistry",
   title: "ModelRegistry",
   version: "1.0.0",
+  // Declared explicitly so a client never falls back to a domain-level icon
+  // (the parent site's favicon). Same-origin, absolute URLs.
+  icons: [
+    { src: `${SITE_URL}/logo-blocks-512.png`, mimeType: "image/png", sizes: ["512x512"] },
+    { src: `${SITE_URL}/logo-blocks.svg`, mimeType: "image/svg+xml", sizes: ["any"] },
+  ],
 } as const
 
 export const SERVER_INSTRUCTIONS = `Open, source-linked registry of frontier AI model specifications.
