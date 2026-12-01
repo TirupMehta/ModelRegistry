@@ -15,6 +15,10 @@ export async function GET() {
       name: "modelregistry",
       title: "ModelRegistry",
       version: "1.0.0",
+      icons: [
+        { src: `${SITE_URL}/logo-blocks-512.png`, mimeType: "image/png", sizes: ["512x512"] },
+        { src: `${SITE_URL}/logo-blocks.svg`, mimeType: "image/svg+xml", sizes: ["any"] },
+      ],
       description:
         "Open, source-linked registry of frontier AI model specifications: context windows, parameters, pricing, modalities, license, release dates, and lab-reported benchmarks with per-field source citations.",
       endpoint: `${SITE_URL}/api/mcp`,
