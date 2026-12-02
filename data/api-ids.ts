@@ -38,6 +38,18 @@ export const providerApiIds: ProviderApiId[] = [
     "verifiedAt": "2026-11-27"
   },
   {
+    "modelId": "gemini-4-live",
+    "id": "gemini-4-live",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-live",
+    "verifiedAt": "2026-12-03"
+  },
+  {
+    "modelId": "gemini-4-live-translate",
+    "id": "gemini-4-live-translate",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-live-translate",
+    "verifiedAt": "2026-12-03"
+  },
+  {
     "modelId": "gemini-4-hydrogen",
     "id": "gemini-4-hydrogen",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",

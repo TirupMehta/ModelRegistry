@@ -572,6 +572,9 @@ const mediaExtras: Record<string, { label: string; value: string; note: string; 
   "gemini-3-8-live-extended-thinking": [
     { label: "AA speech-to-speech index", value: "82.6; arena Elo 966; speech reasoning 97.7%; task success 89.1%", note: "Printed as Gemini 3.8 Live Extended Thinking (High).", sourceUrl: AA_S2S },
   ],
+  "gemini-4-live": [
+    { label: "AA speech-to-speech index", value: "83.4; arena Elo 945; speech reasoning 98.3%; task success 90.7%", note: "Printed as Gemini 4 Live (High): conversational dynamics 94.5%, agentic performance 75.0%, time to first audio 0.39s and $4.15 per hour of input audio on the Big Bench Audio subset.", sourceUrl: AA_S2S },
+  ],
   "chatgpt-images-2-6": [
     { label: "AA text-to-image arena", value: "Sunburst Elo 1261 ±14, rank 1; Flare Elo 1227 ±12, rank 3 (2 to 4)", note: "Printed as GPT Image 2.6 Sunburst (max) and GPT Image 2.6 Flare (max).", sourceUrl: AA_T2I },
   ],
@@ -628,6 +631,7 @@ export interface NotEvaluatedRecord {
 
 const AA_MODEL_LIST = "https://artificialanalysis.ai/leaderboards/models"
 export const notEvaluatedRecords: NotEvaluatedRecord[] = [
+  { modelId: "gemini-4-live-translate", evaluator: "Artificial Analysis", checkedAt: "2026-12-03", names: ["Gemini 4 Live Translate"], checked: ["https://artificialanalysis.ai/models/gemini-4-live-translate", "https://artificialanalysis.ai/speech-translation", AA_S2S], note: "The evaluator has no page for it, its speech-translation path returns 404, and the speech-to-speech board lists Gemini 4 Live but not Live Translate, so the evaluator has published no result for it." },
   { modelId: "tencent-hy4-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Hy4 flash", "Tencent Hy4 flash"], checked: ["https://artificialanalysis.ai/models/hy4-flash", "https://artificialanalysis.ai/models/tencent-hy4-flash", AA_MODEL_LIST], note: "Both model-page slugs return 404 and the model list names only Hy4, so the evaluator has published no result for it." },
   { modelId: "mai-code-2", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["MAI Code 2", "Microsoft MAI Code 2"], checked: ["https://artificialanalysis.ai/models/mai-code-2", "https://artificialanalysis.ai/models/microsoft-mai-code-2", AA_MODEL_LIST], note: "No Artificial Analysis page exists for MAI Code 2 and the model list names no Microsoft MAI model, so the evaluator has published no result for it." },
   { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A. It carries only legacy evaluations (GPQA Diamond, HLE, CritPt, Terminal-Bench Hard, tau2-Bench, IFBench and AA-LCR), none of the nine v5.0.2 index tests." },
