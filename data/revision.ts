@@ -5,7 +5,7 @@
  * dataset's last real change, never as a build timestamp.
  */
 export const datasetRevision = {
-  datasetVersion: "2026.12.02-r8",
+  datasetVersion: "2026.12.02-r9",
   revisedAt: "2026-12-02",
-  contentHash: "7fa1057f6a55af5c",
+  contentHash: "d3e49bcc6da3776c",
 } as const

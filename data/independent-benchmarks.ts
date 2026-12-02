@@ -475,9 +475,9 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "tencent-hy4",
     evaluatedAs: "Tencent Hy4",
     sourceUrl: G_HY4,
-    values: { intelligenceIndex: 35, aaBriefcase: 1445, automationBench: 66, terminalBench41: 37.9, frontierCode: 31, omniscience: 5, gdpPdf: 22, hleDiamond: 33, critPt: 39, terminalBenchScience: 13 },
+    values: { intelligenceIndex: 35, aaBriefcase: 1445, automationBench: 65.6, terminalBench41: 37.9, frontierCode: 31.2, omniscience: 5, gdpPdf: 21.6, hleDiamond: 32.7, critPt: 39, terminalBenchScience: 12.9 },
     costPerTask: 1.03,
-    minutesPerTask: 13.2,
+    minutesPerTask: 13,
   },
   {
     modelId: "beam-1",
@@ -630,8 +630,8 @@ const AA_MODEL_LIST = "https://artificialanalysis.ai/leaderboards/models"
 export const notEvaluatedRecords: NotEvaluatedRecord[] = [
   { modelId: "tencent-hy4-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Hy4 flash", "Tencent Hy4 flash"], checked: ["https://artificialanalysis.ai/models/hy4-flash", "https://artificialanalysis.ai/models/tencent-hy4-flash", AA_MODEL_LIST], note: "Both model-page slugs return 404 and the model list names only Hy4, so the evaluator has published no result for it." },
   { modelId: "mai-code-2", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["MAI Code 2", "Microsoft MAI Code 2"], checked: ["https://artificialanalysis.ai/models/mai-code-2", "https://artificialanalysis.ai/models/microsoft-mai-code-2", AA_MODEL_LIST], note: "No Artificial Analysis page exists for MAI Code 2 and the model list names no Microsoft MAI model, so the evaluator has published no result for it." },
-  { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-11-23", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A." },
-  { modelId: "qwen-3-8-2-4t-a95b", evaluator: "Artificial Analysis", checkedAt: "2026-11-23", names: ["Qwen3.8 2.4T"], checked: ["https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"], note: "Its page lists the Intelligence Index as N/A, so no complete set of results exists." },
+  { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A. It carries only legacy evaluations (GPQA Diamond, HLE, CritPt, Terminal-Bench Hard, tau2-Bench, IFBench and AA-LCR), none of the nine v5.0.2 index tests." },
+  { modelId: "qwen-3-8-2-4t-a95b", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Qwen3.8 2.4T"], checked: ["https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"], note: "Its page lists the Intelligence Index as N/A and omits FrontierCode and Terminal-Bench-Science. Six of the registry's ten tests exist, below the seven-test floor, so no complete set of results exists." },
   { modelId: "mercury-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Mercury 3"], checked: ["https://artificialanalysis.ai/models/mercury-3", AA_MODEL_LIST], note: "There is no Mercury 3 page, and the model list shows only Mercury 2." },
   { modelId: "ripple-65b-preview", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Ripple"], checked: ["https://artificialanalysis.ai/models/ripple-65b-preview", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
   { modelId: "glimpse", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Glimpse"], checked: ["https://artificialanalysis.ai/models/glimpse", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },

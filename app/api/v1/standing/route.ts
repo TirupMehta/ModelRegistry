@@ -6,7 +6,7 @@ import { CONTESTED_SPREAD, CORROBORATED_SPREAD, MIN_TESTS_FOR_STANDING, MIN_TEST
 import { PRIOR_TESTS, SOFT_LIMIT } from "@/lib/meridian"
 import { meridianCalibration } from "@/data/meridian-calibration"
 import { INDEPENDENT_EVALUATOR, buildIndependentStanding } from "@/lib/independent"
-import { INDEPENDENT_BENCHMARKS, TEST_ACCESS_SOURCE } from "@/data/independent-benchmarks"
+import { INDEPENDENT_BENCHMARKS, TEST_ACCESS_SOURCE, ARENA_EVALUATOR } from "@/data/independent-benchmarks"
 import { EPOCH_EVALUATOR } from "@/data/epoch-eci"
 import { buildAgreement } from "@/lib/agreement"
 import { splitLineup } from "@/lib/currency"
@@ -54,6 +54,12 @@ export async function GET() {
       retrievedAt: INDEPENDENT_EVALUATOR.retrievedAt,
       method: INDEPENDENT_EVALUATOR.method,
       laboratoryReportedScoresIncluded: false,
+      arena: {
+        name: ARENA_EVALUATOR.name,
+        source: ARENA_EVALUATOR.url,
+        asOf: ARENA_EVALUATOR.asOf,
+        note: "Human-preference board, refreshed by hand because the site blocks automated reads. The date is the board's own.",
+      },
       testAccess: {
         source: TEST_ACCESS_SOURCE.url,
         checkedAt: TEST_ACCESS_SOURCE.checkedAt,

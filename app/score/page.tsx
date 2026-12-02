@@ -11,7 +11,7 @@ import {
   positionsFor,
 } from "@/lib/leaderboards"
 import { AGREEMENT_LABEL, CORROBORATED_SPREAD, CONTESTED_SPREAD, EVIDENCE_LABEL, HELD_OUT_LABEL, MIN_TESTS_FOR_STANDING, MIN_TESTS_PER_ACCESS, STANDING_VERSION, STRONG_EVIDENCE_SHARE, THIN_EVIDENCE_SHARE } from "@/lib/standing"
-import { TEST_ACCESS_SOURCE } from "@/data/independent-benchmarks"
+import { TEST_ACCESS_SOURCE, ARENA_EVALUATOR } from "@/data/independent-benchmarks"
 import { EPOCH_EVALUATOR } from "@/data/epoch-eci"
 import { buildAgreement } from "@/lib/agreement"
 import {
@@ -493,7 +493,8 @@ export default function ScorePage() {
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
           Nine of the ten tests in the standing were run by {INDEPENDENT_EVALUATOR.name} on the same
           tasks with the same harness for every model; the tenth is arena.ai&rsquo;s blind human-preference
-          Elo, a second evaluator and a different kind of measurement. Where a laboratory also published its own Terminal-Bench 4.1
+          Elo, a second evaluator and a different kind of measurement, from a board dated {ARENA_EVALUATOR.asOf}
+          (arena.ai blocks automated reads, so it is refreshed by hand). Where a laboratory also published its own Terminal-Bench 4.1
           figure, the gap is below. {gaps.length === 0
             ? "No laboratory has published a Terminal-Bench 4.1 figure yet: the figures on record still name 4.0, which uses a different verifier set, so no gap is claimed."
             : `${lowerCount} of ${gaps.length} independent results are lower than the laboratory figure, by ${Math.abs(Math.round(meanGap * 10) / 10)} points on average.`}

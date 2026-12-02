@@ -8,7 +8,7 @@ import { REPO_URL } from "@/lib/github"
 import { formatPrice, isUsdPriced, priceSymbol } from "@/lib/utils"
 import { CONTESTED_SPREAD, MIN_TESTS_FOR_STANDING, STANDING_VERSION } from "@/lib/standing"
 import { buildIndependentStanding } from "@/lib/independent"
-import { INDEPENDENT_BENCHMARKS } from "@/data/independent-benchmarks"
+import { INDEPENDENT_BENCHMARKS, ARENA_EVALUATOR } from "@/data/independent-benchmarks"
 import { buildAgreement } from "@/lib/agreement"
 import { LEADERBOARD_VERSION, MIN_COHORT_SIZE, leaderboardStats } from "@/lib/leaderboards"
 import { splitLineup } from "@/lib/currency"
@@ -1018,6 +1018,7 @@ spread means the tests tell different stories about the same model.
 
 - **Public tests against private tests.** The evaluator keeps ${privateCount} of its tests private and publishes ${publicCount}. Each model's gap (private-test average minus public-test average, in score points, with a 95% band) is on its page and in /api/v1/standing. ${beyondNoise === 0 ? "No model's gap is larger than its band." : `${beyondNoise} of ${heldCount} models have a gap larger than their band.`}
 - **A second evaluator.** Epoch AI's Epoch Capabilities Index (a different method on 50+ other benchmarks, never mixed into the score) covers ${agreement.covered} of ${agreement.rated} rated models. The two order them with a rank correlation of ${agreement.rho === null ? "n/a" : agreement.rho.toFixed(2)}, and ${agreement.pairs.same} of ${agreement.pairs.separable} pairs that both can tell apart are ordered the same way.
+- **Human preference.** arena.ai's blind Text Arena board is dated ${ARENA_EVALUATOR.asOf}; the site blocks automated reads, so it is refreshed by hand.
 
 ## Models measured on one test
 

@@ -139,8 +139,10 @@ for (const [url, records] of modelPages) {
   }
 }
 
-// Models the evaluator had no result for: read the pages again. A model page (/models/<slug>) that
-// now shows an Intelligence Index, or any other page that now names the model, means a result exists.
+// Models the evaluator had no result for: read the pages again. Only a model
+// page that now prints a numeric Intelligence Index is proof of a complete
+// result; a name on a leaderboard index is not, and a rendered "N/A" often has
+// markup between its characters, so the number is parsed, not pattern-matched.
 const nowEvaluated = []
 const stillAbsent = []
 for (const record of notEvaluatedRecords) {
@@ -148,14 +150,13 @@ for (const record of notEvaluatedRecords) {
   for (const url of record.checked) {
     try {
       const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html" }, redirect: "follow" })
-      if (/\/models\/[a-z0-9.-]+$/.test(url)) {
-        if (!res.ok) continue
-        const text = (await res.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
-        if (!/Intelligence\s+N\/A/i.test(text)) evaluated = true
-      } else if (res.ok) {
-        const text = (await res.text()).replace(/<[^>]+>/g, " ").toLowerCase()
-        if (record.names.some((name) => text.includes(name.toLowerCase()))) evaluated = true
-      }
+      if (!res.ok || !/\/models\/[a-z0-9.-]+$/.test(url)) continue
+      const parsed = parseModelVariants(await res.text())
+      const row = parsed?.rows.find((cells) =>
+        record.names.some((name) => matchesLabel(cells["Model Name"] ?? "", name)),
+      )
+      const value = String(row?.Intelligence ?? "").trim()
+      if (/^\d+(?:\.\d+)?$/.test(value)) evaluated = true
     } catch {
       // an unreachable page proves nothing: leave the record as it is
     }
