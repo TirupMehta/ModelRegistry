@@ -1,7 +1,7 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.02-r9",
+  "datasetVersion": "2026.12.02-r10",
   "revisedAt": "2026-12-02",
   "generatedAt": "2026-12-02",
   "recordCount": 79,
@@ -53,7 +53,7 @@
     },
     {
       "path": "data/leaderboard.ts",
-      "sha256": "eb0ba5d00ce2e47f0af71dc9cdbb126d9d0b0aeeb1dc5df0959ea15991c14fbf",
+      "sha256": "4a6028d79289dca40c01076d5b194d5a1d72e0d7c0272828abeefc4ce84b3439",
       "bytes": 2953
     },
     {
@@ -83,8 +83,8 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "64797894e950720dd19af2e2a0e9a04f2837b4ef9372c51abfe328a0c8fd218c",
-      "bytes": 410
+      "sha256": "969d97634ae795b8c3023962f38c26479eda9233c2c113cc25fc215b89af30bb",
+      "bytes": 411
     }
   ],
   "canonicalDataset": {
@@ -99,5 +99,5 @@
     "models": 31,
     "observations": 302
   },
-  "rootSha256": "b8fcad022fe2e93907b5a7574a21261628e4532e97aae130406edd2b297c63f5"
+  "rootSha256": "2ed1c486c666e0b8877ef98eb99f5c6fa38233d05f460ef0589c56f90af612f7"
 }

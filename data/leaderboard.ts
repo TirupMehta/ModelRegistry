@@ -40,14 +40,14 @@ export const leaderboardMethodology: Record<string, LeaderboardSectionMethodolog
   coding: {
     basis:
       "Highest scores on FrontierCode 2.0 among current models: real open-source repository tasks graded on whether a maintainer would merge the change, run independently by Artificial Analysis. Many are statistically tied; see the best-by-task page.",
-    evaluatedAt: "2026-11-19",
+    evaluatedAt: "2026-12-02",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'highest published score in this comparison'. Never 'best coding model'.",
   },
   value: {
     basis:
       "Models on the cost frontier: no other current model scores higher on the independent Intelligence Index for less cost per task. Cost counts the reasoning tokens a model spends.",
-    evaluatedAt: "2026-11-11",
+    evaluatedAt: "2026-12-02",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'on the cost frontier'. Never 'best value model'.",
   },
