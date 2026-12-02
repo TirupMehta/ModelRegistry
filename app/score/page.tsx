@@ -10,7 +10,7 @@ import {
   MIN_COHORT_SIZE,
   positionsFor,
 } from "@/lib/leaderboards"
-import { AGREEMENT_LABEL, CORROBORATED_SPREAD, CONTESTED_SPREAD, HELD_OUT_LABEL, MIN_TESTS_FOR_STANDING, MIN_TESTS_PER_ACCESS, STANDING_VERSION } from "@/lib/standing"
+import { AGREEMENT_LABEL, CORROBORATED_SPREAD, CONTESTED_SPREAD, EVIDENCE_LABEL, HELD_OUT_LABEL, MIN_TESTS_FOR_STANDING, MIN_TESTS_PER_ACCESS, STANDING_VERSION, STRONG_EVIDENCE_SHARE, THIN_EVIDENCE_SHARE } from "@/lib/standing"
 import { TEST_ACCESS_SOURCE } from "@/data/independent-benchmarks"
 import { EPOCH_EVALUATOR } from "@/data/epoch-eci"
 import { buildAgreement } from "@/lib/agreement"
@@ -95,6 +95,8 @@ export default function ScorePage() {
   const contested = standing.rows.filter((row) => row.agreement === "contested").length
   const unstable = standing.rows.filter((row) => row.auditable && !row.stable).length
   const unaudited = standing.rows.filter((row) => !row.auditable).length
+  const thinEvidence = standing.rows.filter((row) => row.evidence === "thin").length
+  const strongEvidence = standing.rows.filter((row) => row.evidence === "strong").length
 
   const faq = [
     {
@@ -112,6 +114,10 @@ export default function ScorePage() {
     {
       q: "Can a laboratory game this by publishing only the tests it wins?",
       a: `Only partly, and the page shows where. A model that reports one exam can hold a high position on that exam but cannot receive a cross-test standing. A model that reports several exams and only wins one gets its standing pulled toward the middle by the exams it did not win, and is labelled contested when the spread between its best and worst test exceeds ${CONTESTED_SPREAD} score points.`,
+    },
+    {
+      q: "How much evidence is behind a score?",
+      a: `Each row states how many of the ${standing.calibrationSupport.tests} calibrated tests the model reports, whether those tests agree, and an evidence reading. It is strong when at least ${STRONG_EVIDENCE_SHARE * 100}% of the tests are reported, no supporting test rests on a thin reference field, the tests are not contested and the row survives the leave-one-test-out audit. It is thin below ${THIN_EVIDENCE_SHARE * 100}% coverage or where a supporting test rests on a thin field, and moderate otherwise. Today ${strongEvidence} of ${standing.rated} rated models read strong.`,
     },
     {
       q: "Why are older models not on the board?",
@@ -240,6 +246,7 @@ export default function ScorePage() {
             <li>500 is the average of the reference models; every 100 points is one step of spread among them.</li>
             <li>The &plusmn; figure is the 95% band. Two models whose bands overlap are in the same tier, not ranked against each other.</li>
             <li>The spread is how far apart a model&rsquo;s own tests put it. A large spread means a compromise between tests, not a clear result.</li>
+            <li>The evidence reading combines test coverage, calibration depth, agreement and the leave-one-test-out audit. It is a reading, not a probability.</li>
             <li>The public-versus-private gap shows whether a model is stronger on tests whose answers it could have seen.</li>
           </ul>
         </div>
@@ -260,7 +267,7 @@ export default function ScorePage() {
           {[
             { value: `${standing.rated}`, label: "models rated across tests" },
             { value: `${disagreementPoints}`, label: "score points between tests" },
-            { value: `${standing.singleTest.length}`, label: "models on one test only" },
+            { value: `${strongEvidence}`, label: "rows with strong evidence" },
             { value: `${lineup.superseded.length}`, label: "superseded, not ranked here" },
           ].map((stat) => (
             <div
@@ -313,6 +320,11 @@ export default function ScorePage() {
                   <span className={`inline-flex items-center rounded border px-1.5 py-0.5 text-small font-sans ${AGREEMENT_CLASS[row.agreement]}`}>
                     {AGREEMENT_LABEL[row.agreement]}
                   </span>
+                  {row.evidence === "thin" && (
+                    <span className="inline-flex items-center rounded border border-amber-600/40 px-1.5 py-0.5 text-small font-sans text-amber-700 dark:text-amber-400 dark:border-amber-400/30">
+                      {EVIDENCE_LABEL.thin}
+                    </span>
+                  )}
                   {row.auditable && !row.stable && (
                     <span className="inline-flex items-center rounded border border-amber-600/40 px-1.5 py-0.5 text-small font-sans text-amber-700 dark:text-amber-400 dark:border-amber-400/30">
                       Test dependent
@@ -347,7 +359,15 @@ export default function ScorePage() {
           grouped into tiers: a row joins a tier unless it sits further below that tier&rsquo;s leader than
           the two error bands allow, so models in the same tier (T1, T2) are not ranked against each other. Rows inside a tier are listed by standing, which is not a claim that one is ahead. {contested} of {standing.rated} rated models have tests that disagree by more
           than {CONTESTED_SPREAD} points, and each is labelled contested rather than described as
-          strong.{unstable > 0 ? ` ${unstable} rows move more than two places when a single test is removed and are labelled test dependent.` : ""}{unaudited > 0 ? ` ${unaudited} rows report exactly two tests; removing either leaves no standing, so the leave-one-test-out audit cannot run on them and they are labelled not auditable rather than stable.` : ""}
+          strong.{unstable > 0 ? ` ${unstable} rows move more than two places when a single test is removed and are labelled test dependent.` : ""}{unaudited > 0 ? ` ${unaudited} rows report exactly two tests; removing either leaves no standing, so the leave-one-test-out audit cannot run on them and they are labelled not auditable rather than stable.` : ""}{thinEvidence > 0 ? ` ${thinEvidence} ${thinEvidence === 1 ? "row reports" : "rows report"} less than ${THIN_EVIDENCE_SHARE * 100}% of the calibrated tests, or rest on a test with a thin reference field, and ${thinEvidence === 1 ? "is" : "are"} labelled thin evidence rather than scored as if the coverage were complete.` : ""}
+        </p>
+
+        <p className="text-small font-sans text-fg-muted leading-6 max-w-2xl mb-12">
+          The frozen reference behind every score rests on {standing.calibrationSupport.tests} calibrated
+          tests, with a median of {standing.calibrationSupport.medianReadings} reference readings each and
+          a weakest field of {standing.calibrationSupport.weakestReadings}. No single reference model
+          defines a ruler: dropping any one of them moves a test&rsquo;s location by at most a quarter of
+          its scale.
         </p>
 
         {/* Public against private tests: the benchmark-tuning check */}
@@ -473,12 +493,12 @@ export default function ScorePage() {
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
           Nine of the ten tests in the standing were run by {INDEPENDENT_EVALUATOR.name} on the same
           tasks with the same harness for every model; the tenth is arena.ai&rsquo;s blind human-preference
-          Elo, a second evaluator and a different kind of measurement. Where a laboratory also published its own Terminal-Bench
-          figure, the gap is below. {lowerCount} of {gaps.length} independent results are lower than
-          the laboratory figure, by {Math.abs(Math.round(meanGap * 10) / 10)} points on average.
-          Rows marked &ldquo;version not stated&rdquo; are shown but are not like-for-like, because the
-          laboratory did not say which version it ran.
+          Elo, a second evaluator and a different kind of measurement. Where a laboratory also published its own Terminal-Bench 4.1
+          figure, the gap is below. {gaps.length === 0
+            ? "No laboratory has published a Terminal-Bench 4.1 figure yet: the figures on record still name 4.0, which uses a different verifier set, so no gap is claimed."
+            : `${lowerCount} of ${gaps.length} independent results are lower than the laboratory figure, by ${Math.abs(Math.round(meanGap * 10) / 10)} points on average.`}
         </p>
+        {gaps.length > 0 && (
         <div className="mb-12 overflow-x-auto">
           <table className="w-full text-left text-body font-sans">
             <thead>
@@ -496,9 +516,6 @@ export default function ScorePage() {
                     <Link href={`/models/${gap.model.id}`} className="font-medium text-black hover:text-accent-ink dark:text-white">
                       {gap.model.name}
                     </Link>
-                    {!gap.likeForLike && (
-                      <span className="ml-2 text-small text-fg-muted">version not stated</span>
-                    )}
                   </td>
                   <td className="py-2.5 pr-4 tabular-nums text-fg">{gap.lab.toFixed(1)}%</td>
                   <td className="py-2.5 pr-4 tabular-nums text-fg">{gap.independent.toFixed(1)}%</td>
@@ -511,6 +528,7 @@ export default function ScorePage() {
             </tbody>
           </table>
         </div>
+        )}
 
         {/* Cost of a point */}
         <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">

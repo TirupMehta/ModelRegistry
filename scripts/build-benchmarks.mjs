@@ -38,7 +38,7 @@ const CHECK = process.argv.includes("--check")
 
 /** The six Core Text domains, plus the two the registry keeps on separate boards. */
 const DOMAIN_BY_INDEPENDENT_KEY = {
-  terminalBench4: "agentic",
+  terminalBench41: "agentic",
   terminalBenchScience: "agentic",
   automationBench: "agentic",
   frontierCode: "coding",

@@ -6,7 +6,7 @@ export const ROW_KEYS = new Map([
   ["intelligence index", "intelligenceIndex"],
   ["aa-briefcase v1.1", "aaBriefcase"],
   ["automationbench-aa", "automationBench"],
-  ["terminal-bench 4.0", "terminalBench4"],
+  ["terminal-bench 4.1", "terminalBench41"],
   ["frontiercode-aa 2.0", "frontierCode"],
   ["frontiercode 2.0", "frontierCode"],
   ["aa-omniscience v1.1", "omniscience"],

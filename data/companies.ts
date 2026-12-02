@@ -282,4 +282,17 @@ export const companies: Record<string, Company> = {
     latestFlagship: "MAI Code 2",
     openWeightsAdvocate: false,
   },
+  amazon: {
+    id: "amazon",
+    name: "Amazon",
+    shortName: "Amazon",
+    website: "https://www.aboutamazon.com",
+    headquarters: "Seattle, WA",
+    accentColor: "#ff9900",
+    description:
+      "Amazon Frontier Model Research's Ergo, a 1.1T-parameter open-weight mixture-of-experts model (55B active) built for software engineering and agentic work, released December 1, 2026 with a 1M-token context at $1/$3 per 1M tokens on Amazon Bedrock and weights on Hugging Face.",
+    latestFlagship: "Amazon Ergo",
+    latestReasoning: "Amazon Ergo",
+    openWeightsAdvocate: true,
+  },
 }

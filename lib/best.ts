@@ -62,7 +62,7 @@ const QUESTION_FOR: Record<string, { question: string; use: string }> = {
     question: "Best AI model for software engineering",
     use: "changes to real open-source repositories that a maintainer would merge",
   },
-  terminalBench4: {
+  terminalBench41: {
     question: "Best AI model for agentic command-line work",
     use: "hard multi-step terminal tasks",
   },
@@ -101,7 +101,7 @@ const QUESTION_ORDER = [
   "intelligenceIndex",
   "arenaText",
   "frontierCode",
-  "terminalBench4",
+  "terminalBench41",
   "hleDiamond",
   "automationBench",
   "omniscience",
@@ -271,7 +271,7 @@ const BEST_SLUGS: Record<string, { slug: string; title: string }> = {
   "independent::intelligenceIndex": { slug: "overall", title: "Best AI model overall" },
   "independent::arenaText": { slug: "chat", title: "Best AI model for chat" },
   "independent::frontierCode": { slug: "coding", title: "Best AI model for coding" },
-  "independent::terminalBench4": { slug: "agents", title: "Best AI model for AI agents and terminal work" },
+  "independent::terminalBench41": { slug: "agents", title: "Best AI model for AI agents and terminal work" },
   "independent::hleDiamond": { slug: "reasoning", title: "Best AI model for hard reasoning questions" },
   "independent::critPt": { slug: "physics", title: "Best AI model for physics" },
   "independent::terminalBenchScience": { slug: "science", title: "Best AI model for scientific computing" },

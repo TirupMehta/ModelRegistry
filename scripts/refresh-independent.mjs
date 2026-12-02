@@ -61,7 +61,8 @@ for (const record of independentRecords) {
   // Comparison pages are the full suite. A model page only ever covers the
   // models whose comparison page the evaluator has withdrawn (retired models
   // still get benchmarked, but no longer take part in comparisons).
-  const bucket = record.sourceUrl.includes("/models/comparisons/")
+  // Any comparison page, including the /models/releases/comparisons/ form.
+  const bucket = record.sourceUrl.includes("/comparisons/")
     ? pages
     : /\/models\/[a-z0-9.-]+$/.test(record.sourceUrl)
       ? modelPages

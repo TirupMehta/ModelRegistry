@@ -34,7 +34,7 @@
  * and never scored as a guess.
  */
 
-export const MERIDIAN_VERSION = "3.0.0"
+export const MERIDIAN_VERSION = "4.0.0"
 
 /** Past this many standard deviations an individual test's z grows logarithmically. */
 export const SOFT_LIMIT = 2.5
@@ -126,8 +126,12 @@ export function standardError(tests: number, calibration: Calibration): number {
 }
 
 /** Two scores the evidence cannot tell apart: their gap is inside the combined 95% error. */
-export function separable(a: { meridian: number; se: number }, b: { meridian: number; se: number }): boolean {
-  return Math.abs(a.meridian - b.meridian) > Z95 * Math.sqrt(a.se * a.se + b.se * b.se)
+export function separable(
+  a: { meridian: number; se: number },
+  b: { meridian: number; se: number },
+  margin = 0,
+): boolean {
+  return Math.abs(a.meridian - b.meridian) > Z95 * Math.sqrt(a.se * a.se + b.se * b.se) + margin
 }
 
 /** Median of a non-empty list. */

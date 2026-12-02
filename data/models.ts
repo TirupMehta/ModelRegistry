@@ -4013,7 +4013,7 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 1.5, output: 4.5 },
-    highlight: "Released Nov 16, 2026 in Hangzhou as the flagship of the Qwen4 series: 2.4 trillion total parameters with 71B active per token, an extra 328B of N-gram embedding parameters, Gated DeltaNet layers paired with Qwen Sparse Attention, native image and video input, and a 1M-token context. Alibaba lists $1.50/$4.50 per 1M tokens in Singapore and $1.413/$4.24 in Beijing, with implicit cache hits at $0.075, and reports Work360 at 52.69 against Qwen3.8-Max's 47.74 at 58% lower cost per task. Artificial Analysis, running it on its own suite, records 43 on the Intelligence Index at $3.27 and 30.8 minutes per index task.",
+    highlight: "Released Nov 16, 2026 in Hangzhou as the flagship of the Qwen4 series: 2.4 trillion total parameters with 71B active per token, an extra 328B of N-gram embedding parameters, Gated DeltaNet layers paired with Qwen Sparse Attention, native image and video input, and a 1M-token context. Alibaba lists $1.50/$4.50 per 1M tokens in Singapore and $1.413/$4.24 in Beijing, with implicit cache hits at $0.075, and reports Work360 at 52.69 against Qwen3.8-Max's 47.74 at 58% lower cost per task. Artificial Analysis, running it on its own suite, records 43 on the Intelligence Index at $3.27 and 20.2 minutes per index task.",
     modalities: ["Text", "Vision", "Video"],
     benchmarks: {},
     links: {
@@ -4058,7 +4058,7 @@ export const modelsData: ModelItem[] = [
         accessedAt: "2026-11-19",
         sourceType: "benchmark",
         live: true,
-        note: "Independent evaluator, same harness. Qwen4 Max reads Intelligence Index 43, $3.27 and 30.8 minutes per index task. The page shows one Qwen4 Max column rather than reasoning variants.",
+        note: "Independent evaluator, same harness. Qwen4 Max reads Intelligence Index 43, $3.27 and 20.2 minutes per index task. The page shows one Qwen4 Max column rather than reasoning variants.",
       },
     ],
     fieldSources: {
@@ -4183,6 +4183,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-11-19",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-02",
+        summary: "Independent results refreshed to Intelligence Index v5.0.2: time per index task reads 20.2 minutes (was 30.8) at $3.27, and the index score stays 43.",
+        sources: [
+          "https://artificialanalysis.ai/models/qwen4-max",
+        ],
+      },
       {
         date: "2026-11-19",
         summary: "Re-read against Alibaba's Model Studio page, pricing page and both launch posts: 1M context (991,808 input), 131,072 output (262,144 in thinking mode), 2.4T total / 71B active plus 328B N-gram parameters, $1.50/$4.50 (Singapore) and the Work360 52.69 vs 47.74 figures all match.",
@@ -12820,10 +12827,10 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 4.0, output: 20.0 },
-    highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 60 on Artificial Analysis Intelligence Index v5.0.1, with state-of-the-art cybersecurity; $4/$20 per 1M tokens from Dec 1, 2026 (cached input $0.20; the introductory $2/$10 ended Nov 30, 2026).",
+    highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 60 on Artificial Analysis Intelligence Index v5.0.2, with state-of-the-art cybersecurity; $4/$20 per 1M tokens from Dec 1, 2026 (cached input $0.20; the introductory $2/$10 ended Nov 30, 2026).",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
-      terminalBench: "65.2% (Terminal-Bench 4.0, AA)",
+      terminalBench: "66.2% (Terminal-Bench 4.1, AA)",
     },
     links: {
       announcement: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
@@ -12959,7 +12966,7 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
           publisher: "Artificial Analysis",
-          title: "Artificial Analysis: Terminal-Bench 4.0, Gemini 4 Carbon (High) 65.2%",
+          title: "Artificial Analysis: Terminal-Bench 4.1, Gemini 4 Carbon (High) 66.2%",
           accessedAt: "2026-11-30",
           sourceType: "benchmark",
           live: true,
@@ -12969,6 +12976,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-12-01",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-02",
+        summary: "Independent results refreshed to Intelligence Index v5.0.2: Terminal-Bench 4.1 reads 66.2% (was 65.2% on 4.0) and the index stays 60. The lab benchmark field now cites the 4.1 independent reading.",
+        sources: [
+          "https://artificialanalysis.ai/models/gemini-4-carbon",
+        ],
+      },
       {
         date: "2026-12-01",
         summary: "Price now $4 input / $20 output per 1M tokens (cached input $0.20): the introductory $2/$10 ended Nov 30, 2026. Batch and Flex are now $2/$10, the former Standard rate.",
@@ -13252,7 +13266,7 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen",
           publisher: "Artificial Analysis",
-          title: "Artificial Analysis: Terminal-Bench 4.0 at 53.5% on the same harness the registry uses for other models",
+          title: "Artificial Analysis: Terminal-Bench 4.1 at 55.1% on the same harness the registry uses for other models",
           accessedAt: "2026-11-13",
           sourceType: "benchmark",
           live: true,
@@ -13267,7 +13281,7 @@ export const modelsData: ModelItem[] = [
           accessedAt: "2026-11-13",
           sourceType: "announcement",
           live: true,
-          note: "Hydrogen does not take the flagship role: Google positions Carbon and Argon as the frontier tier, and Artificial Analysis scores Carbon 59 and Hydrogen 54 on the same index.",
+          note: "Hydrogen does not take the flagship role: Google positions Carbon and Argon as the frontier tier, and Artificial Analysis scores Carbon 60 and Hydrogen 54 on the same index.",
         },
       ],
       isLatestCheckpoint: [
@@ -13295,6 +13309,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-11-13",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-02",
+        summary: "Independent results refreshed to Intelligence Index v5.0.2: Terminal-Bench 4.1 reads 55.1% (was 53.5% on 4.0) and the index stays 54.",
+        sources: [
+          "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+        ],
+      },
       {
         date: "2026-11-12",
         summary: "Initial registry entry. Generally available the same day in the Gemini API, AI Studio, the Gemini app, Google Search, Antigravity, Gemini for business and Sheets, with four thinking levels (low, medium, high default, xhigh) and a March 2026 knowledge cutoff. Takes the latest-checkpoint flag from Carbon. Not recorded as superseding Gemini 3.8 Flash: Google drops the Flash branding here, but 3.8 Flash is still served at $0.75/$3.75.",
@@ -13334,7 +13355,7 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 3.0, output: 15.0 },
-    highlight: "Released Nov 18, 2026 and available the same day in the Gemini API, Google AI Studio, Gemini for business, Google Antigravity and the Gemini app; Gemini 4 Neon is Google DeepMind's balanced middle tier, adapted from Gemini 4 Carbon, with a unified 1M-token context, flat pricing of $3/$15 per 1M tokens (cached input $0.15), four thinking levels and a March 2026 knowledge cutoff. It scores 61 on the Artificial Analysis Intelligence Index v5.0.1 at xhigh, ranks #1 on the Artificial Analysis Coding Agent Index at 58.6, and Google reports a 32% lower cost per task than Carbon at the default high level; Carbon keeps the flagship label for the hardest long-horizon work.",
+    highlight: "Released Nov 18, 2026 and available the same day in the Gemini API, Google AI Studio, Gemini for business, Google Antigravity and the Gemini app; Gemini 4 Neon is Google DeepMind's balanced middle tier, adapted from Gemini 4 Carbon, with a unified 1M-token context, flat pricing of $3/$15 per 1M tokens (cached input $0.15), four thinking levels and a March 2026 knowledge cutoff. It scores 62 on the Artificial Analysis Intelligence Index v5.0.2 at xhigh, ranks #1 on the Artificial Analysis Coding Agent Index at 58.6, and Google reports a 32% lower cost per task than Carbon at the default high level; Carbon keeps the flagship label for the hardest long-horizon work.",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
       terminalBench: "65.2% (Terminal-Bench 4.1, cheating-adjusted)",
@@ -13514,7 +13535,7 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon",
           publisher: "Artificial Analysis",
-          title: "Artificial Analysis: Terminal-Bench 4.0 at 63.6% and FrontierCode 2.0 at 44.4% on the same harness the registry uses for other models",
+          title: "Artificial Analysis: Terminal-Bench 4.1 at 65.2% and FrontierCode 2.0 at 44.4% on the same harness the registry uses for other models",
           accessedAt: "2026-11-19",
           sourceType: "benchmark",
           live: true,
@@ -13529,7 +13550,7 @@ export const modelsData: ModelItem[] = [
           accessedAt: "2026-11-19",
           sourceType: "model-card",
           live: true,
-          note: "Neon does not take the flagship label despite scoring 61 against Carbon's 60 on Intelligence Index v5.0.1: Google continues to sell Carbon as its most capable reasoning model and positions Neon as the balanced middle tier.",
+          note: "Neon does not take the flagship label despite scoring 62 against Carbon's 60 on Intelligence Index v5.0.2: Google continues to sell Carbon as its most capable reasoning model and positions Neon as the balanced middle tier.",
         },
         {
           url: "https://ai.google.dev/gemini-api/docs/pricing",
@@ -13555,6 +13576,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-11-19",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-02",
+        summary: "Independent results refreshed to Intelligence Index v5.0.2: the index reads 62 (was 61), Terminal-Bench 4.1 reads 65.2% (was 63.6% on 4.0), and time per task reads 23.4 minutes.",
+        sources: [
+          "https://artificialanalysis.ai/models/gemini-4-neon",
+        ],
+      },
       {
         date: "2026-11-18",
         summary: "Initial registry entry. Generally available the same day in the Gemini API, AI Studio, Gemini for business, Antigravity and the Gemini app, with four thinking levels (low, medium, high default, xhigh) and a March 2026 knowledge cutoff. Takes the latest-checkpoint flag from Hydrogen. Recorded as the balanced middle tier rather than the flagship: Google keeps Carbon for the hardest long-horizon work even though Neon scores 61 against Carbon's 60 on Artificial Analysis Intelligence Index v5.0.1.",
@@ -14296,6 +14324,209 @@ export const modelsData: ModelItem[] = [
         sources: [
           "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742",
           "https://artificialanalysis.ai/decision-models/microsoft-decision-1",
+        ],
+      },
+    ],
+  },
+  // ─────────────────────────── AMAZON ───────────────────────────
+  {
+    id: "amazon-ergo-1-0",
+    companyId: "amazon",
+    companyName: "Amazon",
+    name: "Amazon Ergo",
+    version: "1.0",
+    releaseDate: "2026-12-01",
+    isCompanyFlagship: true,
+    isLatestCheckpoint: true,
+    statusBadge: "Open-weight frontier",
+    category: "open-weights",
+    categoryLabel: "Open-Weight Agentic Frontier",
+    contextWindow: "1,048,576 tokens (1M)",
+    contextWindowTokens: 1048576,
+    maxOutputTokens: "131,072 tokens (128K)",
+    parameters: "1.1T total / 55B active MoE (256 routed experts, 8 active + 1 shared)",
+    openWeights: true,
+    license: "Amazon Ergo Open Weight License",
+    pricing: { input: 1.0, output: 3.0 },
+    highlight: "Released Dec 1, 2026; Amazon's frontier open-weight model for software engineering and agentic work: a 1.1T-parameter mixture-of-experts transformer with 55B active per token, a 256-routed-expert design (8 active plus one shared), a 1M-token context, 128K output and text-only input, always reasoning before it answers. It runs at more than 400 output tokens per second on Amazon Bedrock at $1/$3 per 1M tokens (cached input $0.03), with a limited-preview Turbo mode reaching 2,200 tokens per second, and the weights are published on Hugging Face under the Amazon Ergo Open Weight License. Amazon reports 74.2% on DeepSWE, 31.5% on FrontierSWE v2, 46.2% on Terminal-Bench 4.0 and 65.4% on its internal FMR-Bench AI SWE.",
+    modalities: ["Text", "Code"],
+    benchmarks: {
+      terminalBench: "46.2% (Terminal-Bench 4.0)",
+    },
+    links: {
+      announcement: "https://www.aboutamazon.com/amazon-ergo",
+      playground: "https://console.aws.amazon.com/bedrock/",
+      apiDocs: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      weights: "https://huggingface.co/Amazon-FMR/Ergo",
+    },
+    sources: [
+      {
+        url: "https://www.aboutamazon.com/amazon-ergo",
+        publisher: "Amazon",
+        title: "Introducing Amazon Ergo",
+        publishedAt: "2026-12-01",
+        accessedAt: "2026-12-02",
+        sourceType: "announcement",
+        live: true,
+      },
+      {
+        url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+        publisher: "Amazon Web Services",
+        title: "Amazon Ergo-1.0 model card: release, context, output, modalities, pricing and licence",
+        publishedAt: "2026-12-01",
+        accessedAt: "2026-12-02",
+        sourceType: "model-card",
+        live: true,
+      },
+      {
+        url: "https://aws.amazon.com/products/ergo/pricing/",
+        publisher: "Amazon Web Services",
+        title: "Amazon Ergo pricing: $1.00 input / $3.00 output and $0.03 cached input per 1M tokens",
+        accessedAt: "2026-12-02",
+        sourceType: "pricing",
+        live: true,
+      },
+      {
+        url: "https://huggingface.co/Amazon-FMR/Ergo",
+        publisher: "Amazon Frontier Model Research",
+        title: "Amazon Ergo open weights and model card",
+        publishedAt: "2026-12-01",
+        accessedAt: "2026-12-02",
+        sourceType: "weights",
+        live: true,
+      },
+      {
+        url: "https://artificialanalysis.ai/models/amazon-ergo",
+        publisher: "Artificial Analysis",
+        title: "Amazon Ergo: Intelligence Index, benchmark results, cost and time per task",
+        accessedAt: "2026-12-02",
+        sourceType: "benchmark",
+        live: true,
+      },
+      {
+        url: "https://aws.amazon.com/products/ergo/",
+        publisher: "Amazon Web Services",
+        title: "Amazon Ergo product page: specifications, speed and enterprise controls",
+        accessedAt: "2026-12-02",
+        sourceType: "announcement",
+        live: true,
+      },
+    ],
+    fieldSources: {
+      releaseDate: [
+        {
+          url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo-1.0 model card: launch date December 1, 2026",
+          publishedAt: "2026-12-01",
+          accessedAt: "2026-12-02",
+          sourceType: "model-card",
+          live: true,
+        },
+      ],
+      contextWindow: [
+        {
+          url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo-1.0 model card: 1M-token context window",
+          accessedAt: "2026-12-02",
+          sourceType: "model-card",
+          live: true,
+        },
+      ],
+      maxOutputTokens: [
+        {
+          url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo-1.0 model card: 128K maximum output tokens",
+          accessedAt: "2026-12-02",
+          sourceType: "model-card",
+          live: true,
+        },
+      ],
+      parameters: [
+        {
+          url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo-1.0 model card: 1.1 trillion total, 55 billion active parameters",
+          accessedAt: "2026-12-02",
+          sourceType: "model-card",
+          live: true,
+        },
+      ],
+      license: [
+        {
+          url: "https://huggingface.co/Amazon-FMR/Ergo",
+          publisher: "Amazon Frontier Model Research",
+          title: "Amazon Ergo model card: Amazon Ergo Open-Weight License",
+          accessedAt: "2026-12-02",
+          sourceType: "weights",
+          live: true,
+        },
+      ],
+      pricing: [
+        {
+          url: "https://aws.amazon.com/products/ergo/pricing/",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo pricing: $1.00 input / $3.00 output per 1M tokens",
+          accessedAt: "2026-12-02",
+          sourceType: "pricing",
+          live: true,
+        },
+      ],
+      modalities: [
+        {
+          url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo-1.0 model card: text input and text output",
+          accessedAt: "2026-12-02",
+          sourceType: "model-card",
+          live: true,
+        },
+      ],
+      benchmarks: [
+        {
+          url: "https://www.aboutamazon.com/amazon-ergo",
+          publisher: "Amazon",
+          title: "Introducing Amazon Ergo: 46.2% on Terminal-Bench 4.0",
+          publishedAt: "2026-12-01",
+          accessedAt: "2026-12-02",
+          sourceType: "announcement",
+          live: true,
+        },
+      ],
+      isCompanyFlagship: [
+        {
+          url: "https://aws.amazon.com/products/ergo/",
+          publisher: "Amazon Web Services",
+          title: "Amazon Ergo product page: the lab's frontier open-weight model",
+          accessedAt: "2026-12-02",
+          sourceType: "announcement",
+          live: true,
+        },
+      ],
+      isLatestCheckpoint: [
+        {
+          url: "https://www.aboutamazon.com/amazon-ergo",
+          publisher: "Amazon",
+          title: "Introducing Amazon Ergo, published December 1, 2026",
+          publishedAt: "2026-12-01",
+          accessedAt: "2026-12-02",
+          sourceType: "announcement",
+          live: true,
+        },
+      ],
+    },
+    lastVerifiedAt: "2026-12-02",
+    verificationStatus: "verified",
+    changeLog: [
+      {
+        date: "2026-12-02",
+        summary: "Initial registry entry: release date, 1M context, 128K output, 1.1T/55B parameters, text-only input, $1/$3 pricing and open weights read from Amazon's model card, pricing page and Hugging Face card; independent results read from Artificial Analysis.",
+        sources: [
+          "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "https://aws.amazon.com/products/ergo/pricing/",
+          "https://artificialanalysis.ai/models/amazon-ergo",
         ],
       },
     ],

@@ -931,7 +931,7 @@ function scoreDocument(): MarkdownDocument {
   const publicCount = INDEPENDENT_BENCHMARKS.filter((info) => info.access === "public").length
 
   const rated = table(
-    ["Tier", "Model", "Laboratory", "Score", "95% band", "Tests", "Spread", "Tests measured"],
+    ["Tier", "Model", "Laboratory", "Score", "95% band", "Tests", "Coverage", "Spread", "Evidence", "Tests measured"],
     standing.rows.map((row) => [
       `Tier ${row.tier}`,
       `[${row.model.name}](${SITE_URL}/models/${row.model.id})`,
@@ -939,7 +939,9 @@ function scoreDocument(): MarkdownDocument {
       String(row.standing),
       `${row.band[0]} to ${row.band[1]}`,
       String(row.cohorts),
+      `${Math.round(row.coverage.share * 100)}%`,
       `${Math.round(row.spread)} points`,
+      row.evidence,
       row.tests.join("; "),
     ])
   )
@@ -998,6 +1000,7 @@ successors.
 - Tests disagree by: ${disagreement} score points (pooled disagreement between a model's own tests; the 95% band is built from it)
 - Contested rows: ${contested} of ${standing.rated} have tests that disagree by more than ${CONTESTED_SPREAD} points
 - Cohorts behind the scores: ${tests}
+- Calibration support: ${standing.calibrationSupport.tests} calibrated tests, a median of ${standing.calibrationSupport.medianReadings} reference readings each, weakest ${standing.calibrationSupport.weakestReadings}
 - Dataset revision: ${datasetRevision.datasetVersion} (data revised ${REVISED_LABEL})
 
 Two rows whose gap is inside their combined 95% band are placed in the same tier:

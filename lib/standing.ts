@@ -5,6 +5,7 @@ import {
   MeridianInputError,
   Z95,
   composite,
+  median,
   separable,
   standardError,
   testZ,
@@ -59,6 +60,14 @@ export const CONTESTED_SPREAD = 300
 /** Places a model may move when one test is dropped before the row is flagged. */
 export const STABILITY_TOLERANCE = 2
 
+/**
+ * Points a tier boundary must clear the combined 95% error by. Published scores
+ * are whole numbers, so without this guard a rounded gap can appear inside the
+ * error even though the exact gap was outside it, and the page would claim a
+ * separation its own displayed numbers contradict.
+ */
+export const TIER_MARGIN = 1
+
 /** A calibration built on fewer readings than this is flagged as thinly based. */
 const WELL_CALIBRATED = 8
 
@@ -68,7 +77,32 @@ const SATURATION_GAP = 10
 /** Tests needed on each side (private and public) before a gap is computed at all. */
 export const MIN_TESTS_PER_ACCESS = 2
 
+/**
+ * Share of the evaluator's calibrated tests a model must report before its
+ * evidence is called strong. Ten tests are published; eight is the point where a
+ * missing test can no longer change the score by more than a few points.
+ */
+export const STRONG_EVIDENCE_SHARE = 0.8
+
+/** Below this share the evidence is thin whatever else is true. */
+export const THIN_EVIDENCE_SHARE = 0.7
+
 export type Agreement = "corroborated" | "mixed" | "contested"
+
+/**
+ * How much of the evidence base stands behind one row, as a reading for a
+ * person rather than a probability. It is a plain rule over things already
+ * published: how many calibrated tests the model reports, whether any of those
+ * tests rests on a thin reference calibration, whether the tests agree, and
+ * whether the leave-one-test-out audit leaves the row in place.
+ */
+export type EvidenceGrade = "strong" | "moderate" | "thin"
+
+export const EVIDENCE_LABEL: Record<EvidenceGrade, string> = {
+  strong: "Strong evidence",
+  moderate: "Moderate evidence",
+  thin: "Thin evidence",
+}
 
 export type Access = "private" | "public"
 
@@ -125,6 +159,35 @@ export interface StandingTestPoint {
   test: string
   /** This test alone on the Meridian scale: what the model would score if this were its only evidence. */
   points: number
+  /**
+   * Leave-one-test-out influence, in Meridian points: the score the model would
+   * receive without this test, minus the score it receives with it. Positive
+   * means the test drags the score down; negative means the test carries it.
+   */
+  influence: number
+}
+
+export interface StandingCoverage {
+  /** Tests behind this row. */
+  reported: number
+  /** Tests the frozen calibration covers (everything the score can use). */
+  available: number
+  /** reported / available, rounded to three places. */
+  share: number
+}
+
+export interface StandingCalibrationSupport {
+  /** The evaluator suite the constants were read for. */
+  suite: string
+  calibratedAt: string
+  /** Calibrated tests available to the score. */
+  tests: number
+  /** Median reference readings behind one test's constants. */
+  medianReadings: number
+  /** Fewest reference readings behind any calibrated test. */
+  weakestReadings: number
+  /** The test carrying those readings, or null when there are none. */
+  weakestTest: string | null
 }
 
 export interface StandingRow {
@@ -161,6 +224,10 @@ export interface StandingRow {
   unanimous: boolean
   /** Private-test versus public-test results, or null when either side has too few tests. */
   heldOut: HeldOutGap | null
+  /** How much of the calibrated test base this row reports. */
+  coverage: StandingCoverage
+  /** Reading of how much evidence stands behind the row. Never a probability. */
+  evidence: EvidenceGrade
 }
 
 export interface SingleTestRow {
@@ -206,6 +273,8 @@ export interface StandingResult {
   worstShift: number
   /** Mean number of cohorts per rated model. */
   meanCoverage: number
+  /** The frozen constants behind every score, described for a reader. */
+  calibrationSupport: StandingCalibrationSupport
   version: string
 }
 
@@ -237,6 +306,46 @@ function agreementOf(spread: number): Agreement {
   if (spread <= CORROBORATED_SPREAD) return "corroborated"
   if (spread <= CONTESTED_SPREAD) return "mixed"
   return "contested"
+}
+
+/** Whole points, with -0 normalised to 0 so a published value is never "-0". */
+function wholePoints(value: number): number {
+  const rounded = Math.round(value)
+  return rounded === 0 ? 0 : rounded
+}
+
+function evidenceOf(row: {
+  coverage: StandingCoverage
+  levelUncertain: boolean
+  spread: number
+  stable: boolean
+}): EvidenceGrade {
+  if (row.coverage.share < THIN_EVIDENCE_SHARE || row.levelUncertain) return "thin"
+  if (row.coverage.share >= STRONG_EVIDENCE_SHARE && row.spread <= CONTESTED_SPREAD && row.stable) return "strong"
+  return "moderate"
+}
+
+function calibrationSupportOf(calibration: Calibration): StandingCalibrationSupport {
+  const entries = Object.entries(calibration.tests)
+  if (entries.length === 0) {
+    return {
+      suite: calibration.suite,
+      calibratedAt: calibration.calibratedAt,
+      tests: 0,
+      medianReadings: 0,
+      weakestReadings: 0,
+      weakestTest: null,
+    }
+  }
+  const [weakestTest, weakest] = entries.reduce((low, current) => (current[1].n < low[1].n ? current : low))
+  return {
+    suite: calibration.suite,
+    calibratedAt: calibration.calibratedAt,
+    tests: entries.length,
+    medianReadings: median(entries.map(([, test]) => test.n)),
+    weakestReadings: weakest.n,
+    weakestTest,
+  }
 }
 
 const byScoreThenName = (a: { standing: number; model: ModelItem }, b: { standing: number; model: ModelItem }) =>
@@ -315,14 +424,22 @@ export function buildStanding(
 
   // ---- rated rows ------------------------------------------------------
   const sd = calibration.composite.sd
+  const availableTests = Object.keys(calibration.tests).length
   const pointsOf = (z: number) => toMeridian(z, { ...calibration, composite: { mean: 0, sd } })
   const eligible = drafts
     .filter((draft) => draft.zs.length >= MIN_TESTS_FOR_STANDING)
     .map((draft) => {
       const meridian = toMeridian(composite(draft.zs), calibration)
       const se = standardError(draft.zs.length, calibration)
-      const order = draft.zs.map((z, index) => ({ z, test: draft.tests[index] })).sort((a, b) => b.z - a.z || a.test.localeCompare(b.test))
+      const order = draft.zs
+        .map((z, index) => ({ z, test: draft.tests[index], index }))
+        .sort((a, b) => b.z - a.z || a.test.localeCompare(b.test))
       const spread = ((order[0].z - order[order.length - 1].z) / sd) * 100
+      const coverage: StandingCoverage = {
+        reported: draft.zs.length,
+        available: availableTests,
+        share: Math.round((draft.zs.length / availableTests) * 1000) / 1000,
+      }
       return {
         model: draft.model,
         meridian,
@@ -333,7 +450,16 @@ export function buildStanding(
         tier: 1,
         auditable: draft.zs.length > MIN_TESTS_FOR_STANDING,
         tests: order.map((item) => item.test),
-        perTest: order.map((item) => ({ test: item.test, points: Math.round(pointsOf(item.z)) })),
+        perTest: order.map((item) => {
+          // The score the same model would receive with this one test removed.
+          const without = draft.zs.filter((_, index) => index !== item.index)
+          const leaveOneOut = without.length > 0 ? toMeridian(composite(without), calibration) : meridian
+          return {
+            test: item.test,
+            points: Math.round(pointsOf(item.z)),
+            influence: wholePoints(leaveOneOut - meridian),
+          }
+        }),
         cohorts: draft.zs.length,
         spread: Math.round(spread),
         agreement: agreementOf(spread),
@@ -342,6 +468,8 @@ export function buildStanding(
         stable: true,
         unanimous: draft.unanimous,
         heldOut: heldOutGap(draft.zs, draft.access, calibration),
+        coverage,
+        evidence: "moderate" as EvidenceGrade,
         draft,
       }
     })
@@ -355,7 +483,7 @@ export function buildStanding(
   let leader = eligible[0]
   let tier = 1
   for (const row of eligible) {
-    if (leader && row !== leader && separable({ meridian: leader.meridian, se: leader.se }, { meridian: row.meridian, se: row.se })) {
+    if (leader && row !== leader && separable({ meridian: leader.meridian, se: leader.se }, { meridian: row.meridian, se: row.se }, TIER_MARGIN)) {
       tier += 1
       leader = row
     }
@@ -404,10 +532,18 @@ export function buildStanding(
 
   // The working fields (exact score, per-test z) are for ordering and auditing only.
   const rows: StandingRow[] = eligible.map((entry) => {
-    const row: Partial<typeof entry> = { ...entry }
-    delete row.meridian
-    delete row.draft
-    return row as StandingRow
+    const { meridian: _meridian, draft: _draft, ...rest } = entry
+    void _meridian
+    void _draft
+    return {
+      ...rest,
+      evidence: evidenceOf({
+        coverage: entry.coverage,
+        levelUncertain: entry.levelUncertain,
+        spread: entry.spread,
+        stable: entry.stable,
+      }),
+    }
   })
   const betweenTestSd = (calibration.noise / sd) * 100
 
@@ -423,6 +559,7 @@ export function buildStanding(
     betweenTestSd,
     worstShift: Math.max(0, ...rows.map((row) => row.maxShift)),
     meanCoverage: rows.length > 0 ? rows.reduce((sum, row) => sum + row.cohorts, 0) / rows.length : 0,
+    calibrationSupport: calibrationSupportOf(calibration),
     version: STANDING_VERSION,
   }
 }

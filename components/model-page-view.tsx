@@ -82,7 +82,7 @@ function BenchRow({ label, value, independent }: { label: string; value?: string
 }
 
 export default function ModelPageView({ model, siblings, folio, folioId, children, footer }: ModelPageViewProps) {
-  const independentTerminalBench = independentRecords.find((record) => record.modelId === model.id)?.values.terminalBench4
+  const independentTerminalBench = independentRecords.find((record) => record.modelId === model.id)?.values.terminalBench41
   const [copiedLink, setCopiedLink] = useState(false)
   const [copiedCode, setCopiedCode] = useState(false)
   const [isShareStudioOpen, setIsShareStudioOpen] = useState(false)
@@ -371,7 +371,7 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
                     </div>
                     {showIndependent && (
                       <p className="mt-2.5 text-small text-fg-muted">
-                        Independent runs by Artificial Analysis on Terminal-Bench 4.0.
+                        Independent runs by Artificial Analysis on Terminal-Bench 4.1.
                       </p>
                     )}
                   </div>

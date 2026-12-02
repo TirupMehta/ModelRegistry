@@ -322,7 +322,7 @@ export default function TrustPage() {
               verdict: "Refused",
               answer: `${pairs.length} cross-lab comparisons are published, and ${pairsWithSharedBenchmark} of them can show a benchmark both laboratories measured identically. The rest say so instead of ranking.`,
               details: [
-                "Terminal-Bench 4.0 is never compared with 2.1, and DeepSWE is never compared with SWE-bench Verified.",
+                "Terminal-Bench 4.1 is never compared with 4.0 or 2.1, and DeepSWE is never compared with SWE-bench Verified.",
                 "A benchmark with no stated version cannot join a leaderboard, because the version would be an assumption.",
                 `Leaderboards are per test and require at least ${MIN_COHORT_SIZE} models before a rank is published.`,
                 "What it cannot do: standardise how laboratories run a test they all claim to run.",

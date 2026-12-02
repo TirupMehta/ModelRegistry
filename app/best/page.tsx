@@ -33,7 +33,7 @@ const SHORT_LABEL: Record<string, string> = {
   intelligenceIndex: "Overall",
   arenaText: "Chat preference",
   frontierCode: "Coding",
-  terminalBench4: "Terminal work",
+  terminalBench41: "Terminal work",
   hleDiamond: "Expert questions",
   automationBench: "Business automation",
   omniscience: "Reliability",
@@ -52,7 +52,7 @@ export default function BestPage() {
   const TASK_NAME: Record<string, string> = {
     intelligenceIndex: "Anything (overall score)",
     frontierCode: "Writing and fixing code",
-    terminalBench4: "Agentic command-line work",
+    terminalBench41: "Agentic command-line work",
     hleDiamond: "Hard expert questions",
     automationBench: "Automating business workflows",
     omniscience: "Factual reliability",

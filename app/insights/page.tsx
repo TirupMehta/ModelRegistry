@@ -22,7 +22,9 @@ export default function InsightsPage() {
     {
       href: "/insights/lab-claims-vs-independent",
       title: "Do AI labs' benchmark claims hold up?",
-      line: `${claims.lowerCount} of ${claims.total} lab-reported Terminal-Bench scores are lower when run independently, by ${Math.abs(claims.meanGap)} points on average.`,
+      line: claims.total === 0
+        ? "Laboratory figures still name Terminal-Bench 4.0; the independent ruler is 4.1, so no like-for-like pair is published yet."
+        : `${claims.lowerCount} of ${claims.total} lab-reported Terminal-Bench scores are lower when run independently, by ${Math.abs(claims.meanGap)} points on average.`,
     },
     {
       href: "/insights/cost-of-intelligence",

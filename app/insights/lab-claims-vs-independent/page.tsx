@@ -11,8 +11,13 @@ import { Disclosure, PageHeader } from "@/components/ui"
 import { withShare } from "@/lib/share"
 
 const story = labClaimStory()
-const TITLE = `Do AI labs' benchmark claims hold up? ${story.lowerCount} of ${story.total} came in lower when run independently`
-const DESCRIPTION = `Lab-reported Terminal-Bench scores against the same test run independently by ${INDEPENDENT_EVALUATOR.name}: ${story.lowerCount} of ${story.total} are lower, ${Math.abs(story.meanGap)} points on average. Data and CSV included.`
+const EMPTY = story.total === 0
+const TITLE = EMPTY
+  ? "Do AI labs' benchmark claims hold up? No like-for-like Terminal-Bench 4.1 comparison yet"
+  : `Do AI labs' benchmark claims hold up? ${story.lowerCount} of ${story.total} came in lower when run independently`
+const DESCRIPTION = EMPTY
+  ? `Laboratory figures on record still name Terminal-Bench 4.0, while ${INDEPENDENT_EVALUATOR.name} now runs 4.1. Two verifier versions are not comparable, so the registry publishes no pair until a laboratory reports 4.1.`
+  : `Lab-reported Terminal-Bench scores against the same test run independently by ${INDEPENDENT_EVALUATOR.name}: ${story.lowerCount} of ${story.total} are lower, ${Math.abs(story.meanGap)} points on average. Data and CSV included.`
 
 export const metadata: Metadata = withShare({
   title: TITLE,
@@ -24,7 +29,9 @@ export const metadata: Metadata = withShare({
 
 export default function LabClaimsPage() {
   const url = `${SITE}/insights/lab-claims-vs-independent`
-  const lead = `${story.lowerCount} of ${story.total} laboratory-reported Terminal-Bench scores are lower when ${INDEPENDENT_EVALUATOR.name} runs the test on the same tasks, by ${Math.abs(story.meanGap)} points on average${story.worst ? `; the largest gap is ${Math.abs(story.worst.gap)} points for ${story.worst.model.name}` : ""}. Counting only the ${story.sameVersion.total} labs that state the same version (4.0), ${story.sameVersion.lowerCount} of ${story.sameVersion.total} are lower. The sample is small, so treat it as a pattern to watch, not a verdict.`
+  const lead = EMPTY
+    ? `No laboratory has published a Terminal-Bench 4.1 figure yet. The laboratory figures on record name 4.0, and Artificial Analysis now scores 4.1 with updated task verifiers, so the two are different tests. This page publishes a pair only when the laboratory and the independent run name the same version; today there is no such pair.`
+    : `${story.lowerCount} of ${story.total} laboratory-reported Terminal-Bench scores are lower when ${INDEPENDENT_EVALUATOR.name} runs the test on the same tasks, by ${Math.abs(story.meanGap)} points on average${story.worst ? `; the largest gap is ${Math.abs(story.worst.gap)} points for ${story.worst.model.name}` : ""}. The sample is small, so treat it as a pattern to watch, not a verdict.`
   const faq = [
     { q: "Do AI labs overstate their benchmark scores?", a: lead },
     {
@@ -95,13 +102,21 @@ export default function LabClaimsPage() {
         />
         <p id="answer" className="mb-8 max-w-2xl text-title leading-7 text-fg-strong">{lead}</p>
 
-        <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="tile p-4"><div className="text-small text-fg-muted">Lower when run independently</div><div className="mt-1 text-heading font-semibold tabular-nums text-fg-strong">{story.lowerCount} of {story.total}</div></div>
-          <div className="tile p-4"><div className="text-small text-fg-muted">Average gap</div><div className="mt-1 text-heading font-semibold tabular-nums text-fg-strong">{story.meanGap} pts</div></div>
-          {story.worst && <div className="tile p-4"><div className="text-small text-fg-muted">Largest gap</div><div className="mt-1 text-heading font-semibold tabular-nums text-fg-strong">{story.worst.gap} pts</div></div>}
-        </div>
+        {!EMPTY && (
+          <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="tile p-4"><div className="text-small text-fg-muted">Lower when run independently</div><div className="mt-1 text-heading font-semibold tabular-nums text-fg-strong">{story.lowerCount} of {story.total}</div></div>
+            <div className="tile p-4"><div className="text-small text-fg-muted">Average gap</div><div className="mt-1 text-heading font-semibold tabular-nums text-fg-strong">{story.meanGap} pts</div></div>
+            {story.worst && <div className="tile p-4"><div className="text-small text-fg-muted">Largest gap</div><div className="mt-1 text-heading font-semibold tabular-nums text-fg-strong">{story.worst.gap} pts</div></div>}
+          </div>
+        )}
 
         <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">Every pair</h2>
+        {EMPTY ? (
+          <p className="mb-10 max-w-2xl text-body text-fg-muted">
+            No pair meets the like-for-like rule yet. The CSV carries the header and no rows until a
+            laboratory publishes a Terminal-Bench 4.1 figure.
+          </p>
+        ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-left">
             <thead>
@@ -117,7 +132,7 @@ export default function LabClaimsPage() {
                 <tr key={row.model.id} className="rule-b">
                   <th scope="row" className="py-3 pr-3 font-normal">
                     <Link href={`/models/${row.model.id}`} className="block text-body font-medium text-fg-strong hover:text-accent-ink">{row.model.name}</Link>
-                    <span className="block text-small text-fg-muted">{row.model.companyName}{row.likeForLike ? "" : " · version not stated by the lab"}</span>
+                    <span className="block text-small text-fg-muted">{row.model.companyName}</span>
                   </th>
                   <td className="py-3 pr-3 text-right text-body tabular-nums text-fg">{row.lab}%</td>
                   <td className="py-3 pr-3 text-right text-body tabular-nums text-fg">{row.independent}%</td>
@@ -127,10 +142,11 @@ export default function LabClaimsPage() {
             </tbody>
           </table>
         </div>
+        )}
 
         <p className="mt-6 mb-8 text-small leading-6 text-fg-muted">
-          Test: Terminal-Bench 4.0. Lab figures are copied as printed on the lab&apos;s own page; independent figures are read from{" "}
-          {INDEPENDENT_EVALUATOR.name}. Pairs where the lab does not state a version are included and flagged.{" "}
+          Test: Terminal-Bench 4.1. Lab figures are copied as printed on the lab&apos;s own page; independent figures are read from{" "}
+          {INDEPENDENT_EVALUATOR.name}. A pair is published only when both name version 4.1.{" "}
           <a href="/data/lab-vs-independent.csv" className="text-accent-ink underline-offset-4 hover:underline">Download the CSV</a>. Cite as: ModelRegistry, &ldquo;Lab claims vs independent results&rdquo;, {datasetRevision.revisedAt}, {url}.
         </p>
 

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { createHash } from "crypto"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
-import { CONTESTED_SPREAD, CORROBORATED_SPREAD, MIN_TESTS_FOR_STANDING, MIN_TESTS_PER_ACCESS, STABILITY_TOLERANCE, STANDING_VERSION } from "@/lib/standing"
+import { CONTESTED_SPREAD, CORROBORATED_SPREAD, MIN_TESTS_FOR_STANDING, MIN_TESTS_PER_ACCESS, STABILITY_TOLERANCE, STANDING_VERSION, STRONG_EVIDENCE_SHARE, THIN_EVIDENCE_SHARE, TIER_MARGIN } from "@/lib/standing"
 import { PRIOR_TESTS, SOFT_LIMIT } from "@/lib/meridian"
 import { meridianCalibration } from "@/data/meridian-calibration"
 import { INDEPENDENT_EVALUATOR, buildIndependentStanding } from "@/lib/independent"
@@ -81,7 +81,9 @@ export async function GET() {
       combine: `sum of per-test z / (tests + ${PRIOR_TESTS}), equal weight per test`,
       place: "score = 500 + 100 x (composite - mean) / sd, with the frozen reference mean and sd",
       band: "95% band from the pooled disagreement between a model's own tests: 1.96 x noise x sqrt(tests) / (tests + prior) on the same scale",
-      tiers: "a row joins the tier of the row above unless its gap to the tier leader exceeds 1.96 x the combined standard error",
+      influence: "leave-one-test-out influence: the score without a test minus the score with it; positive means the test drags the score down",
+      evidence: `plain reading of the evidence behind a row: strong when at least ${STRONG_EVIDENCE_SHARE * 100}% of calibrated tests are reported, no supporting test rests on a thin calibration, the tests are not contested and the row is stable; thin below ${THIN_EVIDENCE_SHARE * 100}% coverage or with a thin calibration; moderate otherwise`,
+      tiers: `a row joins the tier of the row above unless its gap to the tier leader exceeds 1.96 x the combined standard error plus ${TIER_MARGIN} point (the published rounding)`,
       audit: "leave one test out; test dependent when the model moves more than 2 places",
       heldOutGap: `mean limited z on private tests minus mean on public tests, in score points; 95% half-width 1.96 x noise x sqrt(1/private + 1/public); computed only with at least ${MIN_TESTS_PER_ACCESS} tests on each side; reading is within-noise unless the gap exceeds its half-width`,
     },
@@ -118,6 +120,7 @@ export async function GET() {
       worstShift: standing.worstShift,
       meanCoverage: standing.meanCoverage,
     },
+    calibrationSupport: standing.calibrationSupport,
     cohorts: standing.cohorts.map((cohort) => ({
       id: cohort.id,
       test: cohort.test,
@@ -148,6 +151,8 @@ export async function GET() {
       maxShift: row.maxShift,
       unanimous: row.unanimous,
       heldOut: row.heldOut,
+      coverage: row.coverage,
+      evidence: row.evidence,
       tests: row.tests,
     })),
     singleTest: standing.singleTest.map((row) => ({

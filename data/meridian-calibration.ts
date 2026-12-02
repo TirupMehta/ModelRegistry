@@ -6,68 +6,68 @@
  * Adding a model never changes these numbers. They change only when the
  * evaluator publishes a new test or suite, or when a new calibration epoch is
  * declared on purpose (which bumps MERIDIAN_VERSION and rewrites the ledger).
- * Reference field: 28 current models reporting at least 7 tests on 2026-11-17.
+ * Reference field: 31 current models reporting at least 7 tests on 2026-12-02.
  */
 import type { Calibration } from "@/lib/meridian"
 
 export const meridianCalibration: Calibration = {
-  version: "3.0.0",
-  suite: "Intelligence Index v5.0.1",
-  calibratedAt: "2026-11-17",
+  version: "4.0.0",
+  suite: "Intelligence Index v5.0.2",
+  calibratedAt: "2026-12-02",
   tests: {
-    "independent::terminalBench4": {
+    "independent::terminalBench41": {
       transform: "logit",
-      location: -0.627842,
-      scale: 1.26434,
-      n: 29
+      location: -0.430948,
+      scale: 1.109042,
+      n: 32
     },
     "independent::hleDiamond": {
       transform: "logit",
-      location: -0.939507,
-      scale: 0.926635,
-      n: 29
+      location: -0.902963,
+      scale: 1.008021,
+      n: 32
     },
     "independent::automationBench": {
       transform: "logit",
-      location: 0.645519,
-      scale: 0.480187,
-      n: 29
+      location: 0.676721,
+      scale: 0.464771,
+      n: 32
     },
     "independent::aaBriefcase": {
       transform: "identity",
-      location: 1501,
-      scale: 164.5686,
-      n: 29
+      location: 1514,
+      scale: 176.4294,
+      n: 32
     },
     "independent::omniscience": {
       transform: "identity",
-      location: 12,
-      scale: 23.7216,
-      n: 29
+      location: 24,
+      scale: 29.652,
+      n: 32
     },
     "independent::gdpPdf": {
       transform: "logit",
-      location: -1.337023,
-      scale: 0.520798,
-      n: 29
+      location: -1.330974,
+      scale: 0.4965,
+      n: 32
     },
     "independent::frontierCode": {
       transform: "logit",
-      location: -1.023059,
-      scale: 0.797731,
-      n: 28
+      location: -0.994623,
+      scale: 0.811442,
+      n: 31
     },
     "independent::critPt": {
       transform: "logit",
       location: -0.447312,
-      scale: 0.830422,
-      n: 28
+      scale: 0.811569,
+      n: 31
     },
     "independent::terminalBenchScience": {
       transform: "logit",
-      location: -1.905394,
-      scale: 2.022072,
-      n: 28
+      location: -1.417843,
+      scale: 2.298082,
+      n: 31
     },
     "independent::arenaText": {
       transform: "identity",
@@ -77,8 +77,8 @@ export const meridianCalibration: Calibration = {
     }
   },
   composite: {
-    mean: -0.006929,
-    sd: 0.88017
+    mean: -0.054294,
+    sd: 0.840653
   },
-  noise: 0.587123
+  noise: 0.558689
 }

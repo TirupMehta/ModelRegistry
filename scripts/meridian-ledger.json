@@ -1,156 +1,161 @@
 {
-  "version": "3.0.0",
-  "suite": "Intelligence Index v5.0.1",
+  "version": "4.0.0",
+  "suite": "Intelligence Index v5.0.2",
   "scores": {
+    "amazon-ergo-1-0": {
+      "score": 514,
+      "tests": 9,
+      "inputs": "c15fed0e44e7"
+    },
     "beam-1": {
-      "score": 345,
+      "score": 334,
       "tests": 10,
-      "inputs": "7ac3a15e83ea"
+      "inputs": "a7e0dc83e9e7"
     },
     "claude-fable-5-2": {
-      "score": 654,
+      "score": 646,
       "tests": 9,
-      "inputs": "3b034cea4822"
+      "inputs": "4171bb81a38c"
     },
     "claude-haiku-5-5": {
-      "score": 478,
+      "score": 471,
       "tests": 10,
-      "inputs": "596bbcfb04a9"
+      "inputs": "d12b4a7c338a"
     },
     "claude-opus-5-5": {
-      "score": 617,
+      "score": 611,
       "tests": 10,
-      "inputs": "91b9bfe7a88c"
+      "inputs": "60b29eaca5d7"
     },
     "claude-sonnet-5-5": {
-      "score": 591,
+      "score": 587,
       "tests": 10,
-      "inputs": "ef7fb56d66b3"
+      "inputs": "ecef7617f90d"
     },
     "deepseek-v4-1-flash-1017": {
-      "score": 486,
+      "score": 479,
       "tests": 9,
-      "inputs": "6a6847cb522b"
+      "inputs": "86d35371082a"
     },
     "deepseek-v4-pro-0813": {
-      "score": 418,
+      "score": 410,
       "tests": 10,
-      "inputs": "e8b564b75d59"
+      "inputs": "4bdf69900831"
     },
     "gemini-3-8-flash": {
-      "score": 480,
+      "score": 472,
       "tests": 10,
-      "inputs": "fc66ded5f3d7"
+      "inputs": "7381c437f1e6"
     },
     "gemini-4-argon": {
-      "score": 576,
+      "score": 571,
       "tests": 10,
-      "inputs": "49c92a118207"
+      "inputs": "9039743d3555"
     },
     "gemini-4-carbon": {
-      "score": 625,
+      "score": 621,
       "tests": 10,
-      "inputs": "fa71a8f1bde7"
+      "inputs": "03a1152067f4"
     },
     "gemini-4-hydrogen": {
-      "score": 599,
+      "score": 593,
       "tests": 9,
-      "inputs": "1b24c6cdd19c"
+      "inputs": "b9739195168f"
     },
     "gemini-4-neon": {
-      "score": 632,
+      "score": 626,
       "tests": 9,
-      "inputs": "a6a5ed9904c6"
+      "inputs": "b390675b98b4"
     },
     "glm-5-3": {
-      "score": 470,
+      "score": 464,
       "tests": 10,
-      "inputs": "7b41d057ac9f"
+      "inputs": "5483b0ac953c"
     },
     "glm-5-3-flash": {
-      "score": 448,
+      "score": 441,
       "tests": 9,
-      "inputs": "39917062e21a"
+      "inputs": "630973f09cc4"
     },
     "gpt-6-1-terra": {
-      "score": 563,
+      "score": 558,
       "tests": 9,
-      "inputs": "5084fd8347ea"
+      "inputs": "3016eab79adf"
     },
     "gpt-6-2-astra": {
-      "score": 635,
+      "score": 630,
       "tests": 9,
-      "inputs": "34b519c5a016"
+      "inputs": "afd3604d6bfa"
     },
     "gpt-6-2-sol": {
-      "score": 606,
+      "score": 600,
       "tests": 9,
-      "inputs": "7b86dccd35bc"
+      "inputs": "229b69077782"
     },
     "grok-4-7": {
-      "score": 502,
+      "score": 493,
       "tests": 10,
-      "inputs": "0becb1c92563"
+      "inputs": "a2dce9146c63"
     },
     "kimi-k3-1-pro": {
-      "score": 567,
+      "score": 564,
       "tests": 10,
-      "inputs": "64dc3f01e42b"
+      "inputs": "6c5e15d9a64d"
     },
     "mimo-v2-6-flash": {
-      "score": 435,
+      "score": 429,
       "tests": 10,
-      "inputs": "6d321a4a1ec2"
+      "inputs": "eeb43d486729"
     },
     "mimo-v2-6-pro": {
-      "score": 470,
+      "score": 466,
       "tests": 10,
-      "inputs": "f1bf78fe5690"
+      "inputs": "4c2f5a78380c"
     },
     "minimax-m3-1-flash": {
-      "score": 478,
+      "score": 473,
       "tests": 9,
-      "inputs": "4b28960e534a"
+      "inputs": "2cc50d359860"
     },
     "mistral-large-4": {
-      "score": 434,
+      "score": 427,
       "tests": 10,
-      "inputs": "8619619e863b"
+      "inputs": "d76f8501f932"
     },
     "muse-ember": {
-      "score": 509,
+      "score": 504,
       "tests": 9,
-      "inputs": "9780c79d70be"
+      "inputs": "3641437f5185"
     },
     "muse-spark-open": {
-      "score": 418,
+      "score": 406,
       "tests": 9,
-      "inputs": "0135dd94a6fc"
+      "inputs": "5904f8431aba"
     },
     "muse-wonder": {
-      "score": 559,
+      "score": 556,
       "tests": 10,
-      "inputs": "aa35b20ca230"
+      "inputs": "ea3a8626abf1"
     },
     "nemotron-3-5-super-vl": {
-      "score": 279,
+      "score": 269,
       "tests": 10,
-      "inputs": "1da466b02f82"
+      "inputs": "c0e36b7676c4"
     },
     "nemotron-3-ultra": {
-      "score": 253,
+      "score": 241,
       "tests": 10,
-      "inputs": "65d495012f2b"
+      "inputs": "9d3e6ec0633f"
     },
     "qwen4-max": {
-      "score": 556,
+      "score": 549,
       "tests": 9,
-      "inputs": "48634dbb7dd3"
+      "inputs": "60d94911e3cb"
     },
     "tencent-hy4": {
-      "score": 502,
+      "score": 497,
       "tests": 9,
-      "inputs": "23e7c15ce172"
+      "inputs": "f34db7c0696a"
     }
   }
 }

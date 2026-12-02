@@ -8,7 +8,7 @@ import {
   excludedReadings,
   positionsFor,
 } from "@/lib/leaderboards";
-import { AGREEMENT_LABEL, HELD_OUT_LABEL, standingFor } from "@/lib/standing";
+import { AGREEMENT_LABEL, EVIDENCE_LABEL, HELD_OUT_LABEL, standingFor } from "@/lib/standing";
 import { epochRecords } from "@/data/epoch-eci";
 import {
   INDEPENDENT_EVALUATOR,
@@ -652,8 +652,15 @@ export function ModelPositions({ model }: { model: ModelItem }) {
               </span>
             </div>
             <p className="mt-1 text-small font-sans tabular-nums text-fg-muted">
-              {standing.cohorts} tests &middot; spread {standing.spread.toFixed(0)}
+              {standing.cohorts} tests &middot; spread {standing.spread.toFixed(0)} &middot;{" "}
+              {EVIDENCE_LABEL[standing.evidence].toLowerCase()}
             </p>
+            {standing.perTest[0] && standing.perTest[0].influence < 0 && (
+              <p className="mt-1 text-small font-sans text-fg-muted">
+                Strongest result: {standing.perTest[0].test}, holding{" "}
+                <span className="tabular-nums">{Math.abs(standing.perTest[0].influence)}</span> points of the score.
+              </p>
+            )}
             {standing.heldOut && (
               <p className="mt-1 text-small font-sans text-fg-muted">
                 <a href="/score#public-vs-private" className="hover:text-accent-ink">

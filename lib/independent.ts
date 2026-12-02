@@ -41,7 +41,7 @@ import { MeridianInputError } from "./meridian"
  * page says so.
  */
 
-export const INDEPENDENT_VERSION = "1.0.0"
+export const INDEPENDENT_VERSION = "1.1.0"
 
 const Z95 = 1.96
 
@@ -288,33 +288,33 @@ export interface Discrepancy {
 
 /**
  * Terminal-Bench is the one evaluation where both a laboratory figure and an
- * independent run exist for the same family. A figure that names version 4.0 is
- * a like-for-like comparison; an unversioned one is shown but flagged, because
- * it could be any version of the test.
+ * independent run exist for the same family. The registry's independent ruler now
+ * uses version 4.1; only a laboratory figure that states 4.1 is like-for-like.
+ * A 4.0 or unversioned figure is a different test, so it is not paired at all.
  */
 export function discrepancies(models: ModelItem[] = modelsData): Discrepancy[] {
   const out: Discrepancy[] = []
   for (const model of models.filter(isCurrent)) {
     const raw = model.benchmarks.terminalBench
     const record = independentFor(model.id)
-    const independent = record?.values.terminalBench4
+    const independent = record?.values.terminalBench41
     if (!raw || independent === undefined) continue
     const reading = readBenchmark("terminalBench", raw)
     if (reading.value === null) continue
     const qualifier = reading.qualifier ?? ""
     // A figure labelled "(AA)" is the evaluator's own number, not a claim.
-    if (/AA/.test(qualifier)) continue
-    const stated4 = /4.0/.test(qualifier)
-    // A different stated version is a different test, so it is not comparable.
-    if (reading.versioned && !stated4) continue
+    if (/\bAA\b/.test(qualifier)) continue
+    const stated41 = /4\.1/.test(qualifier)
+    // The independent ruler is 4.1. Only a laboratory figure that names 4.1 measures the same test.
+    if (!stated41) continue
     out.push({
       model,
-      test: "Terminal-Bench 4.0",
+      test: "Terminal-Bench 4.1",
       lab: reading.value,
       labRaw: reading.raw,
       independent,
       gap: Math.round((independent - reading.value) * 10) / 10,
-      likeForLike: stated4,
+      likeForLike: true,
     })
   }
   return out.sort((a, b) => a.gap - b.gap)

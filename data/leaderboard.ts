@@ -10,7 +10,7 @@
 export const leaderboardSpotlights: Record<string, string[]> = {
   // Chosen from the independent Artificial Analysis results (see data/independent-benchmarks.ts)
   // and limited to current models: a superseded record is not something a reader can pick.
-  reasoning: ["claude-fable-5-2", "gpt-6-2-astra", "gemini-4-neon", "claude-opus-5-5"],
+  reasoning: ["claude-fable-5-2", "gpt-6-2-astra", "gemini-4-neon", "gemini-4-carbon"],
   coding: ["claude-fable-5-2", "claude-opus-5-5", "gpt-6-2-astra", "gemini-4-neon"],
   value: ["gpt-6-2-sol", "gpt-6-1-terra", "muse-ember", "mimo-v2-6-flash"],
 }
@@ -32,8 +32,8 @@ export interface LeaderboardSectionMethodology {
 export const leaderboardMethodology: Record<string, LeaderboardSectionMethodology> = {
   reasoning: {
     basis:
-      "Highest scores on the Artificial Analysis Intelligence Index v5.0.1 among current models, run by the evaluator on the same tasks for every model. Not a universal 'best model' title.",
-    evaluatedAt: "2026-11-19",
+      "Highest scores on the Artificial Analysis Intelligence Index v5.0.2 among current models, run by the evaluator on the same tasks for every model. Not a universal 'best model' title.",
+    evaluatedAt: "2026-12-02",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'highest published score in this comparison'. Never 'best reasoning model'.",
   },

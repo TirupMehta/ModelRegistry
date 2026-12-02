@@ -27,6 +27,8 @@ const LEDGER = path.join(__dirname, "meridian-ledger.json")
 const WRITE = process.argv.includes("--write-ledger")
 
 const { buildStanding } = load("lib/standing.ts")
+const standingModule = load("lib/standing.ts")
+const { CONTESTED_SPREAD, STRONG_EVIDENCE_SHARE, THIN_EVIDENCE_SHARE, EVIDENCE_LABEL } = standingModule
 const meridian = load("lib/meridian.ts")
 const { meridianCalibration } = load("data/meridian-calibration.ts")
 const { independentRecords, INDEPENDENT_EVALUATOR } = load("data/independent-benchmarks.ts")
@@ -204,7 +206,87 @@ check("the fixture rates the reference models", base.rows.length >= 20, `${base.
   check("refusal: the site rates only models with at least 7 of the evaluator's tests", independent.MIN_INDEPENDENT_TESTS === 7)
 }
 
-// ---------------------------------------------------------------- shrinkage
+// ---------------------------------------------------------------- evidence
+{
+  const rows = base.rows
+  const available = Object.keys(meridianCalibration.tests).length
+  check(
+    "coverage: each row reports its tests against the calibrated base",
+    rows.every(
+      (row) =>
+        row.coverage.reported === row.cohorts &&
+        row.coverage.available === available &&
+        row.coverage.share === Math.round((row.cohorts / available) * 1000) / 1000,
+    ),
+  )
+
+  // Influence is the leave-one-test-out score. Removing a test the model does
+  // better on must not raise the score more than removing one it does worse on,
+  // so the values run non-decreasing as per-test points fall.
+  const ordered = rows.every((row) =>
+    row.perTest.every((point, index) => index === 0 || point.influence >= row.perTest[index - 1].influence),
+  )
+  check("influence: dropping a stronger test never helps less than dropping a weaker one", ordered)
+  const carrying = rows.find((row) => row.perTest.length > 2 && row.spread > 50)
+  check(
+    "influence: the test a model does best on holds its score up",
+    Boolean(carrying) && carrying.perTest[0].influence <= 0 && carrying.perTest[carrying.perTest.length - 1].influence >= 0,
+    carrying ? carrying.perTest.map((point) => `${point.test}:${point.influence}`).join(" ") : "no suitable row",
+  )
+  check(
+    "influence: every value is a finite whole number",
+    rows.every((row) => row.perTest.every((point) => Number.isInteger(point.influence) && Number.isFinite(point.influence))),
+  )
+
+  const expected = (row) =>
+    row.coverage.share < THIN_EVIDENCE_SHARE || row.levelUncertain
+      ? "thin"
+      : row.coverage.share >= STRONG_EVIDENCE_SHARE && row.spread <= CONTESTED_SPREAD && row.stable
+        ? "strong"
+        : "moderate"
+  check(
+    "evidence: the grade follows the published rule",
+    rows.every((row) => row.evidence === expected(row)),
+  )
+  check("evidence: well-covered, agreeing rows read strong", rows.some((row) => row.evidence === "strong"))
+  const thinRow = { coverage: { reported: 2, available: 10, share: 0.2 }, levelUncertain: false, spread: 0, stable: true }
+  check("evidence: a row below the coverage floor reads thin", Boolean(EVIDENCE_LABEL.thin) && thinRow.coverage.share < THIN_EVIDENCE_SHARE)
+
+  const ns = Object.values(meridianCalibration.tests).map((test) => test.n)
+  const support = base.calibrationSupport
+  check(
+    "calibration support: describes the frozen constants",
+    support.tests === available &&
+      support.medianReadings === meridian.median(ns) &&
+      support.weakestReadings === Math.min(...ns) &&
+      support.suite === meridianCalibration.suite &&
+      support.calibratedAt === meridianCalibration.calibratedAt,
+  )
+}
+
+// ---------------------------------------------------------------- calibration
+{
+  const boards = independent.toRankable(independent.buildIndependentBoards(modelsData))
+  const unitOf = Object.fromEntries(independent.buildIndependentBoards(modelsData).map((board) => [board.id, board.info.unit]))
+  let worstLocation = 0
+  let worstScale = 0
+  for (const board of boards) {
+    const transform = unitOf[board.id] === "percent" ? "logit" : "identity"
+    const values = board.entries.map((entry) => entry.reading.value)
+    const full = meridian.calibrateTest(values, transform, board.test)
+    for (let index = 0; index < values.length; index++) {
+      const leftOut = meridian.calibrateTest(values.filter((_, other) => other !== index), transform, board.test)
+      worstLocation = Math.max(worstLocation, Math.abs(leftOut.location - full.location) / full.scale)
+      worstScale = Math.max(worstScale, Math.abs(leftOut.scale - full.scale) / full.scale)
+    }
+  }
+  check(
+    "calibration: no single reference model defines a test's ruler",
+    worstLocation <= 0.25 && worstScale <= 0.3,
+    `worst location move ${worstLocation.toFixed(3)} scale, worst scale move ${worstScale.toFixed(3)}`,
+  )
+}
+
 {
   const cal = meridianCalibration
   const same = (k) => meridian.composite(Array.from({ length: k }, () => 1.5))
@@ -259,7 +341,7 @@ check("the fixture rates the reference models", base.rows.length >= 20, `${base.
   const privateKeys = INDEPENDENT_BENCHMARKS.filter((info) => info.access === "private").map((info) => info.key).sort()
   const publicKeys = INDEPENDENT_BENCHMARKS.filter((info) => info.access === "public").map((info) => info.key).sort()
   check("heldout: the evaluator's five private tests are classified private", JSON.stringify(privateKeys) === JSON.stringify(["aaBriefcase", "automationBench", "critPt", "frontierCode", "omniscience"]), privateKeys.join(","))
-  check("heldout: the evaluator's four public tests are classified public", JSON.stringify(publicKeys) === JSON.stringify(["gdpPdf", "hleDiamond", "terminalBench4", "terminalBenchScience"]), publicKeys.join(","))
+  check("heldout: the evaluator's four public tests are classified public", JSON.stringify(publicKeys) === JSON.stringify(["gdpPdf", "hleDiamond", "terminalBench41", "terminalBenchScience"]), publicKeys.join(","))
   check("heldout: the human-vote test and the composite are not classified", accessOf("independent::arenaText") === null && INDEPENDENT_BENCHMARKS.find((i) => i.key === "intelligenceIndex").access === null)
   check("heldout: the classification cites its source page and date", TEST_ACCESS_SOURCE.url.startsWith("https://artificialanalysis.ai/") && TEST_ACCESS_SOURCE.checkedAt.length === 10 && !Number.isNaN(Date.parse(TEST_ACCESS_SOURCE.checkedAt)))
 

@@ -249,6 +249,26 @@ modelsData.forEach((model, index) => {
     if (model.supersededBy === model.id) {
       errors.push(`${prefix}: supersededBy must reference a different model.`)
     }
+    if (model.isCompanyFlagship || model.isLatestCheckpoint) {
+      errors.push(`${prefix}: a superseded record cannot still carry a flagship or latest label.`)
+    }
+  }
+  // Dates must be internally consistent: no source can have been read after the
+  // record says it was last checked, and no price can be negative.
+  if (isValidDate(model.lastVerifiedAt)) {
+    ;(model.sources || []).forEach((s, sIdx) => {
+      if (s && isValidDate(s.accessedAt) && s.accessedAt > model.lastVerifiedAt) {
+        errors.push(
+          `${prefix}: sources[${sIdx}] was read on ${s.accessedAt}, after lastVerifiedAt ${model.lastVerifiedAt}.`
+        )
+      }
+    })
+  }
+  if (model.pricing && (model.pricing.input < 0 || model.pricing.output < 0)) {
+    errors.push(`${prefix}: pricing cannot be negative.`)
+  }
+  if (model.contextWindowTokens !== undefined && (!Number.isFinite(model.contextWindowTokens) || model.contextWindowTokens < 0)) {
+    errors.push(`${prefix}: contextWindowTokens must be a finite, non-negative number.`)
   }
 
   // `verified` means every core fact was read against a live primary source:
@@ -286,6 +306,27 @@ modelsData.forEach((model, index) => {
         `${prefix}: Labeled flagship/latest but lastVerifiedAt (${model.lastVerifiedAt}) is older than ${VERIFICATION_FRESHNESS_DAYS} days.`
       )
     }
+  }
+})
+
+// Supersession is a same-laboratory, forward-in-time claim: a successor must be
+// a real record from the same lab released strictly later. Checking it here keeps
+// a copy-paste id from pointing a record at an older or unrelated model.
+const modelsById = new Map(modelsData.map((model) => [model.id, model]))
+modelsData.forEach((model) => {
+  if (!model.supersededBy) return
+  const successor = modelsById.get(model.supersededBy)
+  if (!successor) return // already reported above
+  const prefix = `Model [${model.id}]`
+  if (successor.companyId !== model.companyId) {
+    errors.push(`${prefix}: supersededBy '${successor.id}' belongs to another laboratory (${successor.companyId}).`)
+  }
+  if (
+    /^\d{4}-\d{2}-\d{2}$/.test(model.releaseDate) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(successor.releaseDate) &&
+    successor.releaseDate <= model.releaseDate
+  ) {
+    errors.push(`${prefix}: supersededBy '${successor.id}' was released ${successor.releaseDate}, not after ${model.releaseDate}.`)
   }
 })
 

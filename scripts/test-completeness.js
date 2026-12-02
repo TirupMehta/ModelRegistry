@@ -33,7 +33,7 @@ const TEXT_TESTS = [
   "intelligenceIndex",
   "aaBriefcase",
   "automationBench",
-  "terminalBench4",
+  "terminalBench41",
   "frontierCode",
   "omniscience",
   "gdpPdf",
