@@ -292,6 +292,8 @@ In the PostHog project settings, enable **Discard client IP data** to match the 
 
 MIT © [Tirup Mehta](https://tirup.in) & [ModelRegistry Contributors](https://github.com/TirupMehta/ModelRegistry/graphs/contributors). See [`LICENSE`](./LICENSE) for details.
 
+---
+
 <p align="center">
   <a href="https://makeagentready.tech/site/modelregistry.tirup.in">
     <img src="https://makeagentready.tech/badge/site/modelregistry.tirup.in.svg?style=card&size=lg" alt="Agent Ready score for modelregistry.tirup.in" width="312">
