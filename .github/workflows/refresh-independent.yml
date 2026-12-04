@@ -73,13 +73,31 @@ jobs:
             echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Regenerate the dataset revision and run the tests
+      # The snapshot manifest hashes data/independent-benchmarks.ts and
+      # data/revision.ts, and test-snapshot refuses a stale or unsigned
+      # snapshot, so a refresh that does not re-sign cannot pass the suite.
+      # This is the only gate that runs: a branch pushed with GITHUB_TOKEN does
+      # not trigger CI, so a failure here is the last chance to catch it.
+      - name: Regenerate the dataset revision, re-sign the snapshot and run the tests
         if: steps.refresh.outputs.changed == 'true'
+        env:
+          REGISTRY_SIGNING_PRIVATE_KEY: ${{ secrets.REGISTRY_SIGNING_PRIVATE_KEY }}
         run: |
+          if [ -z "$(printf '%s' "$REGISTRY_SIGNING_PRIVATE_KEY" | tr -d '[:space:]')" ]; then
+            echo "::error::REGISTRY_SIGNING_PRIVATE_KEY is not set. The refresh changes two files the snapshot manifest hashes, so the manifest must be re-signed before test-snapshot will pass. Add the repository secret (the PEM signing key, or its base64) and re-run this workflow."
+            exit 1
+          fi
           node scripts/write-revision.js
           # The evaluator moved a number, so published Meridian scores may move:
           # record them in the ledger so the pull request shows exactly which.
           node scripts/test-meridian.js --write-ledger
+          node scripts/sign-snapshot.mjs
+          # A secret that is a different key would re-key the snapshot and
+          # quietly unverify every earlier release. Stop and let a person decide.
+          if ! git diff --quiet -- public/.well-known/modelregistry-pubkey.pem; then
+            echo "::error::The secret's private key does not match the published public key. Re-keying would unverify every earlier snapshot, so this run stops instead of publishing one."
+            exit 1
+          fi
           pnpm test
 
       - name: Open a pull request
@@ -93,7 +111,7 @@ jobs:
           # -B so a second run on the same day updates the branch instead of
           # dying on "branch already exists"; the push below force-updates it.
           git checkout -B "$branch"
-          git add data/independent-benchmarks.ts data/revision.ts README.md scripts/meridian-ledger.json
+          git add data/independent-benchmarks.ts data/revision.ts README.md scripts/meridian-ledger.json public/verify/manifest.json public/verify/manifest.sig public/.well-known/modelregistry-pubkey.pem
           git commit -m "chore(data): refresh independent results"
           git push --force origin "$branch"
 
@@ -108,6 +126,8 @@ jobs:
             grep -E '^  [a-z0-9-]+\.[a-zA-Z]+: .* -> .*$' "$RUNNER_TEMP/refresh.log" | sed 's/^  /- /' || true
             echo
             echo "Records that could not be re-read are listed in the run summary; their values are unchanged, not re-verified."
+            echo
+            echo "\`public/verify/manifest.json\` and \`.sig\` are regenerated and re-signed: the manifest hashes the two files this refresh touches, so it cannot be left behind. The suite passed in the workflow run that opened this pull request."
             echo
             echo "arena.ai blocks automated reads, so the Text Arena Elo is not part of this and must be refreshed by hand."
           } > "$RUNNER_TEMP/pr-body.md"
