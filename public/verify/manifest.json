@@ -1,14 +1,14 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.02-r13",
-  "revisedAt": "2026-12-02",
-  "generatedAt": "2026-12-02",
+  "datasetVersion": "2026.12.04",
+  "revisedAt": "2026-12-04",
+  "generatedAt": "2026-12-04",
   "recordCount": 81,
   "files": [
     {
       "path": "data/api-ids.ts",
-      "sha256": "3851f366b8f6a0e83518c0136c583ee22d38eea49c2975e22c2a5e42c56d3194",
+      "sha256": "a74518a945914e21826a6310da8a6570e943fb0613c7c28184d91793a8cd92cf",
       "bytes": 3121
     },
     {
@@ -23,8 +23,8 @@
     },
     {
       "path": "data/companies.ts",
-      "sha256": "7545543374e6db11b446a951d0fb5bb6f5babf493969cfbd7122d22239c6dd91",
-      "bytes": 13087
+      "sha256": "10b589b3edcd442318ffa296bd389830912aed129f9fee908124024c4b5afc9c",
+      "bytes": 13110
     },
     {
       "path": "data/epoch-eci.ts",
@@ -38,7 +38,7 @@
     },
     {
       "path": "data/independent-benchmarks.ts",
-      "sha256": "7db7aa0a1a382ef24bb7b1693fd4cd5e8f8932bcfeb8f968d4e646118ec7b87a",
+      "sha256": "3a1ce150ec45fb84a0551f84fed2d053a94d6ae747ee7f6afa61706de8a0ed46",
       "bytes": 32793
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "path": "data/models.ts",
-      "sha256": "157af45221d5c1999d0882f563915f828e1dcd12df9041c8af4c6f30fb3a04d9",
-      "bytes": 547789
+      "sha256": "497d5979f67c88b9791d292b37dce0b381c59ebd9ab66c7af05d863fa1e3e83d",
+      "bytes": 547773
     },
     {
       "path": "data/price-history.ts",
@@ -83,13 +83,13 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "a93d1c74a2fddbee8fac4276f186041a70849dffe3fa41813d56cc0f605be73a",
-      "bytes": 411
+      "sha256": "9cab912ebace088c328366141e5694670068214af1dba507b6f91d7536ad36b9",
+      "bytes": 407
     }
   ],
   "canonicalDataset": {
-    "sha256": "34eb9e372d0561c2a02de581f55ff16905f2c1934dabc099bb17f134745eafbd",
-    "bytes": 519586,
+    "sha256": "163ddb85c72f3e7c1fcdffcee3f9a80118ea2711e0809e59014dead53631362a",
+    "bytes": 519570,
     "records": 81
   },
   "scores": {
@@ -99,5 +99,5 @@
     "models": 31,
     "observations": 302
   },
-  "rootSha256": "3f04d1b6e952a5b6ffdde7af74c55071bd7cf94cfd614c6928cb7376ad73cecc"
+  "rootSha256": "a2616d4de3f4412adc3e7360a3626f75f50d51e3e534d153d38917d09bfdc193"
 }

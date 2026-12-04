@@ -212,7 +212,7 @@ export function comparisonPairs(models: ModelItem[]): { a: ModelItem; b: ModelIt
  * set a comparison page allows itself to be indexed for.
  *
  * Everything else the picker's URL space can address stays reachable, but stays
- * out of the index: 78 model ids enumerate into ~3,000 pairs, and a crawler that
+ * out of the index: 81 model ids enumerate into ~3,200 pairs, and a crawler that
  * walks them costs one render per pair. On 2026-11-28 Meta's indexer alone
  * rendered 488 of them.
  */

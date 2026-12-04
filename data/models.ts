@@ -1947,7 +1947,7 @@ export const modelsData: ModelItem[] = [
     license: "Google AI Studio / Vertex AI",
     pricing: { input: 0.75, output: 4.5 },
     highlight:
-      "Released Sept 15, 2026; Google's native speech-to-speech model that reasons and talks at once, with background tools, 97-language switching, and #1 82.6 on the Speech-to-Speech Quality Index.",
+      "Released Sept 15, 2026; Google's native speech-to-speech model that reasons and talks at once, with background tools, 97-language switching, and 82.6 on the Speech-to-Speech Quality Index.",
     modalities: ["Text", "Vision", "Audio"],
     variants: [
       {
@@ -13590,7 +13590,7 @@ export const modelsData: ModelItem[] = [
         },
       ],
     },
-    lastVerifiedAt: "2026-11-19",
+    lastVerifiedAt: "2026-12-03",
     verificationStatus: "verified",
     changeLog: [
       {
@@ -13729,7 +13729,7 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://ai.google.dev/gemini-api/docs/models/gemini-4-live",
           publisher: "Google DeepMind",
-          title: "Gemini 4 Live: available through the Gemini Live API, Google AI Studio and Antigravity",
+          title: "Gemini 4 Live: available through the Gemini Live API and Google AI Studio",
           accessedAt: "2026-12-03",
           sourceType: "api-docs",
           live: true,

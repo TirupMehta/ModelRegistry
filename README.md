@@ -9,7 +9,7 @@
 
 **ModelRegistry** is a community-driven, machine-readable index tracking the state of foundational artificial intelligence. Rather than letting outdated models clutter developer workflows or burying flagship LLMs under niche audio drops, ModelRegistry maintains a clear dual-tier structure:
 
-1. **Primary Foundation Flagships**: The reigning general-purpose models developers actually use in production (e.g. Meta Muse Spark 1.3, ChatGPT 5.6, Anthropic Claude Fable 5.1, Google Gemini 3.8 Flash, DeepSeek V4.1 Flash).
+1. **Primary Foundation Flagships**: The reigning general-purpose models developers actually use in production (e.g. Meta Muse Wonder, GPT-6.2 Sol, Anthropic Claude Fable 5.2, Google Gemini 4 Carbon, DeepSeek V4.1 Flash 1017).
 2. **Latest Specialized Checkpoints**: Newly dropped breakthroughs (e.g. Gemini 4 Live, ChatGPT Images 2.5, Meta Muse Voice Transcribe, Hy4 Preview).
 
 Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.

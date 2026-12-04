@@ -570,7 +570,7 @@ const mediaExtras: Record<string, { label: string; value: string; note: string; 
     { label: "AA speech-to-speech index", value: "86.9; arena Elo 1059; speech reasoning 98.5%; task success 94.8%", note: "Printed as Grok Voice 3.0.", sourceUrl: AA_S2S },
   ],
   "gemini-3-8-live-extended-thinking": [
-    { label: "AA speech-to-speech index", value: "82.6; arena Elo 966; speech reasoning 97.7%; task success 89.1%", note: "Printed as Gemini 3.8 Live Extended Thinking (High).", sourceUrl: AA_S2S },
+    { label: "AA speech-to-speech index", value: "82.6; arena Elo 949; speech reasoning 97.7%; task success 87.8%", note: "Printed as Gemini 3.8 Live Extended Thinking (High).", sourceUrl: AA_S2S },
   ],
   "gemini-4-live": [
     { label: "AA speech-to-speech index", value: "83.4; arena Elo 945; speech reasoning 98.3%; task success 90.7%", note: "Printed as Gemini 4 Live (High): conversational dynamics 94.5%, agentic performance 75.0%, time to first audio 0.39s and $4.15 per hour of input audio on the Big Bench Audio subset.", sourceUrl: AA_S2S },
