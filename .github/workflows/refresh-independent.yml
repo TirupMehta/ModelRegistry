@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: refresh-independent
@@ -141,3 +142,21 @@ jobs:
             echo "::error::GITHUB_TOKEN cannot open pull requests in this repository. Enable Settings -> Actions -> General -> Workflow permissions -> 'Allow GitHub Actions to create and approve pull requests'. The refreshed branch $branch is pushed, so the PR can still be opened by hand: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}"
             exit 1
           }
+
+      # A failed refresh publishes nothing and says so only on a run page nobody
+      # watches: two consecutive schedule runs died in December and the values sat
+      # unpublished until someone opened a run URL by hand. One open issue per
+      # failure, reused so a repeat failure comments instead of filing anew.
+      - name: Report the failure where a person will see it
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Refresh independent results failed"
+          body=$(printf 'The scheduled refresh failed at %s.\n\nRun: %s/%s/actions/runs/%s\n\nNothing was published: the values on the site are unchanged, and the next scheduled run re-reads the pages from scratch. Check the failed step'"'"'s log before assuming the data is current.\n' "$(date -u +%FT%TZ)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          number=$(gh issue list --state open --search "in:title Refresh independent results failed" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

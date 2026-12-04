@@ -35,6 +35,12 @@ export interface SourceRef {
   live?: boolean
   // Explains access limits (e.g. bot-gated) or source weaknesses.
   note?: string
+  // 'YYYY-MM-DD' the laboratory says a promotional rate ends, on the source
+  // that states it. A price whose window has closed cannot still be confirmed
+  // by a read taken before it closed: scripts/test-price-windows.js fails the
+  // suite until the record is re-read and the old rate moves into
+  // data/price-history.ts.
+  promoEndsAt?: string
 }
 
 export type VerificationStatus = "verified" | "partially_verified" | "unverified" | "retired"
@@ -1041,8 +1047,8 @@ export const modelsData: ModelItem[] = [
     parameters: "Undisclosed",
     openWeights: false,
     license: "Proprietary API / ChatGPT Plus & Pro",
-    pricing: { input: 4.0, output: 20.0 },
-    highlight: "Released Jul 9, 2026; the GPT-5.6 generation, whose gpt-5.6 API alias routes to gpt-5.6-sol, with a 1,050,000-token context (922,000 input), 128,000 maximum output and text and image input. gpt-5.6-sol lists at $4/$20 per 1M tokens under promotional pricing through Nov 30, 2026.",
+    pricing: { input: 5.0, output: 30.0 },
+    highlight: "Released Jul 9, 2026; the GPT-5.6 generation, whose gpt-5.6 API alias routes to gpt-5.6-sol, with a 1,050,000-token context, 128,000 maximum output and text and image input. gpt-5.6-sol lists at $5/$30 per 1M tokens with cached input at $0.50; prompts above 272K input tokens are billed at 2x input and 1.5x output. The promotional $4/$20 rate ran through Nov 30, 2026.",
     modalities: ["Text", "Vision", "Code"],
     benchmarks: {},
     links: {
@@ -1081,7 +1087,7 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
           publisher: "OpenAI",
-          title: "GPT-5.6: context window 1,050,000 tokens (max input 922,000)",
+          title: "GPT-5.6: context window 1,050,000 tokens",
           accessedAt: "2026-11-19",
           sourceType: "api-docs",
           live: true,
@@ -1139,12 +1145,21 @@ export const modelsData: ModelItem[] = [
       ],
       pricing: [
         {
+          url: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+          publisher: "OpenAI",
+          title: "GPT-5.6 Sol model page: Input $5, cached input $0.50, cache writes $6.25, Output $30 per 1M tokens; prompts above 272K input tokens bill at 2x input and 1.5x output",
+          accessedAt: "2026-12-04",
+          sourceType: "api-docs",
+          live: true,
+        },
+        {
           url: "https://developers.openai.com/api/docs/pricing",
           publisher: "OpenAI",
-          title: "OpenAI pricing: GPT-5.6 gpt-5.6-sol $4 input / $20 output per 1M tokens (promotional pricing through Nov 30, 2026)",
-          accessedAt: "2026-11-19",
+          title: "OpenAI pricing: gpt-5.6-sol $5 input / $30 output per 1M tokens (cached input $0.50; the promotional $4/$20 rate ended 2026-11-30)",
+          accessedAt: "2026-12-04",
           sourceType: "pricing",
           live: true,
+          note: "Re-read 2026-12-04 after the promotional window closed. Prompts above 272K input tokens bill at 2x input and 1.5x output for the full request.",
         },
       ],
       isCompanyFlagship: [
@@ -1168,9 +1183,17 @@ export const modelsData: ModelItem[] = [
         },
       ],
     },
-    lastVerifiedAt: "2026-11-19",
+    lastVerifiedAt: "2026-12-04",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-04",
+        summary: "Re-read OpenAI's pricing table and the gpt-5.6-sol model page: the promotional $4/$20 rate ended 2026-11-30 and the price is now $5 input / $30 output per 1M tokens, with cached input at $0.50, cache writes at $6.25, and prompts above 272K input tokens at 2x input and 1.5x output. The $4/$20 promotional rate is kept in data/price-history.ts. Context window, maximum output and modalities re-confirmed unchanged; the 922,000-token maximum input figure was dropped from the summary because the served page no longer states it.",
+        sources: [
+          "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+          "https://developers.openai.com/api/docs/pricing",
+        ],
+      },
       {
         date: "2026-11-19",
         summary: "Re-read against OpenAI's model page, pricing page and API changelog: release date July 9, 2026 (was August 5), price $4/$20 for gpt-5.6-sol (was $3/$12), maximum output 128,000 (was 65,536), audio input removed, placeholder parameters replaced with undisclosed, and the unsourced MMLU-Pro and SWE-bench figures removed.",
@@ -1854,6 +1877,7 @@ export const modelsData: ModelItem[] = [
           accessedAt: "2026-11-19",
           sourceType: "pricing",
           live: true,
+          promoEndsAt: "2026-12-31",
         },
       ],
       modalities: [
@@ -14464,6 +14488,7 @@ export const modelsData: ModelItem[] = [
           sourceType: "api-docs",
           live: true,
           note: "Promotional rate through May 17, 2027; from that date GitHub lists $1.00 input, $0.05 cached input and $5.00 output per 1M tokens. These are GitHub Copilot usage-based rates, a provider offer, not a Microsoft list price; Microsoft's announcement states no dollar price.",
+          promoEndsAt: "2027-05-17",
         },
       ],
       modalities: [

@@ -45,6 +45,18 @@ export interface RecordedPrice {
 
 /** Keyed by canonical slug, oldest first. */
 export const recordedPriceHistory: Record<string, RecordedPrice[]> = {
+  "gpt-5-6": [
+    {
+      observedAt: "2026-11-19",
+      effectiveDate: null,
+      input: 4,
+      output: 20,
+      currency: "USD",
+      unit: "per_1m_tokens",
+      sourceUrl: "https://developers.openai.com/api/docs/pricing",
+      note: "Promotional rate through 2026-11-30; OpenAI lists $5/$30 per 1M tokens from 2026-12-01.",
+    },
+  ],
   // Gemini 4 Argon and Carbon carried the same introductory rate on the same
   // schedule. Cached at the observation date so the $2/$10 rate survives the
   // switch to Google's list price on 2026-12-01.

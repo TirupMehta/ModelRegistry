@@ -1,0 +1,153 @@
+/**
+ * scripts/test-price-windows.js
+ *
+ * A price is a fact with a date, and a promotional rate is a fact with an end
+ * date. The registry used to carry a promo window only in the citation's prose,
+ * so nothing stopped an expired rate from staying on the site: on 2026-12-04
+ * OpenAI's GPT-5.6 record still showed the $4/$20 rate whose cited window had
+ * closed on 2026-11-30, while the pricing page had moved to $5/$30.
+ *
+ * This suite makes the window machine-readable (`promoEndsAt` on the pricing
+ * source) and refuses to let it be prose alone:
+ *
+ *   1. a pricing citation that says "through <date>" must carry `promoEndsAt`
+ *   2. `promoEndsAt` must be a real date and not earlier than the read itself
+ *   3. once the window closes, the record must have been re-read after it
+ *      closed - otherwise the published number is a rate the source no longer
+ *      states, and the suite fails until someone re-reads the page and moves
+ *      the old rate into data/price-history.ts
+ *   4. `recordedPriceHistory` holds past prices only: an entry may never repeat
+ *      the price the record publishes today
+ *
+ * Windows closing within 30 days are listed so the next move is scheduled
+ * rather than discovered. Run with --today=YYYY-MM-DD to check another date.
+ *
+ * Usage: node scripts/test-price-windows.js [--today=2026-12-31]
+ */
+const fs = require("fs")
+const path = require("path")
+const vm = require("vm")
+const ts = require(path.join(__dirname, "..", "node_modules", "typescript"))
+
+const ROOT = path.resolve(__dirname, "..")
+const DUE_SOON_DAYS = 30
+
+function load(rel) {
+  const src = fs.readFileSync(path.join(ROOT, rel), "utf8")
+  const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+  const mod = { exports: {} }
+  vm.runInContext(out, vm.createContext({ module: mod, exports: mod.exports, require, console }))
+  return mod.exports
+}
+
+const todayFlag = process.argv.find((a) => a.startsWith("--today="))
+const today = todayFlag ? new Date(todayFlag.slice("--today=".length) + "T00:00:00Z") : new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z")
+
+let failures = 0
+let checks = 0
+const check = (name, ok, detail = "") => {
+  checks++
+  if (ok) {
+    console.log(`  ✓ ${name}`)
+    return true
+  }
+  failures++
+  console.log(`  ✗ ${name}${detail ? ` - ${detail}` : ""}`)
+  return false
+}
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+const isDate = (s) => typeof s === "string" && ISO.test(s) && !Number.isNaN(new Date(s + "T00:00:00Z").getTime())
+const day = (s) => new Date(s + "T00:00:00Z")
+const daysBetween = (a, b) => Math.round((day(b) - day(a)) / 86400000)
+
+/** "through Dec 31, 2026" / "through 2026-12-31" in a citation's own words. */
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }
+function statedWindow(text) {
+  const iso = text.match(/\bthrough\s+(\d{4}-\d{2}-\d{2})/i)
+  if (iso) return iso[1]
+  const words = text.match(/\bthrough\s+([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/i)
+  if (!words) return null
+  const month = MONTHS[words[1].slice(0, 3).toLowerCase()]
+  if (!month) return null
+  const iso2 = `${words[3]}-${String(month).padStart(2, "0")}-${String(Number(words[2])).padStart(2, "0")}`
+  return isDate(iso2) ? iso2 : null
+}
+
+const { modelsData } = load("data/models.ts")
+const { recordedPriceHistory } = load("data/price-history.ts")
+
+console.log(`🔍 Checking promotional price windows against ${today.toISOString().slice(0, 10)}...\n`)
+
+const upcoming = []
+
+for (const m of modelsData) {
+  const sources = [...(m.fieldSources?.pricing ?? []), ...(m.sources ?? []).filter((s) => s.sourceType === "pricing")]
+  const seen = new Set()
+  for (const s of sources) {
+    if (!s || seen.has(s.url + s.title)) continue
+    seen.add(s.url + s.title)
+    const text = `${s.title ?? ""} ${s.note ?? ""}`
+    const stated = statedWindow(text)
+    const declared = s.promoEndsAt
+
+    if (stated) {
+      check(`${m.id} states its window in a field the test can read`, declared === stated, `citation says through ${stated}; set promoEndsAt: "${stated}" on the pricing source`)
+    }
+
+    if (declared === undefined) continue
+
+    if (!check(`${m.id} promoEndsAt is a real date`, isDate(declared), `got ${JSON.stringify(declared)}`)) continue
+
+    // A read taken after the window closed cannot confirm the promotional rate:
+    // the page it cites no longer states that rate.
+    if (isDate(s.accessedAt)) {
+      check(
+        `${m.id} pricing citation was read while its window was open`,
+        s.accessedAt <= declared,
+        `read on ${s.accessedAt}, after the window closed on ${declared}; drop promoEndsAt if the rate is now the list price`,
+      )
+    }
+
+    const closed = daysBetween(declared, today.toISOString().slice(0, 10)) > 0
+    if (closed) {
+      check(
+        `${m.id} was re-read after the promotional rate ended`,
+        isDate(m.lastVerifiedAt) && m.lastVerifiedAt > declared,
+        `window closed ${declared}, lastVerifiedAt ${m.lastVerifiedAt}; re-read the page, update pricing and move the old rate into data/price-history.ts`,
+      )
+    } else {
+      const due = daysBetween(today.toISOString().slice(0, 10), declared)
+      if (due <= DUE_SOON_DAYS) upcoming.push(`${m.id} - ${declared} (${due} day${due === 1 ? "" : "s"})`)
+    }
+  }
+}
+
+// History holds prices that are no longer current; repeating today's number
+// would make a "change" look like no change.
+for (const m of modelsData) {
+  const entries = recordedPriceHistory[m.id]
+  if (!entries) continue
+  const newest = entries[entries.length - 1]
+  const same = m.pricing && newest && newest.input === m.pricing.input && newest.output === m.pricing.output
+  check(`${m.id} price history stops before today's price`, !same, `history repeats the current $${newest && newest.input}/$${newest && newest.output}`)
+}
+
+check(
+  "every price-window date is a calendar date, not a partial one",
+  modelsData
+    .flatMap((m) => [...(m.fieldSources?.pricing ?? []), ...(m.sources ?? []).filter((s) => s.sourceType === "pricing")])
+    .filter((s) => s && s.promoEndsAt !== undefined)
+    .every((s) => isDate(s.promoEndsAt)),
+)
+
+if (upcoming.length) {
+  console.log("\n  Windows closing within 30 days (schedule the re-read):")
+  for (const line of upcoming) console.log(`    - ${line}`)
+}
+
+if (failures) {
+  console.error(`\n❌ test-price-windows failed with ${failures} problem(s) in ${checks} checks.`)
+  process.exit(1)
+}
+console.log(`\n✔ Price windows hold: ${checks} checks, no promotional rate outlived its citation.`)
