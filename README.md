@@ -294,7 +294,7 @@ MIT © [Tirup Mehta](https://tirup.in) & [ModelRegistry Contributors](https://gi
 
 ---
 
-<p align="center">
+<p align="left">
   <a href="https://makeagentready.tech/site/modelregistry.tirup.in">
     <img src="https://makeagentready.tech/badge/site/modelregistry.tirup.in.svg?style=card&size=lg" alt="Agent Ready score for modelregistry.tirup.in" width="312">
   </a>
