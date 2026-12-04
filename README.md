@@ -6,6 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![RSS Feed](https://img.shields.io/badge/RSS-Feed-orange.svg)](https://modelregistry.tirup.in/rss.xml)
 [![REST API](https://img.shields.io/badge/REST-API-emerald.svg)](https://modelregistry.tirup.in/api/v1/models)
+[![Agent Ready score](https://makeagentready.tech/badge/site/modelregistry.tirup.in.svg)](https://makeagentready.tech/site/modelregistry.tirup.in)
 
 **ModelRegistry** is a community-driven, machine-readable index tracking the state of foundational artificial intelligence. Rather than letting outdated models clutter developer workflows or burying flagship LLMs under niche audio drops, ModelRegistry maintains a clear dual-tier structure:
 
