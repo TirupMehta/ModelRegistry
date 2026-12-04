@@ -15,7 +15,7 @@
     "claude-fable-5-2": {
       "score": 646,
       "tests": 9,
-      "inputs": "4171bb81a38c"
+      "inputs": "1e521a6fd67d"
     },
     "claude-haiku-5-5": {
       "score": 471,
@@ -25,12 +25,12 @@
     "claude-opus-5-5": {
       "score": 611,
       "tests": 10,
-      "inputs": "60b29eaca5d7"
+      "inputs": "4642b07eb980"
     },
     "claude-sonnet-5-5": {
       "score": 587,
       "tests": 10,
-      "inputs": "ecef7617f90d"
+      "inputs": "3608bb94b00f"
     },
     "deepseek-v4-1-flash-1017": {
       "score": 479,
@@ -60,12 +60,12 @@
     "gemini-4-hydrogen": {
       "score": 593,
       "tests": 9,
-      "inputs": "b9739195168f"
+      "inputs": "66988c3eb22a"
     },
     "gemini-4-neon": {
       "score": 626,
       "tests": 9,
-      "inputs": "b390675b98b4"
+      "inputs": "f13e8adf0d2a"
     },
     "glm-5-3": {
       "score": 464,
@@ -75,17 +75,17 @@
     "glm-5-3-flash": {
       "score": 441,
       "tests": 9,
-      "inputs": "630973f09cc4"
+      "inputs": "874f295af019"
     },
     "gpt-6-1-terra": {
       "score": 558,
       "tests": 9,
-      "inputs": "3016eab79adf"
+      "inputs": "8373411d04e7"
     },
     "gpt-6-2-astra": {
       "score": 630,
       "tests": 9,
-      "inputs": "afd3604d6bfa"
+      "inputs": "1b77469e1b7e"
     },
     "gpt-6-2-sol": {
       "score": 600,
@@ -100,7 +100,7 @@
     "kimi-k3-1-pro": {
       "score": 564,
       "tests": 10,
-      "inputs": "6c5e15d9a64d"
+      "inputs": "38a1ad326752"
     },
     "mimo-v2-6-flash": {
       "score": 429,
@@ -110,12 +110,12 @@
     "mimo-v2-6-pro": {
       "score": 466,
       "tests": 10,
-      "inputs": "4c2f5a78380c"
+      "inputs": "8ff590fa5ea2"
     },
     "minimax-m3-1-flash": {
       "score": 473,
       "tests": 9,
-      "inputs": "2cc50d359860"
+      "inputs": "3d399aa6d413"
     },
     "mistral-large-4": {
       "score": 427,
@@ -125,12 +125,12 @@
     "muse-ember": {
       "score": 504,
       "tests": 9,
-      "inputs": "3641437f5185"
+      "inputs": "26952b7cd679"
     },
     "muse-spark-open": {
       "score": 406,
       "tests": 9,
-      "inputs": "5904f8431aba"
+      "inputs": "d420cad8c64c"
     },
     "muse-wonder": {
       "score": 556,
@@ -145,17 +145,17 @@
     "nemotron-3-ultra": {
       "score": 241,
       "tests": 10,
-      "inputs": "9d3e6ec0633f"
+      "inputs": "18ae14f2fe5f"
     },
     "qwen4-max": {
       "score": 549,
       "tests": 9,
-      "inputs": "60d94911e3cb"
+      "inputs": "d986bbab4a4d"
     },
     "tencent-hy4": {
       "score": 496,
       "tests": 9,
-      "inputs": "766507bac642"
+      "inputs": "203973eb0bf8"
     }
   }
 }
