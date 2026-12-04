@@ -172,10 +172,10 @@ export default function VerifyPage() {
             </P>
 
             <P>
-              The signing key lives in this repository's Actions secrets, so a scheduled refresh can
+              The signing key lives in this repository&apos;s Actions secrets, so a scheduled refresh can
               re-sign without a person in the loop. The signature therefore attests that these are the
               files the release pipeline produced and that they have not changed since; it does not
-              attest that a person read every number. That claim belongs to each record's cited sources
+              attest that a person read every number. That claim belongs to each record&apos;s cited sources
               and its last-verified date, which you can check page by page.
             </P>
 
