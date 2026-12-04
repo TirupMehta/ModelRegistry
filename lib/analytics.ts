@@ -1,12 +1,18 @@
 /**
  * Client-side product analytics.
  *
- * PostHog is loaded as its maintained browser bundle from our own /ingest
- * reverse proxy, not imported into the Next.js bundle. The homepage first-load
- * budget is a product constraint (see scripts/test-routes.js), and the full
- * posthog-js SDK would add tens of kilobytes to every visitor's critical path
- * for analytics they never asked to wait for. `next/script` loads it at
- * `lazyOnload`, after the page is usable.
+ * PostHog is loaded as its maintained browser bundle from PostHog's asset host,
+ * not imported into the Next.js bundle. The homepage first-load budget is a
+ * product constraint (see scripts/test-routes.js), and the full posthog-js SDK
+ * would add tens of kilobytes to every visitor's critical path for analytics
+ * they never asked to wait for. `next/script` loads it at `lazyOnload`, after
+ * the page is usable.
+ *
+ * Every analytics request stays on this origin. Events go to /ingest, which
+ * next.config.mjs proxies to PostHog; static assets come from
+ * app/ingest/static, which fetches them once and lets the CDN cache the copy.
+ * That keeps analytics working through blockers that target *.posthog.com
+ * without moving 411 KB of array.js per visitor as Fast Origin Transfer.
  *
  * Everything here is a no-op when NEXT_PUBLIC_POSTHOG_KEY is unset, so a local
  * checkout or a preview deployment without analytics configured behaves
@@ -23,10 +29,18 @@ export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? ""
  */
 export const ANALYTICS_OPT_OUT_KEY = "mr-analytics-opt-out"
 
-/** The real PostHog host. The browser always talks to /ingest instead. */
+/** The real PostHog host the server-side proxy and asset route read from. */
 export const POSTHOG_HOST = (
   process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com"
 ).replace(/\/+$/, "")
+
+/**
+ * The browser loads the bundle from our origin. The route at
+ * app/ingest/static/[...path] fetches it from PostHog's asset host once and
+ * lets the CDN cache it, so the path is first-party but the bytes are not
+ * origin transfer on every visit.
+ */
+export const POSTHOG_SCRIPT_SRC = "/ingest/static/array.js"
 
 /** Dashboard/toolbar host, derived from the ingestion host (US or EU). */
 export const POSTHOG_UI_HOST = POSTHOG_HOST.replace(".i.posthog.com", ".posthog.com")

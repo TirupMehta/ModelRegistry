@@ -495,31 +495,40 @@ if (fs.existsSync(docsNavPath)) {
 }
 
 // 14. Crawl policy. Content pages stay open to search and answer engines, but
-// machine endpoints and the crawler that re-rendered the site in bulk are kept
-// out. A regression here costs requests, not correctness, so it needs a guard.
-const robotsPath = path.resolve(__dirname, "../public/robots.txt")
-checkTrue("robots-exists", fs.existsSync(robotsPath))
-if (fs.existsSync(robotsPath)) {
-  const robots = fs.readFileSync(robotsPath, "utf8")
-  const lines = robots.split("\n").map((line) => line.trim())
-  const group = (agent) => {
-    const start = lines.findIndex((line) => line.toLowerCase() === `user-agent: ${agent}`)
-    if (start === -1) return null
-    const rules = []
-    for (const line of lines.slice(start + 1)) {
-      if (/^user-agent:/i.test(line)) break
-      if (line && !line.startsWith("#")) rules.push(line)
-    }
-    return rules
-  }
-  const everyone = group("*")
-  const metaIndexer = group("meta-webindexer")
-  checkTrue("robots-meta-webindexer-blocked", Boolean(metaIndexer) && metaIndexer.some((rule) => /^disallow:\s*\/$/i.test(rule)))
-  checkTrue("robots-api-not-crawled", Boolean(everyone) && everyone.some((rule) => /^disallow:\s*\/api\//i.test(rule)))
-  checkTrue("robots-data-not-crawled", Boolean(everyone) && everyone.some((rule) => /^disallow:\s*\/data\//i.test(rule)))
-  checkTrue("robots-model-pages-crawled", Boolean(everyone) && everyone.some((rule) => /^allow:\s*\/$/i.test(rule)))
-  checkTrue("robots-no-zero-crawl-delay", !/^crawl-delay:\s*0\s*$/im.test(robots))
-  checkTrue("robots-sitemap-listed", /^sitemap:\s*https:\/\//im.test(robots))
+// machine endpoints, the combinatorial /compare/ space and the crawler that
+// re-rendered the site in bulk are kept out. The published comparison slugs are
+// allowed back explicitly, and must match the sitemap: a blocked URL that is
+// still advertised there is a Search Console error, not a crawl saving.
+const robotsModule = loadTsModule("../app/robots.ts")
+checkTrue("robots-generated", typeof robotsModule.default === "function")
+const robots = typeof robotsModule.default === "function" ? robotsModule.default() : { rules: [] }
+const ruleList = Array.isArray(robots.rules) ? robots.rules : [robots.rules]
+const asList = (value) => (Array.isArray(value) ? value : value ? [value] : [])
+const groupFor = (agent) =>
+  ruleList.find((rule) => asList(rule.userAgent || "*").includes(agent)) || null
+const everyone = groupFor("*")
+const metaIndexer = groupFor("meta-webindexer")
+const allow = asList(everyone?.allow)
+const disallow = asList(everyone?.disallow)
+checkTrue("robots-meta-webindexer-blocked", Boolean(metaIndexer) && asList(metaIndexer.disallow).includes("/"))
+checkTrue("robots-api-not-crawled", disallow.includes("/api/"))
+checkTrue("robots-data-not-crawled", disallow.includes("/data/"))
+checkTrue("robots-ingest-not-crawled", disallow.includes("/ingest/"))
+checkTrue("robots-model-pages-crawled", allow.includes("/"))
+checkTrue("robots-no-zero-crawl-delay", ruleList.every((rule) => !rule.crawlDelay || Number(rule.crawlDelay) > 0))
+checkTrue("robots-sitemap-listed", /^https:\/\//.test(String(robots.sitemap)))
+checkTrue("robots-compare-space-blocked", disallow.includes("/compare/"))
+{
+  const sitemapModule = loadTsModule("../app/sitemap.ts")
+  const sitemap = typeof sitemapModule.default === "function" ? sitemapModule.default() : []
+  const comparePaths = sitemap
+    .map((entry) => new URL(entry.url).pathname)
+    .filter((pathname) => pathname.startsWith("/compare/"))
+  checkTrue("robots-compare-published-listed", comparePaths.length > 0, `${comparePaths.length} published pairs`)
+  const unlisted = comparePaths.filter((pathname) => !allow.includes(pathname))
+  checkTrue("robots-compare-published-allowed", unlisted.length === 0, unlisted.slice(0, 3).join(", "))
+  const stale = allow.filter((pathname) => pathname.startsWith("/compare/") && !comparePaths.includes(pathname))
+  checkTrue("robots-compare-allow-matches-sitemap", stale.length === 0, stale.slice(0, 3).join(", "))
 }
 
 // 15. Security surface: the webhook fails closed, the CSP is published, the

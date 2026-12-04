@@ -14,6 +14,8 @@ import { Disclosure, PageHeader } from "@/components/ui"
 import { withShare } from "@/lib/share"
 
 export const dynamicParams = false
+// Same contract as /best: a build-time board, no time-based ISR.
+export const revalidate = false
 
 export function generateStaticParams() {
   return buildBestAnswers().map((answer) => ({ task: bestSlug(answer.id) }))

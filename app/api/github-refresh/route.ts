@@ -41,8 +41,8 @@ export async function POST(request: Request) {
   if (!secret) {
     // Fail closed. Without a secret there is nothing to verify, and an endpoint
     // that accepts unsigned POSTs from anyone is a free way to churn the cache
-    // and spend the request budget. /open-source still revalidates on its own
-    // schedule; only the push-triggered early refresh stops until this is set.
+    // and spend the request budget. /open-source still has its daily safety
+    // net; only the push-triggered refresh stops until this is set.
     return Response.json(
       {
         status: "error",

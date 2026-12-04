@@ -20,9 +20,11 @@ const GH_HEADERS = {
   "User-Agent": "ModelRegistry-site",
 }
 
-// Pushes and PRs do not need more precision than 15 minutes, and the soft
-// cache keeps the page inside the anonymous API budget on stale-free visits.
-const REVALIDATE = 900
+// The webhook (app/api/github-refresh) clears the "github-repo" tag on every
+// push, so the cache does not need a short clock. A daily fallback keeps the
+// anonymous API budget bounded and the page from freezing if the webhook is
+// ever unconfigured.
+const REVALIDATE = 86400
 
 export type RepoPush = {
   sha: string

@@ -13,6 +13,10 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Disclosure, PageHeader } from "@/components/ui"
 import { withShare } from "@/lib/share"
 
+// The board is computed from the in-repo dataset at build time. It never needs
+// a time-based revalidation, so leaving ISR off keeps writes and reads flat.
+export const revalidate = false
+
 export const metadata: Metadata = withShare({
   title: "Best AI model by task: coding, science, price, context",
   description:

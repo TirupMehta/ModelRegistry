@@ -41,7 +41,7 @@ const layout = read("app/layout.tsx")
 const provider = read("components/posthog-analytics.tsx")
 const analytics = read("lib/analytics.ts")
 check("the root layout mounts the PostHog loader", layout.includes('import PostHogAnalytics from "@/components/posthog-analytics"') && layout.includes("<PostHogAnalytics />"))
-check("the browser bundle is deferred, not in the route bundle", provider.includes('strategy="lazyOnload"') && provider.includes('src="/ingest/static/array.js"'))
+check("the browser bundle is deferred, not in the route bundle", provider.includes('strategy="lazyOnload"') && provider.includes("src={POSTHOG_SCRIPT_SRC}"))
 const bundled = sources.filter((file) => /from\s+["']posthog-js["']|require\(["']posthog-js["']\)/.test(read(file)))
 check("posthog-js is never imported into the Next.js bundle", bundled.length === 0, bundled.join(", "))
 check("the loader renders nothing without a project key", provider.includes("if (!POSTHOG_KEY) return null"))
@@ -69,12 +69,23 @@ check("capture() honours the local opt-out", analytics.includes("isAnalyticsOpte
 check("the privacy page mounts the opt-out switch", read("app/privacy/page.tsx").includes("<AnalyticsOptOut />"))
 check("the switch applies the choice to a running client", read("components/analytics-opt-out.tsx").includes("setAnalyticsOptOut"))
 
-console.log("Proxy and middleware")
+console.log("First-party proxy and cached assets")
 const config = read("next.config.mjs")
-check("PostHog is proxied at /ingest", config.includes('source: "/ingest/static/:path*"') && config.includes('source: "/ingest/:path*"') && config.includes("/ingest"))
-check("trailing-slash redirects are disabled for the proxy", config.includes("skipTrailingSlashRedirect: true"))
+check("events are proxied at /ingest", config.includes('source: "/ingest/:path*"'))
+check("static assets are not rewritten per request", !config.includes('source: "/ingest/static/:path*"'))
+const assetRoute = read("app/ingest/static/array.js/route.ts")
+check("the cached asset route exists", assetRoute.includes("export async function GET"))
+check("the asset route caches at the CDN for a day", assetRoute.includes("s-maxage=86400") && assetRoute.includes("CDN-Cache-Control"))
+check("the asset route reads the regional -assets host", assetRoute.includes('-assets.i.posthog.com'))
+check("the asset route serves one known file, not an open proxy", assetRoute.includes("/static/array.js") && !assetRoute.includes("params"))
 const middleware = read("middleware.ts")
 check("middleware skips /ingest", middleware.includes("ingest(?:/|$)") && middleware.includes('"/ingest/"'))
+check("the browser bundle is same-origin", analytics.includes('POSTHOG_SCRIPT_SRC = "/ingest/static/array.js"'))
+check("events post to the same-origin proxy", analytics.includes('api_host: "/ingest"'))
+check(
+  "the privacy page describes the /ingest forward",
+  /<Key>\/ingest<\/Key> on this domain/.test(read("app/privacy/page.tsx").replace(/\s+/g, " ")),
+)
 
 console.log("Events and data minimisation")
 const waitlist = read("app/api/alerts/waitlist/route.ts")
@@ -138,6 +149,7 @@ const env = read(".env.example")
 check(".env.example documents the project key and host", env.includes("NEXT_PUBLIC_POSTHOG_KEY") && env.includes("NEXT_PUBLIC_POSTHOG_HOST"))
 check("the privacy page names PostHog and the regional host", read("app/privacy/page.tsx").includes("PostHog") && read("app/privacy/page.tsx").includes("EU region"))
 check("the Markdown privacy policy matches", read("lib/markdown.ts").includes("**Analytics**: Vercel Analytics and Speed Insights") && read("lib/markdown.ts").includes("PostHog records page views"))
+check("the Markdown policy matches the /ingest forward", read("lib/markdown.ts").includes("The browser talks to /ingest on this domain"))
 check("the README explains setup", read("README.md").includes("NEXT_PUBLIC_POSTHOG_KEY=phc_") && read("README.md").includes("Discard client IP data"))
 
 if (failures > 0) {

@@ -24,8 +24,12 @@ export const metadata: Metadata = withShare({
   },
 }, { page: "/open-source" }, "/open-source")
 
-// Re-render on the same cadence as the live data cache below.
-export const revalidate = 900
+// This is the only page that reads a live third-party API, so it is the only
+// route with a revalidation window. The GitHub webhook (/api/github-refresh)
+// clears the github-repo tag and this path on every push, which is the real
+// refresh. The daily window is a safety net for a deployment whose webhook is
+// not configured; it is not the source of freshness.
+export const revalidate = 86400
 
 function H2({ children }: { children: React.ReactNode }) {
   return (

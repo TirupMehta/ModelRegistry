@@ -24,6 +24,10 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
+// Comparison pages render from the in-repo dataset only. Static forever per
+// deploy keeps ISR writes at zero; a data change arrives with the next build.
+export const revalidate = false
+
 export function generateStaticParams() {
   return comparisonPairs(modelsData).map((pair) => ({
     slug: compareHref(pair.a, pair.b).replace("/compare/", ""),

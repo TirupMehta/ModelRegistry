@@ -15,16 +15,14 @@ const RATE_LIMIT_HEADERS = [
 ]
 
 /**
- * PostHog reverse proxy. Analytics requests go to /ingest on our own origin,
- * which keeps them first-party and working through blockers that target
- * *.posthog.com. The browser bundle is served from PostHog's asset host; events
- * go to the ingestion host. Both default to the US Cloud region and follow
+ * PostHog ingestion proxy. Capture, decide and flags go to /ingest on our own
+ * origin, which keeps them first-party and working through blockers that target
+ * *.posthog.com. Static assets are not rewritten here: app/ingest/static/[...path]
+ * fetches and CDN-caches them, so a visitor's array.js is not origin transfer on
+ * every page view. Both default to the US Cloud region and follow
  * NEXT_PUBLIC_POSTHOG_HOST for EU or self-hosted installs.
  */
 const posthogHost = (process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/+$/, "")
-const posthogAssetsHost = /^https:\/\/[a-z0-9-]+\.i\.posthog\.com$/.test(posthogHost)
-  ? posthogHost.replace(".i.posthog.com", "-assets.i.posthog.com")
-  : posthogHost
 
 const nextConfig = {
   reactStrictMode: true,
@@ -113,12 +111,9 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        // PostHog's browser bundle and its lazily loaded dependencies.
-        source: "/ingest/static/:path*",
-        destination: `${posthogAssetsHost}/static/:path*`,
-      },
-      {
-        // Capture, decide and other ingestion endpoints.
+        // Capture, decide and flags. Static assets under /ingest/static are a
+        // filesystem route (app/ingest/static), which takes precedence over
+        // this afterFiles rewrite and serves them from cache.
         source: "/ingest/:path*",
         destination: `${posthogHost}/:path*`,
       },

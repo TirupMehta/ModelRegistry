@@ -2,14 +2,15 @@
 
 import Script from "next/script"
 import { useRef } from "react"
-import { POSTHOG_KEY, analyticsConfig, flushAnalytics } from "@/lib/analytics"
+import { POSTHOG_KEY, POSTHOG_SCRIPT_SRC, analyticsConfig, flushAnalytics } from "@/lib/analytics"
 
 /**
  * Loads PostHog's maintained browser bundle after the page is interactive.
  *
- * The script is served through our /ingest reverse proxy (next.config.mjs),
- * which keeps analytics requests first-party and avoids the SDK living in the
- * Next.js bundle. Rendering nothing without a project key means an
+ * The script is served from our own origin through a CDN-cached route
+ * (app/ingest/static), so blockers that target *.posthog.com do not drop it and
+ * the 411 KB bundle is not origin transfer on every visit. The SDK still never
+ * enters the Next.js bundle. Rendering nothing without a project key means an
  * unconfigured checkout sends no analytics at all.
  */
 export default function PostHogAnalytics() {
@@ -29,7 +30,7 @@ export default function PostHogAnalytics() {
   return (
     <Script
       id="posthog-array"
-      src="/ingest/static/array.js"
+      src={POSTHOG_SCRIPT_SRC}
       strategy="lazyOnload"
       onLoad={start}
       onReady={start}

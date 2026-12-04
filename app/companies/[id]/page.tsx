@@ -15,6 +15,10 @@ interface Props {
 
 const SITE_URL = "https://modelregistry.tirup.in"
 
+// Lab profiles are built from in-repo records. No timer, no ISR writes: a
+// record edit deploys a new static page.
+export const revalidate = false
+
 export async function generateStaticParams() {
   return Object.keys(companies).map((id) => ({ id }))
 }

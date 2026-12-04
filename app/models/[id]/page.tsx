@@ -22,6 +22,11 @@ interface Props {
   params: Promise<{ id: string }>
 }
 
+// Every record is in-repo and baked at build time. A data change ships with a
+// deploy, so there is nothing to revalidate on a timer: no ISR writes, no
+// background re-render, and no stale-window read. Rebuild to publish a change.
+export const revalidate = false
+
 export async function generateStaticParams() {
   return modelsData.map((m) => ({ id: m.id }))
 }

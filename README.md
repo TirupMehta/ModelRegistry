@@ -274,7 +274,7 @@ Copy `.env.example` to `.env.local` for optional services. Analytics is off unle
 
 PostHog records page views and a few explicit product events (model views, comparisons, copied prompts, completed waitlist signups). It is wired for privacy: no session recording, autocapture, heatmaps, surveys, ad cookies or cross-site tracking; Do Not Track is honoured; form text is never sent. Visitors can turn analytics off on `/privacy`; the choice is stored locally and applied to the client as `opt_out_capturing_by_default`.
 
-The browser bundle is served through a first-party `/ingest` reverse proxy and loaded at `lazyOnload`, keeping the SDK out of the Next.js first-load JavaScript. Server-side events (waitlist signups) use `posthog-node`.
+The browser bundle is served first-party from `/ingest/static`, a CDN-cached route that fetches it from PostHog once per day, and loaded at `lazyOnload`. That keeps analytics working through blockers without moving the 411 KB bundle as origin transfer on every visit, and keeps the SDK out of the Next.js first-load JavaScript. Events are proxied through `/ingest`; server-side events (waitlist signups) use `posthog-node`.
 
 The privacy policy lives at `/privacy` and the terms of use at `/terms`; both are mirrored in Markdown, `llms.txt` and the MCP resources. When you change what is collected, update both the page and `lib/markdown.ts`, then run `node scripts/test-analytics.js`.
 
