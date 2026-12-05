@@ -182,7 +182,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
             <button
               onClick={handleClose}
               aria-label="Close dialog"
-              className="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md text-fg-muted hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/[0.06] active:scale-[0.985] transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md text-fg-muted hover:text-fg-strong hover:bg-black/5 dark:hover:bg-white/[0.06] active:scale-[0.985] transition-colors duration-150 cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -377,7 +377,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
               href={model.links.playground}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-1.5 text-small font-sans font-medium px-3.5 py-2 rounded-md border border-black/10 dark:border-white/[0.08] hover:border-accent hover:text-accent-ink transition-colors duration-150 text-black dark:text-zinc-300 cursor-pointer"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-1.5 text-small font-sans font-medium px-3.5 py-2 rounded-md border border-black/10 dark:border-white/[0.08] hover:border-accent hover:text-accent-ink transition-colors duration-150 text-fg-strong cursor-pointer"
             >
               <span>Open playground</span>
               <ExternalLink size={12} className="opacity-60" />
@@ -388,7 +388,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
               href={model.links.weights}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-1.5 text-small font-sans font-medium px-3.5 py-2 rounded-md border border-black/10 dark:border-white/[0.08] hover:border-accent hover:text-accent-ink transition-colors duration-150 text-black dark:text-zinc-300 cursor-pointer"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-1.5 text-small font-sans font-medium px-3.5 py-2 rounded-md border border-black/10 dark:border-white/[0.08] hover:border-accent hover:text-accent-ink transition-colors duration-150 text-fg-strong cursor-pointer"
             >
               <span>Hugging Face weights</span>
               <ExternalLink size={12} className="opacity-60" />

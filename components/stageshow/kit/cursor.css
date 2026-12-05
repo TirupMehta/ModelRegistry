@@ -18,6 +18,12 @@
     transition-duration: 0.6s;
   }
 
+  /* Never painted at the stage's origin while it waits for its first
+     placement (the server HTML has no transform yet). */
+  .ss-cursor[data-unplaced] {
+    opacity: 0;
+  }
+
   .ss-cursor__press {
     display: grid;
     /* The glyphs' hotspots meet at 0,0; pressing keeps that contact fixed. */

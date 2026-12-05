@@ -12,7 +12,7 @@ import { Check, ChevronDown } from "lucide-react"
 
 export type SelectOption = [string, string]
 
-export const fieldClass = "h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 text-small text-black transition-colors hover:border-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/30 dark:text-white dark:hover:border-white/40"
+export const fieldClass = "h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 text-small text-fg-strong transition-colors hover:border-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/30 dark:hover:border-white/40"
 export const labelClass = "mb-1.5 block text-caption font-medium text-fg-muted"
 
 export default function Select({

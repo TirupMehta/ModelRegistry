@@ -109,19 +109,19 @@ export function mcpLandingHtml(): string {
 <title>ModelRegistry MCP server</title>
 <meta name="description" content="Hosted Model Context Protocol server for the open frontier AI model registry: no auth, stateless JSON-RPC 2.0, 6 tools." />
 <style>
-  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 50.6rem; margin: 0 auto; padding: 2rem 1rem 4rem; color: #111; line-height: 1.6; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 50.6rem; margin: 0 auto; padding: 2rem 1rem 4rem; color: #26231f; background: #f3f0e9; line-height: 1.6; }
   @media (min-width: 768px) { body { padding: 2rem 5.5rem 4rem; } }
-  @media (prefers-color-scheme: dark) { body { background: #0a0a0a; color: #e5e5e5; } pre, code { background: #1a1a1a; } a { color: #ff7347; } }
+  @media (prefers-color-scheme: dark) { body { background: #111111; color: #eeeeee; } pre, code { background: #191919; } a { color: #ffa057; } }
   h1 { font-size: 1.875rem; letter-spacing: -0.02em; margin-bottom: .25rem; }
   h2 { margin-top: 2rem; font-size: 1.25rem; letter-spacing: -0.01em; }
-  pre { background: #f4f4f5; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; }
+  pre { background: #faf8f3; border: 1px solid rgba(60, 45, 20, 0.12); padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-  th, td { border: 1px solid rgba(0,0,0,.1); padding: .5rem .75rem; text-align: left; font-size: .9rem; }
-  @media (prefers-color-scheme: dark) { th, td { border-color: rgba(255,255,255,.1); } }
-  a { color: #ff5d2e; }
-  .eyebrow { letter-spacing: .02em; font-size: .7rem; color: #737373; font-weight: 600; }
-  .url { font-family: ui-monospace, monospace; font-size: .9rem; color: #ff5d2e; }
+  th, td { border: 1px solid rgba(60, 45, 20, 0.12); padding: .5rem .75rem; text-align: left; font-size: .9rem; }
+  @media (prefers-color-scheme: dark) { th, td { border-color: rgba(255, 255, 255, 0.09); } }
+  a { color: #aa3e18; }
+  .eyebrow { letter-spacing: .02em; font-size: .7rem; color: #6f6a63; font-weight: 600; }
+  .url { font-family: ui-monospace, monospace; font-size: .9rem; color: #aa3e18; }
 </style>
 </head>
 <body>

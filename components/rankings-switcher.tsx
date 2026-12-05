@@ -26,7 +26,7 @@ export default function RankingsSwitcher({ current }: { current: (typeof VIEWS)[
             className={
               active
                 ? "ink-solid inline-flex min-h-9 items-center rounded-full px-3.5 font-medium"
-                : "inline-flex min-h-9 items-center rounded-full border border-black/10 px-3.5 text-fg-muted transition-colors hover:text-black dark:border-white/15 dark:hover:text-white"
+                : "inline-flex min-h-9 items-center rounded-full border border-black/10 px-3.5 text-fg-muted transition-colors hover:text-fg-strong dark:border-white/15"
             }
           >
             {view.label}

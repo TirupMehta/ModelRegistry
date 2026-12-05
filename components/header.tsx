@@ -73,7 +73,7 @@ export default function Header() {
               <a
                 href="/suggest"
                 title="Suggest a model for review"
-                className="ink-solid group inline-flex h-8 cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2.5 text-caption font-sans font-medium shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-accent hover:bg-accent hover:shadow-md hover:shadow-accent/20 active:scale-[0.97] sm:gap-1.5 sm:px-3 sm:text-small dark:hover:bg-accent dark:hover:"
+                className="ink-solid group inline-flex h-8 cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2.5 text-caption font-sans font-medium shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-accent hover:bg-accent hover:shadow-md hover:shadow-accent/20 active:scale-[0.97] sm:gap-1.5 sm:px-3 sm:text-small dark:hover:bg-accent"
               >
                 <GitPullRequest
                   size={12}
@@ -85,7 +85,7 @@ export default function Header() {
               </a>
 
               <AnimatedThemeToggler
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white/60 text-fg-muted transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-black/20 hover:bg-black/5 hover:text-black active:scale-95 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white/60 text-fg-muted transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-black/20 hover:bg-black/5 hover:text-fg-strong active:scale-95 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06]"
               />
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function Header() {
 
         {/* ── Segmented Navigation Line ──────────────────────────────────── */}
         <div className="mb-4 flex items-center gap-3 overflow-visible border-b border-black/5 pb-3 sm:justify-between sm:gap-4 dark:border-white/[0.07]">
-          <TextWithBlur delay={100} className="min-w-0 flex-1 sm:flex-none w-full sm:w-auto max-w-full">
+          <TextWithBlur className="min-w-0 flex-1 sm:flex-none w-full sm:w-auto max-w-full">
             <HeaderNav />
           </TextWithBlur>
 

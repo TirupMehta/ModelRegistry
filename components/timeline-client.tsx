@@ -37,13 +37,13 @@ export default function TimelineClient({ models }: { models: ModelListItem[] }) 
   return (
     <>
       <section className="section page">
-        <TextWithBlur delay={120}>
+        <TextWithBlur>
           <PageHeader title="AI model release timeline" lead="Every tracked model checkpoint, newest first. Select a row for the full record." />
         </TextWithBlur>
 
         <div className="space-y-10">
-          {Object.entries(groupedTimeline).map(([monthYear, models], gIndex) => (
-            <TextWithBlur key={monthYear} delay={gIndex * 40}>
+          {Object.entries(groupedTimeline).map(([monthYear, models]) => (
+            <TextWithBlur key={monthYear}>
               <section id={monthYear.toLowerCase().replace(/[^a-z0-9]+/g, "-")} aria-label={monthYear} className="scroll-mt-24">
                 <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">
                   {monthYear}

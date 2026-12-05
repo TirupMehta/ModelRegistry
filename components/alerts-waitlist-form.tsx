@@ -173,7 +173,7 @@ export default function AlertsWaitlistForm({
           placeholder="name@example.com"
           disabled={submitting}
           style={{ outline: "none" }}
-          className="w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 py-2.5 text-body font-sans text-black shadow-sm placeholder:text-fg-muted transition-colors duration-150 focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/20 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-zinc-500"
+          className="w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 py-2.5 text-body font-sans text-fg-strong shadow-sm placeholder:text-fg-muted transition-colors duration-150 focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/20 disabled:cursor-not-allowed disabled:opacity-60"
         />
         {!embedded && (
           <p id={`${emailId}-hint`} className="text-small font-sans text-fg-muted">

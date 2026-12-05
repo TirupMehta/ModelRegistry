@@ -6,7 +6,7 @@ import { DEFAULT_MODEL_FILTERS, hasActiveModelFilters, type ModelFilters } from 
 import Select, { labelClass, type SelectOption } from "@/components/select"
 import { RotateCcw, SlidersHorizontal, X } from "lucide-react"
 
-const inputClass = "h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 text-small tabular-nums text-black transition-colors placeholder:text-fg-muted hover:border-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/30 dark:text-white dark:placeholder:text-zinc-400 dark:hover:border-white/40"
+const inputClass = "h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 text-small tabular-nums text-fg-strong transition-colors placeholder:text-fg-muted hover:border-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/30 dark:hover:border-white/40"
 
 export default function ModelFilterControls({
   filters,

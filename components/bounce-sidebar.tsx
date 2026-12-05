@@ -189,7 +189,7 @@ export function BounceSidebar({
           "flex w-full cursor-pointer items-center rounded-lg p-1 text-left text-body transition-colors duration-200",
           isActive
             ? "text-fg-strong"
-            : "text-fg-muted hover:text-black dark:hover:text-white",
+            : "text-fg-muted hover:text-fg-strong",
         );
 
         return (

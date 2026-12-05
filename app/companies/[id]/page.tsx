@@ -195,7 +195,7 @@ export default async function CompanyPage({ params }: Props) {
         </TextWithBlur>
 
         {/* Lab header: name, where, link, one line of counts, then the description. */}
-        <TextWithBlur delay={80}>
+        <TextWithBlur>
           <header className="mb-10">
             <h1 className="font-display text-page font-semibold tracking-tight text-fg-strong">{lab.name}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-fg-muted">
@@ -220,7 +220,7 @@ export default async function CompanyPage({ params }: Props) {
         </TextWithBlur>
 
         {/* Visible answer matching the FAQPage schema; folded so it does not repeat the description. */}
-        <TextWithBlur delay={110}>
+        <TextWithBlur>
           <details className="tile group mb-10 px-4 py-3">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-small font-medium text-fg-strong [&::-webkit-details-marker]:hidden">
               <h2 className="text-small font-medium">What is the latest AI model from {lab.name}?</h2>
@@ -235,13 +235,13 @@ export default async function CompanyPage({ params }: Props) {
           </details>
         </TextWithBlur>
 
-        <TextWithBlur delay={140}>
+        <TextWithBlur>
           <h2 className="mb-5 font-display text-heading font-semibold tracking-tight text-fg-strong">Releases</h2>
         </TextWithBlur>
 
         <div className="space-y-8">
-          {Object.entries(groupedTimeline).map(([monthYear, group], gIndex) => (
-            <TextWithBlur key={monthYear} delay={Math.min(gIndex * 40, 160)}>
+          {Object.entries(groupedTimeline).map(([monthYear, group]) => (
+            <TextWithBlur key={monthYear}>
               <section aria-label={monthYear}>
                 <h3 className="mb-3 text-small font-medium text-fg-muted">
                   {monthYear} <span className="font-normal">· {group.length} {group.length === 1 ? "release" : "releases"}</span>

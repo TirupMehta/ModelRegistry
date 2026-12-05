@@ -1,23 +1,28 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Moon, Sun } from "lucide-react"
 import { flushSync } from "react-dom"
+import { Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { toggleFeedback } from "@/lib/feedback"
 
-interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
-  duration?: number
+type AnimatedThemeTogglerProps = React.ComponentPropsWithoutRef<"button">
+
+type ViewTransitionDoc = Document & {
+  startViewTransition?: (callback: () => void) => { finished?: Promise<void> }
 }
 
-export const AnimatedThemeToggler = ({
-  className,
-  duration = 400,
-  ...props
-}: AnimatedThemeTogglerProps) => {
+// The theme switch. The old expanding-circle wipe is gone: a toggle now
+// crossfades the page through the browser's view transition (see
+// globals.css), or changes instantly where that is unsupported or unwanted.
+export const AnimatedThemeToggler = ({ className, ...props }: AnimatedThemeTogglerProps) => {
   const [isDark, setIsDark] = useState(false)
-  const buttonRef = useRef<HTMLButtonElement>(null)
+  // Bumped on every toggle so a late cleanup from an earlier one cannot
+  // remove the transition lock of the one still running.
+  const swapId = useRef(0)
 
+  // The theme class is set by the boot script before hydration, and can also
+  // be toggled elsewhere, so the icon follows the document, not local state.
   useEffect(() => {
     const updateTheme = () => {
       setIsDark(document.documentElement.classList.contains("dark"))
@@ -34,87 +39,51 @@ export const AnimatedThemeToggler = ({
     return () => observer.disconnect()
   }, [])
 
+  const applyTheme = useCallback(() => {
+    const root = document.documentElement
+    const newTheme = !root.classList.contains("dark")
+    setIsDark(newTheme)
+    root.classList.toggle("dark", newTheme)
+    localStorage.setItem("theme", newTheme ? "dark" : "light")
+    // Keep browser chrome in step with the page.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", newTheme ? "#111111" : "#f3f0e9")
+  }, [])
+
   const toggleTheme = useCallback(() => {
     toggleFeedback()
-    const button = buttonRef.current
-    if (!button) return
-
-    const viewportWidth = window.visualViewport?.width ?? window.innerWidth
-    const viewportHeight = window.visualViewport?.height ?? window.innerHeight
-
-    const { top, left, width, height } = button.getBoundingClientRect()
-    const x = left + width / 2
-    const y = top + height / 2
-
-    const maxRadius = Math.hypot(
-      Math.max(x, viewportWidth - x),
-      Math.max(y, viewportHeight - y)
-    )
-
-    const applyTheme = () => {
-      const isCurrentlyDark = document.documentElement.classList.contains("dark")
-      const newTheme = !isCurrentlyDark
-      setIsDark(newTheme)
-      if (newTheme) {
-        document.documentElement.classList.add("dark")
-      } else {
-        document.documentElement.classList.remove("dark")
-      }
-      localStorage.setItem("theme", newTheme ? "dark" : "light")
+    const root = document.documentElement
+    const doc = document as ViewTransitionDoc
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const id = ++swapId.current
+    const release = () => {
+      if (id === swapId.current) root.classList.remove("no-transitions")
     }
-
-    const doc = document as Document & {
-      startViewTransition?: (callback: () => void) => {
-        ready?: Promise<void>
-      }
-    }
-
-    if (typeof doc.startViewTransition !== "function") {
-      applyTheme()
-      return
-    }
-
-    const clipPath = [
-      `circle(0px at ${x}px ${y}px)`,
-      `circle(${maxRadius}px at ${x}px ${y}px)`,
-    ]
-
-    try {
-      const transition = doc.startViewTransition(() => {
-        flushSync(applyTheme)
-      })
-
-      if (transition?.ready) {
-        transition.ready.then(() => {
-          document.documentElement.animate(
-            { clipPath },
-            {
-              duration,
-              easing: "ease-in-out",
-              fill: "forwards",
-              pseudoElement: "::view-transition-new(root)",
-            }
-          )
-        })
-      }
-    } catch {
+    // Swap with no element-level transitions running: otherwise the centre
+    // content and the page around it fade at their own speeds and the two
+    // crossfade on top of each other.
+    const swap = () => {
+      root.classList.add("no-transitions")
       applyTheme()
     }
-  }, [duration])
+    if (typeof doc.startViewTransition === "function" && !reduced) {
+      const transition = doc.startViewTransition(() => flushSync(swap))
+      transition.finished?.then(release, release)
+    } else {
+      swap()
+      requestAnimationFrame(() => requestAnimationFrame(release))
+    }
+  }, [applyTheme])
 
   return (
     <button
       type="button"
-      ref={buttonRef}
       onClick={toggleTheme}
       className={cn("transition-colors", className)}
       {...props}
     >
-      {isDark ? (
-        <Sun size={15} />
-      ) : (
-        <Moon size={15} />
-      )}
+      {isDark ? <Sun size={15} /> : <Moon size={15} />}
       <span className="sr-only">Toggle theme</span>
     </button>
   )

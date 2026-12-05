@@ -27,7 +27,7 @@ export default function CompaniesClient({ models }: { models: ModelListItem[] })
     <>
 
       <section className="section page">
-        <TextWithBlur delay={120}>
+        <TextWithBlur>
           <PageHeader
             title="Laboratories"
             lead="Every lab we track, with its main model and its newest release. Select a model for its record."
@@ -35,7 +35,7 @@ export default function CompaniesClient({ models }: { models: ModelListItem[] })
         </TextWithBlur>
 
         <ul className="space-y-4">
-          {companyList.map((company, index) => {
+          {companyList.map((company) => {
             const flagshipModel = models.find((m) => m.companyId === company.id && m.isCompanyFlagship)
             const latestDrop = models.find(
               (m) => m.companyId === company.id && m.isLatestCheckpoint && m.id !== flagshipModel?.id,
@@ -56,7 +56,7 @@ export default function CompaniesClient({ models }: { models: ModelListItem[] })
             ].filter((row): row is { model: ModelListItem; label: string; meta: string } => Boolean(row))
 
             return (
-              <TextWithBlur key={company.id} delay={index * 35}>
+              <TextWithBlur key={company.id}>
                 <li id={company.id} className="tile scroll-mt-24 p-5 sm:p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <Link

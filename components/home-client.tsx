@@ -12,8 +12,13 @@ import { folioFor, newestReleaseMonth } from "@/lib/registry"
 import { selectFeedback, tapFeedback, successFeedback } from "@/lib/feedback"
 import { ArrowUpRight, Copy, Check, X, Search, SearchX } from "lucide-react"
 import ModelFilterControls from "@/components/model-filter-controls"
-import RecordDemo from "@/components/stageshow/record-demo"
+import dynamic from "next/dynamic"
 import type { Card as DemoCard } from "@/components/stageshow/record-demo-cards"
+
+// Code-split, not deferred: the demo is part of the hero and must be in the
+// first HTML, so it keeps server rendering and only its JS moves to its own
+// chunk. The stage-show kit then never runs on pages that do not show it.
+const RecordDemo = dynamic(() => import("@/components/stageshow/record-demo"))
 import { DEFAULT_MODEL_FILTERS, filterModels, type ModelFilters } from "@/lib/model-filters"
 
 type ViewTab = "flagships" | "latest-drops" | "open-weights" | "visual" | "all"
@@ -247,7 +252,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
       <section className="section page">
         {/* Index: search, filters, then the ledger itself. */}
-        <TextWithBlur delay={180}>
+        <TextWithBlur>
           <div className="mb-2 mt-8 flex flex-col gap-3 md:mt-10 lg:flex-row lg:items-center lg:justify-between">
             {/* Unified Segmented Filter Track - grid-cols-5 so the five tabs
                 always fill the track exactly on every screen width (no
@@ -258,7 +263,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
                   activeTab === "flagships"
                     ? "ink-solid font-medium shadow-sm"
-                    : "text-fg-muted hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                    : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
                 Flagships <span className="hidden sm:inline opacity-60 tabular-nums text-caption">{counts.flagships}</span>
@@ -270,7 +275,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
                   activeTab === "latest-drops"
                     ? "ink-solid font-medium shadow-sm"
-                    : "text-fg-muted hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                    : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
                 <span className="sm:hidden">New</span><span className="hidden sm:inline">New Drops</span> <span className="hidden sm:inline opacity-60 tabular-nums text-caption">{counts.latestDrops}</span>
@@ -281,7 +286,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
                   activeTab === "open-weights"
                     ? "ink-solid font-medium shadow-sm"
-                    : "text-fg-muted hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                    : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
                 <span className="sm:hidden">Open</span>
@@ -293,7 +298,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
                   activeTab === "visual"
                     ? "ink-solid font-medium shadow-sm"
-                    : "text-fg-muted hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                    : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
                 Visual <span className="hidden sm:inline opacity-60 tabular-nums text-caption">{counts.visual}</span>
@@ -304,7 +309,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
                   activeTab === "all"
                     ? "ink-solid font-medium shadow-sm"
-                    : "text-fg-muted hover:text-black dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                    : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
                 All <span className="hidden sm:inline opacity-60 tabular-nums text-caption">{counts.all}</span>
@@ -328,7 +333,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search models"
-                className="h-9 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] pl-8 pr-16 text-small font-sans text-black transition-colors duration-150 placeholder:text-fg-muted focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/20 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-zinc-400"
+                className="no-native-clear h-9 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] pl-8 pr-16 text-small font-sans text-fg-strong transition-colors duration-150 placeholder:text-fg-muted focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/20 disabled:cursor-not-allowed disabled:opacity-60"
               />
               <ModelFilterControls
                 filters={filters}
@@ -400,20 +405,13 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
               return (
                 // Rows past the limit stay in the page (so find-in-page and crawlers still see them) but are not shown.
-                <TextWithBlur key={model.id} delay={Math.min(index * 20, 200)} className={collapsed && index >= COLLAPSED_COUNT ? "hidden" : ""}>
-                  <div
+                <TextWithBlur key={model.id} className={collapsed && index >= COLLAPSED_COUNT ? "hidden" : ""}>
+                  <button
+                    type="button"
                     onClick={() => openModel(model)}
-                    role="button"
-                    tabIndex={0}
                     aria-label={`View details for ${model.name}`}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault()
-                        openModel(model)
-                      }
-                    }}
                     className={[
-                      "group block cursor-pointer transition-colors duration-150 active:scale-[0.985] sm:active:scale-100",
+                      "group block w-full cursor-pointer text-left transition-colors duration-150 active:scale-[0.985] sm:active:scale-100",
                       // Mobile: true card
                       "rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--surface-raised)] p-4 shadow-sm active:border-accent/50",
                       // Desktop ledger row only where there is room for the
@@ -519,7 +517,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                         </p>
                       )}
                     </div>
-                  </div>
+                  </button>
                 </TextWithBlur>
               )
             })
@@ -544,7 +542,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
         </div>
 
         {/* Use the data: the same tile surface, laid out as four endpoints. */}
-        <TextWithBlur delay={320}>
+        <TextWithBlur>
           <section aria-labelledby="data-heading" className="mt-16">
             <div className="flex items-baseline justify-between gap-3">
               <h2 id="data-heading" className="font-display text-heading font-semibold tracking-tight text-fg-strong">

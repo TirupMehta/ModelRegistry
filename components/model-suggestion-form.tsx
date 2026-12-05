@@ -4,7 +4,7 @@ import { useState } from "react"
 import { ArrowUpRight, ExternalLink } from "lucide-react"
 import { capture } from "@/lib/analytics"
 
-const inputClass = "w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 py-2.5 text-body text-fg-strong placeholder:text-fg-muted dark:placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-ink/20"
+const inputClass = "w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 py-2.5 text-body text-fg-strong placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-accent-ink/20"
 
 export default function ModelSuggestionForm() {
   const [issueUrl, setIssueUrl] = useState("")

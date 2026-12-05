@@ -53,6 +53,11 @@ const config: Config = {
           "monospace",
         ],
       },
+      // The one motion curve. Named so a component asks for "settle" instead
+      // of retyping the bezier and drifting onto Tailwind's default ease.
+      transitionTimingFunction: {
+        settle: "cubic-bezier(0.32, 0.72, 0, 1)",
+      },
     },
   },
   plugins: [

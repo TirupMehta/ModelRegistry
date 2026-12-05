@@ -49,12 +49,12 @@ export default function AnalyticsOptOut() {
           aria-labelledby="analytics-choice-label"
           onClick={() => change(enabled)}
           disabled={!ready}
-          className="inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-black/15 p-0.5 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:opacity-50 dark:border-white/20"
+          className="inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-black/15 p-0.5 transition-colors duration-300 ease-settle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:opacity-50 dark:border-white/20"
           style={{ backgroundColor: enabled ? "rgb(var(--accent-rgb))" : "transparent" }}
         >
           <span
             aria-hidden="true"
-            className="block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+            className="block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-300 ease-settle"
             style={{ transform: enabled ? "translateX(20px)" : "translateX(0)" }}
           />
         </button>

@@ -447,7 +447,7 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
                   className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
                     activeSnippetTab === "curl"
                       ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
-                      : "text-fg-muted hover:text-black dark:hover:text-white"
+                      : "text-fg-muted hover:text-fg-strong"
                   }`}
                 >
                   cURL
@@ -457,7 +457,7 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
                   className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
                     activeSnippetTab === "python"
                       ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
-                      : "text-fg-muted hover:text-black dark:hover:text-white"
+                      : "text-fg-muted hover:text-fg-strong"
                   }`}
                 >
                   Python
@@ -467,7 +467,7 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
                   className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
                     activeSnippetTab === "local"
                       ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
-                      : "text-fg-muted hover:text-black dark:hover:text-white"
+                      : "text-fg-muted hover:text-fg-strong"
                   }`}
                 >
                   {model.openWeights ? "Ollama / vLLM" : "Terminal CLI"}

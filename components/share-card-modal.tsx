@@ -902,7 +902,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
               <button
                 onClick={onClose}
                 aria-label="Close share studio"
-                className="p-1 rounded text-fg-muted hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+                className="p-1 rounded text-fg-muted hover:text-fg-strong transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -919,7 +919,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                   className={`px-2.5 py-2 rounded text-small font-sans transition-colors cursor-pointer flex flex-col items-center gap-1 ${
                     ratio === "story"
                       ? "ink-solid font-medium shadow-xs"
-                      : "text-fg-muted hover:text-black dark:hover:text-white"
+                      : "text-fg-muted hover:text-fg-strong"
                   }`}
                 >
                   <span>9:16</span>
@@ -930,7 +930,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                   className={`px-2.5 py-2 rounded text-small font-sans transition-colors cursor-pointer flex flex-col items-center gap-1 ${
                     ratio === "square"
                       ? "ink-solid font-medium shadow-xs"
-                      : "text-fg-muted hover:text-black dark:hover:text-white"
+                      : "text-fg-muted hover:text-fg-strong"
                   }`}
                 >
                   <span>1:1</span>
@@ -941,7 +941,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                   className={`px-2.5 py-2 rounded text-small font-sans transition-colors cursor-pointer flex flex-col items-center gap-1 ${
                     ratio === "landscape"
                       ? "ink-solid font-medium shadow-xs"
-                      : "text-fg-muted hover:text-black dark:hover:text-white"
+                      : "text-fg-muted hover:text-fg-strong"
                   }`}
                 >
                   <span>16:9</span>
@@ -968,7 +968,8 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                   }`}
                 >
                   <span>Obsidian Noir</span>
-                  <span className="w-3.5 h-3.5 rounded-full bg-[var(--bg)] border border-white/20 shrink-0" />
+                  {/* The swatch shows the card's own paper, not the page's. */}
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#0C0D10] border border-white/20 shrink-0" />
                 </button>
                 <button
                   onClick={() => {
@@ -982,7 +983,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                   }`}
                 >
                   <span>Vellum Archival</span>
-                  <span className="w-3.5 h-3.5 rounded-full bg-[var(--bg)] border border-black/20 shrink-0" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#F7F7F4] border border-black/20 shrink-0" />
                 </button>
               </div>
             </div>
@@ -1013,7 +1014,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
             <button
               onClick={handleDownload}
               disabled={isRendering}
-              className="w-full py-2.5 px-3.5 rounded-md border border-black/10 dark:border-white/[0.09] text-black dark:text-zinc-200 font-sans text-small font-medium hover:border-accent hover:text-accent-ink transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer bg-[var(--tile)] dark:bg-white/[0.03]"
+              className="w-full py-2.5 px-3.5 rounded-md border border-black/10 dark:border-white/[0.09] text-fg-strong font-sans text-small font-medium hover:border-accent hover:text-accent-ink transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer bg-[var(--tile)] dark:bg-white/[0.03]"
             >
               <Download size={14} />
               <span>Download PNG ({ratio})</span>
@@ -1022,7 +1023,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
             {/* Native Mobile Share (if supported) */}
             <button
               onClick={handleNativeShare}
-              className="w-full py-2 px-3 rounded text-caption font-sans text-fg-muted hover:text-black dark:hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2 px-3 rounded text-caption font-sans text-fg-muted hover:text-fg-strong transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Share2 size={12} />
               <span>Share to Instagram Story / Apps</span>

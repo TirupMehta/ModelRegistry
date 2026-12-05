@@ -147,7 +147,7 @@ export default function BestPage() {
             <a
               key={answer.id}
               href={`#${answer.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
-              className="inline-flex min-h-9 items-center rounded-full border border-black/10 px-3 text-small font-sans text-fg-muted transition-colors hover:text-black dark:border-white/15 dark:hover:text-white"
+              className="inline-flex min-h-9 items-center rounded-full border border-black/10 px-3 text-small font-sans text-fg-muted transition-colors hover:text-fg-strong dark:border-white/15"
             >
               {SHORT_LABEL[answer.id.replace("independent::", "")] ?? answer.question}
             </a>

@@ -104,6 +104,17 @@ html.dark {
   transition: none !important;
 }
 
+/* Theme cross-fade. The theme toggle hands the swap to the browser's
+   same-document view transition: it snapshots the page before and after and
+   crossfades the two on the compositor, so the switch is one smooth fade
+   instead of hundreds of per-element transitions (which janked). The old
+   square wipe was removed on request: this is a plain crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 /* Keyboard focus site-wide. The :not() guard is the whole trick: Safari
    draws its own dark ring on every mousedown/touch tap, which reads as a
    cheap black border flashing around the control. Mouse/touch users get
@@ -112,10 +123,11 @@ html.dark {
   outline: none;
 }
 :focus-visible {
-  /* The ink step, not the fill: a coral ring is 2.8:1 on paper. */
+  /* The ink step, not the fill: a coral ring is 2.8:1 on paper. The outline
+     follows the element's own border radius in current browsers, so no
+     radius is set here - doing that used to snap pills and fields to 6px. */
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 /* Pointer users never see a focus ring or focus shadow - taps show :active
@@ -199,6 +211,8 @@ html.dark {
 html {
   scroll-behavior: smooth;
   height: 100%;
+  width: 100%;
+  -webkit-text-size-adjust: 100%;
   /* Reserve the scrollbar gutter so opening the modal (body overflow lock)
      never shifts page content sideways by a few px on click. */
   scrollbar-gutter: stable;
@@ -214,10 +228,17 @@ html {
 }
 
 body {
+  width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
   background-color: var(--bg);
   color: var(--fg);
+  /* Body tracking stays normal: Jakarta is spaced by its designer, and
+     tracking on mixed-case copy breaks word cohesion (the "weird" feeling).
+     Airiness belongs in word-spacing + line-height, not letter-spacing. */
+  letter-spacing: normal;
+  word-spacing: 0.02em;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -237,14 +258,6 @@ p {
   word-spacing: 0.08em;
 }
 
-body {
-  /* Body tracking stays normal: Jakarta is spaced by its designer, and
-     tracking on mixed-case copy breaks word cohesion (the "weird" feeling).
-     Airiness belongs in word-spacing + line-height, not letter-spacing. */
-  letter-spacing: normal;
-  word-spacing: 0.02em;
-}
-
 /* Dark mode utility overrides */
 .dark body {
   background-color: var(--bg);
@@ -253,15 +266,6 @@ body {
 
 .dark .bg-white { background-color: var(--card-bg) !important; }
 .dark .text-black { color: var(--fg) !important; }
-.dark .text-black\/40 { color: rgba(244, 245, 247, 0.40) !important; }
-.dark .text-black\/45 { color: rgba(244, 245, 247, 0.45) !important; }
-.dark .text-black\/50 { color: var(--text-muted) !important; }
-.dark .text-black\/55 { color: rgba(244, 245, 247, 0.55) !important; }
-.dark .text-black\/60 { color: rgba(244, 245, 247, 0.60) !important; }
-.dark .text-black\/65 { color: rgba(244, 245, 247, 0.65) !important; }
-.dark .text-black\/70 { color: var(--text-secondary) !important; }
-.dark .text-black\/75 { color: rgba(244, 245, 247, 0.75) !important; }
-.dark .text-black\/80 { color: var(--text-primary) !important; }
 .dark .border-black\/5 { border-color: rgba(255, 255, 255, 0.05) !important; }
 .dark .border-black\/10 { border-color: var(--border-color) !important; }
 
@@ -360,8 +364,10 @@ body {
 /* Shared finished-product card hover - use via `card-lift` class */
 @layer components {
   .card-lift {
-    transition: border-color 150ms ease-out, background-color 150ms ease-out,
-      box-shadow 180ms ease-out, transform 180ms ease-out;
+    transition: border-color 150ms cubic-bezier(0.32, 0.72, 0, 1),
+      background-color 150ms cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
   }
   /* Hover lift only where hover exists - touch taps must not leave a
      stuck shadow behind (same reason as the tailwind hover gating). */
@@ -378,14 +384,6 @@ body {
 /*
  * Responsive Screen & Mobile Ergonomics
  */
-html,
-body {
-  overflow-x: hidden;
-  overflow-x: clip;
-  width: 100%;
-  -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
-}
 
 /* Remove mobile tap highlight on iOS / Android */
 button,
@@ -395,6 +393,18 @@ input {
   touch-action: manipulation;
 }
 
+/* Where a field has its own clear control (the homepage search), hide the
+   one the browser paints inside type="search", so there is exactly one. */
+.no-native-clear::-webkit-search-cancel-button,
+.no-native-clear::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.no-native-clear::-ms-clear,
+.no-native-clear::-ms-reveal {
+  display: none;
+}
+
 /* Touch friendly scrolling */
 .touch-scroll {
   -webkit-overflow-scrolling: touch;
@@ -402,19 +412,31 @@ input {
 }
 
 /*
- * Light-theme legibility lift - muted black text renders washed out in the
- * light theme (especially in proportional sans), so step it slightly darker.
- * Unlayered rules win over Tailwind's layered utilities at equal specificity;
- * `dark:` / hover variants (higher specificity) are unaffected.
+ * Scroll reveal used by TextWithBlur. CSS scroll-driven animation only: in
+ * browsers that support it a block rises and fades as it enters the viewport,
+ * and everywhere else the content simply renders. No JavaScript, no observers,
+ * and nothing is ever hidden waiting for a script.
  */
-.text-black\/25 { color: rgb(0 0 0 / 0.35); }
-.text-black\/35 { color: rgb(0 0 0 / 0.45); }
-.text-black\/40 { color: rgb(0 0 0 / 0.5); }
-.text-black\/45 { color: rgb(0 0 0 / 0.55); }
-.text-black\/50 { color: rgb(0 0 0 / 0.6); }
-.text-black\/55 { color: rgb(0 0 0 / 0.63); }
-.text-black\/60 { color: rgb(0 0 0 / 0.68); }
-.text-black\/65 { color: rgb(0 0 0 / 0.72); }
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 35%;
+    }
+  }
+}
 
 /* Skip link: first Tab stop on every page, hidden until it has focus. Lets a
    keyboard or screen-reader user jump past the header and navigation. */

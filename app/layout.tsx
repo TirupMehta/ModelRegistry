@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { sans, display } from "./fonts"
 import "./globals.css"
 import FeedbackInit from "@/components/feedback-init"
@@ -73,6 +73,12 @@ export const metadata: Metadata = {
       "application/feed+json": "/feed.json",
     },
   },
+}
+
+// The page color, so browser chrome matches the paper. The boot script below
+// rewrites it when the stored or system theme is dark.
+export const viewport: Viewport = {
+  themeColor: "#f3f0e9",
 }
 
 export default function RootLayout({
@@ -170,10 +176,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLdGraph) }}
         />
 
-        {/* Inline script to set default light theme unless explicitly dark */}
+        {/* Theme boot. A stored choice wins; with no stored choice the site
+            opens in its light theme, which is the identity of the design.
+            The theme-color meta is kept in step for browser chrome. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}window.setTimeout(function(){document.documentElement.classList.remove('no-transitions')},100)})()`,
+            __html: `(function(){try{var d=document.documentElement;var dark=localStorage.getItem('theme')==='dark';d.classList.toggle('dark',dark);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#111111':'#f3f0e9')}catch(e){}
+window.setTimeout(function(){document.documentElement.classList.remove('no-transitions')},100)})()`,
           }}
         />
 

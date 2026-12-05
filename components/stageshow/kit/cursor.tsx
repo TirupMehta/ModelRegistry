@@ -64,7 +64,10 @@ function SolidArrow() {
 /** The cursor element. The stage moves it (a transform on cursorRef) and marks it pressed or idle. */
 export function Cursor({ cursorRef, style = 'real', kind }: { cursorRef: Ref<HTMLDivElement>; style?: CursorStyle; kind: CursorKind }) {
   return (
-    <div ref={cursorRef} className="ss-cursor" data-style={style} data-kind={kind} aria-hidden>
+    // data-unplaced hides it until the stage's first placement: the server
+    // HTML has no transform, and an arrow at the stage's 0,0 corner reads as
+    // stuck. place() removes the attribute.
+    <div ref={cursorRef} className="ss-cursor" data-unplaced data-style={style} data-kind={kind} aria-hidden>
       {style === 'touch' && <span className="ss-cursor__streak" />}
       <div className="ss-cursor__press">
         {(style === 'circle' || style === 'touch') && <span className="ss-cursor__dot" />}

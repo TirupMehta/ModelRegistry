@@ -94,7 +94,7 @@ function Combo({
               setOpen(false)
             }
           }}
-          className="h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] pl-8 pr-8 text-small text-black outline-none transition-colors placeholder:text-fg-muted hover:border-black/60 focus-visible:ring-2 focus-visible:ring-accent-ink/30 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white dark:hover:border-white/40"
+          className="h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] pl-8 pr-8 text-small text-fg-strong outline-none transition-colors placeholder:text-fg-muted hover:border-black/60 focus-visible:ring-2 focus-visible:ring-accent-ink/30 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:border-white/40"
         />
         <ChevronDown size={15} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-fg-muted" aria-hidden="true" />
       </div>
