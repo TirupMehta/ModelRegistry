@@ -77,6 +77,11 @@
       "tests": 9,
       "inputs": "874f295af019"
     },
+    "glm-5-4": {
+      "score": 534,
+      "tests": 9,
+      "inputs": "f6198c1b0cda"
+    },
     "gpt-6-1-terra": {
       "score": 558,
       "tests": 9,
@@ -146,6 +151,11 @@
       "score": 241,
       "tests": 10,
       "inputs": "18ae14f2fe5f"
+    },
+    "qwen4-35b-a3b": {
+      "score": 415,
+      "tests": 9,
+      "inputs": "72f2f4bb8205"
     },
     "qwen4-max": {
       "score": 549,

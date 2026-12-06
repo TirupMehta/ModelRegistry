@@ -130,8 +130,8 @@ export const companies: Record<string, Company> = {
     headquarters: "Beijing, China",
     accentColor: "#7c3aed",
     description: "Builders of the GLM family; dominating high-volume inference with GLM 5.3 Flash and GLM 5.2 at aggressive price-performance.",
-    latestFlagship: "GLM 5.3",
-    latestReasoning: "GLM 5.3 Flash",
+    latestFlagship: "GLM-5.4",
+    latestReasoning: "GLM-5.4",
     openWeightsAdvocate: false,
   },
   minimax: {

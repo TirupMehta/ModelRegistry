@@ -1,10 +1,10 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.04-r4",
-  "revisedAt": "2026-12-04",
-  "generatedAt": "2026-12-04",
-  "recordCount": 81,
+  "datasetVersion": "2026.12.06-r2",
+  "revisedAt": "2026-12-06",
+  "generatedAt": "2026-12-06",
+  "recordCount": 85,
   "files": [
     {
       "path": "data/api-ids.ts",
@@ -23,8 +23,8 @@
     },
     {
       "path": "data/companies.ts",
-      "sha256": "10b589b3edcd442318ffa296bd389830912aed129f9fee908124024c4b5afc9c",
-      "bytes": 13110
+      "sha256": "3566e53e72d57ad89f71ef1d527dab67f0f0c1a18362a26d276c15abe97a1f08",
+      "bytes": 13104
     },
     {
       "path": "data/epoch-eci.ts",
@@ -38,8 +38,8 @@
     },
     {
       "path": "data/independent-benchmarks.ts",
-      "sha256": "76c5ef7affb0fd17710c67139e1adfbf8ffe63736b9f831f4165610031b40281",
-      "bytes": 32797
+      "sha256": "b0dd9d8e552c2b7b6f9c93536f7d931dd004743db0229d37876bcba1e5d2e866",
+      "bytes": 34392
     },
     {
       "path": "data/irt-anchors.ts",
@@ -68,8 +68,8 @@
     },
     {
       "path": "data/models.ts",
-      "sha256": "ef93b65f5636ec03f115ca73407551efb177b71410a1bd2737c730349100e0a3",
-      "bytes": 549606
+      "sha256": "ba1c1c26ab5a51c55c89509b668654d7a712040ac922898bf6da2c2c50b3405c",
+      "bytes": 576116
     },
     {
       "path": "data/price-history.ts",
@@ -83,21 +83,21 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "f0bc235c6f51f8e20931e3c8fb77b57c24f057e9bb06d2264ce4ee212dcfee43",
+      "sha256": "17f4f92812cca7fd718151253ad693084efb252ca5809cf41a6cc592c34b1f73",
       "bytes": 410
     }
   ],
   "canonicalDataset": {
-    "sha256": "30fb9a3b1ef1ac092248ad0e2825351ef46eb7aa517486dbedfc03fbbecc39e0",
-    "bytes": 521139,
-    "records": 81
+    "sha256": "4c254655fc6f410efc43db7484de632c6702a5648ab3803ba4947a721eb4a7b3",
+    "bytes": 546798,
+    "records": 85
   },
   "scores": {
     "methodVersion": "4.0.0",
-    "sha256": "8b34a1f10acee99b832201fd667f87035d0a57da47bc24e285e6b6c78d7578f2",
-    "bytes": 3485,
-    "models": 31,
-    "observations": 302
+    "sha256": "1d9fb6f8e8effc6ba20cfc288c1ef280c273b12ea0bd0632e6675bb852da5fbe",
+    "bytes": 3593,
+    "models": 32,
+    "observations": 310
   },
-  "rootSha256": "02f9586f50ad7004458da31b50153dffc4310e537e75064b1fb047661fe20efa"
+  "rootSha256": "3d706b4e015a557dfb6c469360b4107126f990e8ca327240bbd9ca151551d305"
 }

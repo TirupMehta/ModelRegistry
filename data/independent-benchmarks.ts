@@ -506,6 +506,26 @@ export const independentRecords: IndependentRecord[] = [
     minutesPerTask: 7.9,
   },
   {
+    // Read from the model's own page: the evaluator lists no comparison page for it.
+    modelId: "glm-5-4",
+    evaluatedAs: "GLM-5.4 (Max)",
+    sourceUrl: `${AA_PAGE}glm-5-4`,
+    retrievedAt: "2026-12-06",
+    values: { intelligenceIndex: 42, aaBriefcase: 1652, automationBench: 69.4, terminalBench41: 46.5, frontierCode: 28.2, omniscience: 14, gdpPdf: 21.6, hleDiamond: 36.9, critPt: 52.0, terminalBenchScience: 24.8 },
+    costPerTask: 5.08,
+    minutesPerTask: 14.1,
+  },
+  {
+    // Read from the model's own page: the evaluator lists no comparison page for it.
+    modelId: "qwen4-35b-a3b",
+    evaluatedAs: "Qwen4 35B A3B (Xhigh)",
+    sourceUrl: `${AA_PAGE}qwen4-35b-a3b`,
+    retrievedAt: "2026-12-06",
+    values: { intelligenceIndex: 25, aaBriefcase: 1485, automationBench: 57.9, terminalBench41: 21.2, frontierCode: 16.1, omniscience: -2, gdpPdf: 15.6, hleDiamond: 11.1, critPt: 13.5, terminalBenchScience: 5.2 },
+    costPerTask: 0.55,
+    minutesPerTask: 15.2,
+  },
+  {
     // The evaluator has run only part of its suite on this model: no index, no cost,
     // no FrontierCode, CritPt or Terminal-Bench-Science yet. Published as a partial row.
     modelId: "qwen-3-8-2-4t-a95b",
@@ -586,6 +606,12 @@ const mediaExtras: Record<string, { label: string; value: string; note: string; 
   ],
   "meta-muse-voice-transcribe": [
     { label: "AA diarization index (speech-to-text)", value: "Word diarization error rate 8.6% (lower is better), rank 4 of 23; $3 per 1,000 minutes; it has no row in the main AA-WER table", note: "Printed as Muse Voice Transcribe.", sourceUrl: AA_STT },
+  ],
+  "mai-transcribe-2-5": [
+    { label: "AA speech-to-text (non-streaming)", value: "AA-WER 1.95% (lower is better), 2nd of 76 models; speed factor 330.2; $1.67 per 1,000 minutes", note: "Printed as MAI-Transcribe-2.5.", sourceUrl: AA_STT },
+  ],
+  "voxtral-transcribe-3": [
+    { label: "AA speech-to-text (non-streaming)", value: "Voxtral Small Transcribe 3: AA-WER 2.09%, speed factor 67.7, $4.00 per 1,000 minutes; Voxtral Mini Transcribe 3: AA-WER 2.22%, speed factor 76.5, $3.50 per 1,000 minutes", note: "Printed as Voxtral Small Transcribe 3 and Voxtral Mini Transcribe 3.", sourceUrl: AA_STT },
   ],
   // A decision model returns probabilities for fixed options, so the language-model tests do not apply.
   // Artificial Analysis scores it on its own Decision Index (25 decision models), which is not part of Meridian.
