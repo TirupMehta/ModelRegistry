@@ -209,7 +209,6 @@ html.dark {
 }
 
 html {
-  scroll-behavior: smooth;
   height: 100%;
   width: 100%;
   -webkit-text-size-adjust: 100%;
@@ -238,7 +237,6 @@ body {
      Airiness belongs in word-spacing + line-height, not letter-spacing. */
   letter-spacing: normal;
   word-spacing: 0.02em;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -350,8 +348,12 @@ p {
     @apply rounded-xl transition-colors;
     background-color: var(--tile);
   }
-  .tile-link:hover {
-    background-color: var(--tile-hover);
+  /* Hover only where hover exists, same rule as the tailwind variant: a tap on
+     touch would otherwise leave the tile stuck in its hover colour. */
+  @media (hover: hover) and (pointer: fine) {
+    .tile-link:hover {
+      background-color: var(--tile-hover);
+    }
   }
   .rule-t {
     border-top: 1px solid var(--rule);
@@ -388,9 +390,52 @@ p {
 /* Remove mobile tap highlight on iOS / Android */
 button,
 a,
-input {
+input,
+textarea,
+select,
+summary,
+[role="button"] {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+
+/* A control's label is not content: a long press must not select it or open the
+   iOS copy/share callout. Never applied to body text - people copy error
+   messages, model names and numbers. */
+button,
+[role="button"],
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* iOS zooms the page when a field under 16px takes focus, and does not zoom
+   back out, leaving the layout cropped. Raise the size only where the platform
+   does it, so the desktop typography is untouched. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Smooth scrolling is motion. Honour the OS setting: with reduced motion the
+   page jumps straight to the anchor instead of gliding there. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .touch-scroll {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .touch-scroll {
+    scroll-behavior: auto;
+  }
 }
 
 /* Where a field has its own clear control (the homepage search), hide the
@@ -408,7 +453,6 @@ input {
 /* Touch friendly scrolling */
 .touch-scroll {
   -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
 }
 
 /*

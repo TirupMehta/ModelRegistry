@@ -79,6 +79,12 @@ export const metadata: Metadata = {
 // rewrites it when the stored or system theme is dark.
 export const viewport: Viewport = {
   themeColor: "#f3f0e9",
+  // Lets the page paint under the notch/home indicator so env(safe-area-inset-*)
+  // reports real values (the share preview relies on it). resizes-content makes
+  // Android Chrome shrink the layout viewport when the keyboard opens, so
+  // bottom-pinned UI in dialogs stays above the keyboard.
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 }
 
 export default function RootLayout({
@@ -162,12 +168,12 @@ export default function RootLayout({
   // app/companies/[id]/page.tsx).
 
   return (
-    <html lang="en" className="scroll-smooth no-transitions" suppressHydrationWarning>
+    <html lang="en" className="no-transitions" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/rss+xml" title="ModelRegistry RSS Feed" href="/rss.xml" />
       </head>
       <body
-        className={`${sans.variable} ${display.variable} font-sans antialiased bg-[var(--bg)] text-[var(--fg)] transition-colors duration-200 relative min-h-screen flex flex-col`}
+        className={`${sans.variable} ${display.variable} font-sans antialiased bg-[var(--bg)] text-[var(--fg)] transition-colors duration-200 relative min-h-dvh flex flex-col`}
         suppressHydrationWarning
       >
         {/* Rich SEO & GEO Structured Data Matrix */}

@@ -41,7 +41,7 @@ export default function HeaderNav() {
             }}
             aria-current={active ? "page" : undefined}
             className={[
-              "relative inline-flex min-h-9 shrink-0 items-center whitespace-nowrap py-1.5 text-small font-sans select-none transition-colors duration-150",
+              "relative inline-flex min-h-10 shrink-0 items-center whitespace-nowrap py-1.5 text-small font-sans select-none transition-colors duration-150",
               active
                 ? "font-medium text-fg-strong"
                 : "text-fg-muted hover:text-fg-strong",

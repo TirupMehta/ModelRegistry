@@ -133,7 +133,7 @@ export default function DocsPage() {
           containing block is the document column, so it stops at the last
           paragraph and scrolls away with the page instead of sliding under the
           footer. Short viewports scroll the rail itself. */}
-      <aside className="hidden min-[1440px]:col-start-1 min-[1440px]:row-start-1 min-[1440px]:block sticky top-8 z-30 w-44 max-h-[calc(100vh-4rem)] self-start overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin]">
+      <aside className="hidden min-[1440px]:col-start-1 min-[1440px]:row-start-1 min-[1440px]:block sticky top-8 z-30 w-44 max-h-[calc(100dvh-4rem)] self-start overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin]">
         <DocsSidebar />
       </aside>
 

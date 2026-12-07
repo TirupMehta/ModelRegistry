@@ -62,6 +62,19 @@
   height: 470px;
 }
 
+/* The compact design is picked by JavaScript after the container is measured,
+   so the server sends the wide one (340px tall) and the compact one scales to
+   this width. Give the host the compact design's ratio below the switch point
+   so the hero never changes height as it settles. 592px is the viewport width
+   at which the page column (px-4 gutters) drops under the stage's 560px
+   switch. Both classes sit on the same element, so this is not a descendant
+   selector. */
+@media (max-width: 592px) {
+  .rd.ss-fit {
+    aspect-ratio: 358 / 356;
+  }
+}
+
 .rd .rd-body {
   display: flex;
   background: var(--ss-surface);

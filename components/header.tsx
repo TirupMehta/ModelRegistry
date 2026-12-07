@@ -33,7 +33,7 @@ export default function Header() {
             {/* Plain links on purpose: a Next <Link> prefetches its target when it scrolls into view. The header is on every page, so these two would download the whole feed and the full models JSON (about 400 KB) on every page view just to render a link. */}
             <a
               href="/rss.xml"
-              className="group inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
+              className="group inline-flex items-center gap-1 py-2 -my-2 hover:text-accent-ink transition-colors duration-150"
             >
               <Rss size={11} className="text-accent-ink" />
               <span>RSS</span>
@@ -42,7 +42,7 @@ export default function Header() {
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/api/v1/models"
-              className="group inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
+              className="group inline-flex items-center gap-1 py-2 -my-2 hover:text-accent-ink transition-colors duration-150"
             >
               <Code2 size={11} className="text-accent-ink" />
               <span>API</span>
@@ -51,7 +51,7 @@ export default function Header() {
             <Link
               href="/docs"
               prefetch={false}
-              className="group inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
+              className="group inline-flex items-center gap-1 py-2 -my-2 hover:text-accent-ink transition-colors duration-150"
             >
               <File size={11} className="text-accent-ink" />
               <span>Docs</span>
@@ -73,7 +73,7 @@ export default function Header() {
               <a
                 href="/suggest"
                 title="Suggest a model for review"
-                className="ink-solid group inline-flex h-8 cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2.5 text-caption font-sans font-medium shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-accent hover:bg-accent hover:shadow-md hover:shadow-accent/20 active:scale-[0.97] sm:gap-1.5 sm:px-3 sm:text-small dark:hover:bg-accent"
+                className="ink-solid group inline-flex h-9 cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2.5 text-caption font-sans font-medium shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-accent hover:bg-accent hover:shadow-md hover:shadow-accent/20 active:scale-[0.97] sm:gap-1.5 sm:px-3 sm:text-small dark:hover:bg-accent"
               >
                 <GitPullRequest
                   size={12}
@@ -85,7 +85,7 @@ export default function Header() {
               </a>
 
               <AnimatedThemeToggler
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white/60 text-fg-muted transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-black/20 hover:bg-black/5 hover:text-fg-strong active:scale-95 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06]"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white/60 text-fg-muted transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-black/20 hover:bg-black/5 hover:text-fg-strong active:scale-95 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06]"
               />
             </div>
           </div>

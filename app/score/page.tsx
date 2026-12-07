@@ -352,11 +352,14 @@ export default function ScorePage() {
           })}
         </div>
 
-        <p className="text-body font-sans text-fg-muted leading-6 max-w-2xl mb-12">
+        <p className="text-body font-sans text-fg-muted leading-6 max-w-2xl mb-4">
           500 is the reference average and 100 points is one reference standard deviation. The scale
           has no ceiling, and a score never moves because another model was added. A model&rsquo;s own tests
-          disagree by about {disagreementPoints} points, which is what the error band is built from. Rows are
-          grouped into tiers: a row joins a tier unless it sits further below that tier&rsquo;s leader than
+          disagree by about {disagreementPoints} points, which is what the error band is built from.
+        </p>
+
+        <p className="text-body font-sans text-fg-muted leading-6 max-w-2xl mb-12">
+          Rows are grouped into tiers: a row joins a tier unless it sits further below that tier&rsquo;s leader than
           the two error bands allow, so models in the same tier (T1, T2) are not ranked against each other. Rows inside a tier are listed by standing, which is not a claim that one is ahead. {contested} of {standing.rated} rated models have tests that disagree by more
           than {CONTESTED_SPREAD} points, and each is labelled contested rather than described as
           strong.{unstable > 0 ? ` ${unstable} rows move more than two places when a single test is removed and are labelled test dependent.` : ""}{unaudited > 0 ? ` ${unaudited} rows report exactly two tests; removing either leaves no standing, so the leave-one-test-out audit cannot run on them and they are labelled not auditable rather than stable.` : ""}{thinEvidence > 0 ? ` ${thinEvidence} ${thinEvidence === 1 ? "row reports" : "rows report"} less than ${THIN_EVIDENCE_SHARE * 100}% of the calibrated tests, or rest on a test with a thin reference field, and ${thinEvidence === 1 ? "is" : "are"} labelled thin evidence rather than scored as if the coverage were complete.` : ""}
@@ -542,7 +545,7 @@ export default function ScorePage() {
           always mean a cheap answer.
         </p>
         <div className="mb-12 overflow-x-auto">
-          <table className="w-full text-left text-body font-sans">
+          <table className="w-full min-w-[520px] text-left text-body font-sans">
             <thead>
               <tr className="border-b border-black/10 text-small text-fg-muted dark:border-white/[0.08]">
                 <th className="py-2 pr-4 font-medium">Model</th>
@@ -1065,8 +1068,8 @@ export default function ScorePage() {
         <ul className="mb-8 max-w-2xl space-y-1.5 text-body font-sans text-fg-muted leading-6">
           <li>
             <span className="tabular-nums text-fg">2026-11-20</span> &middot; Added the public-versus-private
-            test gap. No score, place or tier changed. Renamed from &ldquo;Meridian&rdquo; to ModelRegistry
-            Score; the method and the API fields are unchanged.
+            test gap. No score, place or tier changed. The published name is ModelRegistry Score; the
+            method behind it and the API fields are unchanged.
           </li>
           <li>
             <span className="tabular-nums text-fg">2026-11-17</span> &middot; Version 3.0.0: the reference

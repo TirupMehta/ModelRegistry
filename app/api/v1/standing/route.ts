@@ -69,7 +69,6 @@ export async function GET() {
     },
     scale: {
       name: "ModelRegistry Score",
-      formerName: "Meridian",
       referenceAverage: 500,
       pointsPerReferenceStandardDeviation: 100,
       ceiling: null,
