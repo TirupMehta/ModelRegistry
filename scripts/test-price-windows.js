@@ -133,6 +133,41 @@ for (const m of modelsData) {
   check(`${m.id} price history stops before today's price`, !same, `history repeats the current $${newest && newest.input}/$${newest && newest.output}`)
 }
 
+// The pages that show a price must also show the date it stops being the price.
+// The helper is pure so the same rule is exercised here and rendered there.
+console.log("\nPromotional windows reach the reader")
+const { activePromo } = load("lib/promo.ts")
+const todayIso = today.toISOString().slice(0, 10)
+for (const m of modelsData) {
+  const declared = [...(m.fieldSources?.pricing ?? []), ...(m.sources ?? []).filter((s) => s.sourceType === "pricing")]
+    .map((s) => s && s.promoEndsAt)
+    .filter(isDate)
+  if (!declared.length) continue
+  const next = declared.filter((d) => d >= todayIso).sort()[0] ?? null
+  check(`${m.id} resolves to the next open window`, (activePromo(m, todayIso)?.endsAt ?? null) === next)
+}
+
+const fixture = { fieldSources: { pricing: [{ promoEndsAt: "2026-12-31" }] }, sources: [] }
+check("an open window is reported with its date", activePromo(fixture, "2026-12-07")?.endsAt === "2026-12-31")
+check("an open window counts the days left", activePromo(fixture, "2026-12-07")?.daysLeft === 24)
+check("a closed window is not published as current", activePromo(fixture, "2027-01-01") === null)
+check(
+  "an announcement is not a price schedule",
+  activePromo({ fieldSources: {}, sources: [{ sourceType: "announcement", promoEndsAt: "2026-12-31" }] }, "2026-12-07") === null,
+)
+check(
+  "the earliest open window is the scheduled change",
+  activePromo({ fieldSources: { pricing: [{ promoEndsAt: "2027-05-17" }, { promoEndsAt: "2026-12-31" }] }, sources: [] }, "2026-12-07")?.endsAt === "2026-12-31",
+)
+
+const page = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8")
+check("the model page resolves the window on the server", page("app/models/[id]/page.tsx").includes("activePromo("))
+check("the model view prints the end date", page("components/model-page-view.tsx").includes("promotional rate ends"))
+check("the pricing page prints the end date", page("app/pricing/page.tsx").includes("Promotional rate ends"))
+check("the markdown pricing table carries the end date", page("lib/markdown.ts").includes('"Promo ends"'))
+check("comparisons carry the end date", page("lib/seo.ts").includes('"Promotional rate ends"'))
+check("the API contract documents the stored end date", page("public/openapi.json").includes('"promoEndsAt"'))
+
 check(
   "every price-window date is a calendar date, not a partial one",
   modelsData

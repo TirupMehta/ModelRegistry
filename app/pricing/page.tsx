@@ -3,7 +3,8 @@ import Link from "next/link"
 import Header from "@/components/header"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
-import { isUsdPriced, priceSymbol, safeJsonLd } from "@/lib/utils"
+import { isUsdPriced, priceSymbol, safeJsonLd, formatDate } from "@/lib/utils"
+import { activePromo } from "@/lib/promo"
 import { ArrowUpRight } from "lucide-react"
 import { Disclosure, PageHeader } from "@/components/ui"
 import { withShare } from "@/lib/share"
@@ -20,6 +21,7 @@ export const metadata: Metadata = withShare({
 const usd = (n: number, sym = "$") => (n === 0 ? "Free" : n < 0.1 ? `${sym}${n}` : `${sym}${n.toFixed(2)}`)
 
 export default function PricingPage() {
+  const today = new Date().toISOString().slice(0, 10)
   const tokenModels = [...modelsData]
     .filter((m) => !m.pricingUnit && isUsdPriced(m))
     .sort((a, b) => a.pricing.input - b.pricing.input)
@@ -43,7 +45,7 @@ export default function PricingPage() {
     },
     {
       q: "How current is this pricing comparison?",
-      a: `The table is rebuilt from records checked against laboratory pricing pages; the dataset revision is ${revised}. Promotional and introductory prices change on the dates the laboratories state, so check the source before budgeting.`,
+      a: `The table is rebuilt from records checked against laboratory pricing pages; the dataset revision is ${revised}. Promotional and introductory prices change on the dates the laboratories state, so each date a lab publishes is shown beside the price and the source should be checked before budgeting.`,
     },
   ]
   const jsonLd = {
@@ -81,7 +83,8 @@ export default function PricingPage() {
         <Disclosure summary="What is and is not included" className="mb-10">
           <p>
             Hosted list prices only, with no reseller or volume-tier figures. Token-billed and per-second-billed models are never
-            mixed in one ranking. Per-record citations live on each{" "}
+            mixed in one ranking. Where a laboratory states the date a promotional rate ends, the date is shown beside the price.
+            Per-record citations live on each{" "}
             <Link href="/methodology" className="text-accent-ink underline-offset-4 hover:underline">model page</Link>. Dataset
             revised <time dateTime={datasetRevision.revisedAt} className="tabular-nums">{datasetRevision.revisedAt}</time>.
           </p>
@@ -102,6 +105,7 @@ export default function PricingPage() {
             <tbody>
               {tokenModels.map((m) => {
                 const source = (m.fieldSources.pricing?.[0] || m.sources[0])?.url
+                const promoEndsAt = activePromo(m, today)?.endsAt
                 return (
                   <tr key={m.id} className="rule-b">
                     <th scope="row" className="py-3 pr-3 font-normal">
@@ -109,6 +113,11 @@ export default function PricingPage() {
                         {m.name}
                       </Link>
                       <span className="block text-small text-fg-muted">{m.companyName}</span>
+                      {promoEndsAt && (
+                        <span className="block text-small text-fg-muted">
+                          Promotional rate ends {formatDate(promoEndsAt)}
+                        </span>
+                      )}
                     </th>
                     <td className="py-3 pr-3 text-right text-body tabular-nums text-fg">{usd(m.pricing.input)}</td>
                     <td className="py-3 pr-3 text-right text-body tabular-nums text-fg">{usd(m.pricing.output)}</td>
@@ -137,19 +146,27 @@ export default function PricingPage() {
             <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">Billed by another unit</h2>
             <p className="mb-3 text-small text-fg-muted">Billed per unit or in another currency, so these are shown as published and are not comparable with the table above.</p>
             <ul className="rule-t">
-              {unitModels.map((m) => (
-                <li key={m.id} className="flex items-baseline gap-3 border-b border-black/10 py-3 dark:border-white/[0.08]">
-                  <span className="min-w-0">
-                    <Link href={`/models/${m.id}`} className="block truncate text-body font-medium text-fg-strong hover:text-accent-ink">
-                      {m.name}
-                    </Link>
-                    <span className="block text-small text-fg-muted">{m.companyName}</span>
-                  </span>
-                  <span className="ml-auto shrink-0 text-body tabular-nums text-fg">
-                    {usd(m.pricing.input, priceSymbol(m))} in / {usd(m.pricing.output, priceSymbol(m))} out {m.pricingUnit ?? "per 1M tokens"}
-                  </span>
-                </li>
-              ))}
+              {unitModels.map((m) => {
+                const promoEndsAt = activePromo(m, today)?.endsAt
+                return (
+                  <li key={m.id} className="flex items-baseline gap-3 border-b border-black/10 py-3 dark:border-white/[0.08]">
+                    <span className="min-w-0">
+                      <Link href={`/models/${m.id}`} className="block truncate text-body font-medium text-fg-strong hover:text-accent-ink">
+                        {m.name}
+                      </Link>
+                      <span className="block text-small text-fg-muted">{m.companyName}</span>
+                      {promoEndsAt && (
+                        <span className="block text-small text-fg-muted">
+                          Promotional rate ends {formatDate(promoEndsAt)}
+                        </span>
+                      )}
+                    </span>
+                    <span className="ml-auto shrink-0 text-body tabular-nums text-fg">
+                      {usd(m.pricing.input, priceSymbol(m))} in / {usd(m.pricing.output, priceSymbol(m))} out {m.pricingUnit ?? "per 1M tokens"}
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         )}

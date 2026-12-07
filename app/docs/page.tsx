@@ -713,7 +713,9 @@ ${SITE_URL}/api/check-updates`}
                 <code className="font-mono text-small">fieldSources</code>,{" "}
                 <code className="font-mono text-small">verificationStatus</code>,{" "}
                 <code className="font-mono text-small">changeLog</code>), dataset
-                versioning, ETag support, and per-second pricing units for audio models.
+                versioning, ETag support, per-second pricing units for audio models, and
+                scheduled price windows (<code className="font-mono text-small">promoEndsAt</code>)
+                on pricing citations.
               </p>
               <Note>
                 Model <code className="font-mono text-small">id</code> values are append-only.

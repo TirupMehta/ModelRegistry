@@ -6,6 +6,7 @@ import path from "node:path"
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/site"
 import { REPO_URL } from "@/lib/github"
 import { formatPrice, isUsdPriced, priceSymbol } from "@/lib/utils"
+import { activePromo } from "@/lib/promo"
 import { CONTESTED_SPREAD, MIN_TESTS_FOR_STANDING, STANDING_VERSION } from "@/lib/standing"
 import { buildIndependentStanding } from "@/lib/independent"
 import { INDEPENDENT_BENCHMARKS, ARENA_EVALUATOR } from "@/data/independent-benchmarks"
@@ -770,8 +771,9 @@ entries of ${modelsData.reduce((n, m) => n + m.changeLog.length, 0)}.`,
       "Pricing comparison",
       `Pricing as the laboratory publishes it. Default unit is USD per 1M tokens;
 records marked per second use that billing unit. Provider listings can differ
-and are not substituted here.`,
-      ["Laboratory", "Model", "Input", "Output", "Unit"],
+and are not substituted here. A date in "Promo ends" is the day the laboratory
+says the current promotional rate stops.`,
+      ["Laboratory", "Model", "Input", "Output", "Unit", "Promo ends"],
       [...modelsData]
         .sort((a, b) => (isUsdPriced(a) ? a.pricing.input : Infinity) - (isUsdPriced(b) ? b.pricing.input : Infinity))
         .map((m) => [
@@ -780,6 +782,7 @@ and are not substituted here.`,
           `${priceSymbol(m)}${m.pricing.input}`,
           `${priceSymbol(m)}${m.pricing.output}`,
           m.pricingUnit ? m.pricingUnit : "per 1M tokens",
+          activePromo(m, new Date().toISOString().slice(0, 10))?.endsAt ?? "",
         ])
     ),
   "/context": () =>

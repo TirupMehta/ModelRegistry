@@ -618,6 +618,7 @@
           "accessedAt": { "type": "string", "format": "date", "description": "Date the registry last confirmed the source.", "example": "2026-10-07" },
           "sourceType": { "type": "string", "enum": ["announcement", "api-docs", "pricing", "model-card", "paper", "weights", "benchmark", "console"] },
           "live": { "type": "boolean", "description": "True when the source returned HTTP 2xx to the automated check." },
+          "promoEndsAt": { "type": "string", "format": "date", "description": "Only on a pricing citation that states it: the date a promotional rate ends. The published price is the rate in force today; pages show this date beside it." },
           "note": { "type": "string", "description": "Access limits or source weaknesses, e.g. bot-gated pages." }
         }
       },

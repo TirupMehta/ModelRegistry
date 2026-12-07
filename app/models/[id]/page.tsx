@@ -4,6 +4,7 @@ import Link from "next/link"
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { resolveAlias } from "@/lib/canonical"
+import { activePromo } from "@/lib/promo"
 import { resolveCompanyFallback } from "@/lib/model-fallback"
 import { modelSiblings, modelFolio } from "@/lib/registry"
 import { articleShareFields } from "@/lib/share"
@@ -164,9 +165,11 @@ export default async function ModelPage({ params }: Props) {
   }
 
   // Sibling links and export folio are derived server-side so the client
-  // view never bundles the dataset for them.
+  // view never bundles the dataset for them. The promo window is resolved
+  // here too: it depends on today's date and must be stable across hydration.
   const siblings = modelSiblings(model, 3, modelsData)
   const { folio, folioId } = modelFolio(model.id, modelsData)
+  const promoEndsAt = activePromo(model, new Date().toISOString().slice(0, 10))?.endsAt ?? null
 
   return (
     <>
@@ -188,7 +191,7 @@ export default async function ModelPage({ params }: Props) {
           flagship: model.isCompanyFlagship,
         }}
       />
-      <ModelPageView model={model} siblings={siblings} folio={folio} folioId={folioId} footer={<ModelProvenance model={model} />}>
+      <ModelPageView model={model} siblings={siblings} folio={folio} folioId={folioId} promoEndsAt={promoEndsAt} footer={<ModelProvenance model={model} />}>
         <ModelOpenWeights model={model} />
         <ModelApiIds model={model} />
         <ModelPositions model={model} />

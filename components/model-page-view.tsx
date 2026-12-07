@@ -31,6 +31,9 @@ interface ModelPageViewProps {
   siblings: ModelItem[]
   folio: string
   folioId: string
+  // YYYY-MM-DD the current rate ends, when the laboratory states one and the
+  // window is still open. Resolved on the server so hydration never disagrees.
+  promoEndsAt?: string | null
   // Server-rendered dossier sections (provenance, evidence, FAQ, comparisons).
   // Passed as children so their copy ships in the initial HTML at zero client
   // cost, while still rendering inside the datasheet's <main> landmark.
@@ -81,7 +84,7 @@ function BenchRow({ label, value, independent }: { label: string; value?: string
   )
 }
 
-export default function ModelPageView({ model, siblings, folio, folioId, children, footer }: ModelPageViewProps) {
+export default function ModelPageView({ model, siblings, folio, folioId, promoEndsAt, children, footer }: ModelPageViewProps) {
   const independentTerminalBench = independentRecords.find((record) => record.modelId === model.id)?.values.terminalBench41
   const [copiedLink, setCopiedLink] = useState(false)
   const [copiedCode, setCopiedCode] = useState(false)
@@ -303,7 +306,11 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
                     </span>
                   </>
                 ),
-                note: [model.pricingUnit ? "" : "per 1M tokens", model.openWeights ? "weights free to self-host" : ""].filter(Boolean).join("; "),
+                note: [
+                  model.pricingUnit ? "" : "per 1M tokens",
+                  promoEndsAt ? `promotional rate ends ${formatDate(promoEndsAt)}` : "",
+                  model.openWeights ? "weights free to self-host" : "",
+                ].filter(Boolean).join("; "),
               },
               {
                 icon: ShieldCheck,

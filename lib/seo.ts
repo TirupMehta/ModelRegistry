@@ -6,6 +6,7 @@ import {
 } from "./benchmarks"
 import { isCurrent } from "./currency"
 import { independentFor } from "./independent"
+import { activePromo } from "./promo"
 import { isUsdPriced } from "./utils"
 import { SITE_URL } from "./site"
 
@@ -394,6 +395,9 @@ export function buildComparison(a: ModelItem, b: ModelItem): Comparison {
   })
 
   // --- Price ----------------------------------------------------------
+  const today = new Date().toISOString().slice(0, 10)
+  const aPromo = activePromo(a, today)?.endsAt
+  const bPromo = activePromo(b, today)?.endsAt
   const tokenBilled = !a.pricingUnit && !b.pricingUnit && isUsdPriced(a) && isUsdPriced(b)
   if (tokenBilled) {
     const aIn = a.pricing.input
@@ -424,6 +428,14 @@ export function buildComparison(a: ModelItem, b: ModelItem): Comparison {
       label: "Billing unit",
       a: a.pricingUnit ?? "per 1M tokens",
       b: b.pricingUnit ?? "per 1M tokens",
+    })
+  }
+
+  if (aPromo || bPromo) {
+    facts.push({
+      label: "Promotional rate ends",
+      a: aPromo ?? "Not stated",
+      b: bPromo ?? "Not stated",
     })
   }
 
