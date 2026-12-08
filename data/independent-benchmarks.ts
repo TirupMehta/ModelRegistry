@@ -232,6 +232,7 @@ const G_CARBON = "https://artificialanalysis.ai/models/releases/comparisons/clau
 const G_HYDROGEN = "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
 const G_NEON = "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
 const G_QWEN4MAX = "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
+const G_M4 = "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
 
 export const independentRecords: IndependentRecord[] = [
   {
@@ -438,6 +439,15 @@ export const independentRecords: IndependentRecord[] = [
     values: { intelligenceIndex: 29, aaBriefcase: 1475, automationBench: 72.5, terminalBench41: 25.8, frontierCode: 20.8, omniscience: -6, gdpPdf: 20.8, hleDiamond: 28.1, critPt: 32.5, terminalBenchScience: 3.3 },
     costPerTask: 0.49,
     minutesPerTask: 19.2,
+  },
+  {
+    modelId: "minimax-m4",
+    evaluatedAs: "MiniMax-M4 (max)",
+    sourceUrl: G_M4,
+    retrievedAt: "2026-12-08",
+    values: { intelligenceIndex: 47, aaBriefcase: 1629, automationBench: 70.6, terminalBench41: 56.1, frontierCode: 32.9, omniscience: 16, gdpPdf: 27.4, hleDiamond: 43.7, critPt: 49, terminalBenchScience: 43.3 },
+    costPerTask: 1.74,
+    minutesPerTask: 19.6,
   },
   {
     modelId: "nemotron-3-5-super-vl",

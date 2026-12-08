@@ -1,5 +1,3 @@
-import type { NextRequest } from "next/server"
-
 /**
  * Cached, first-party array.js.
  *
@@ -26,7 +24,7 @@ const ASSETS_HOST = (() => {
 
 const CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800"
 
-export async function GET(_request: NextRequest) {
+export async function GET() {
   let upstream: Response
   try {
     upstream = await fetch(`${ASSETS_HOST}/static/array.js`, {

@@ -37,7 +37,7 @@ const COLLAPSED_COUNT = 8
 // the text measured is the text painted.
 function summarize(raw: string, max = 84): string {
   // The release date is shown beside the name, so a leading "Released Nov 9, 2026;" only repeats it.
-  const stripped = raw.replace(/^(released|rolled out|shipped|launched)[^;:]{0,40}[;:]s*/i, "")
+  const stripped = raw.replace(/^(released|rolled out|shipped|launched)[^;:]{0,40}[;:]\s*/i, "")
   const text = stripped ? stripped.charAt(0).toUpperCase() + stripped.slice(1) : raw
   if (text.length <= max) return text
   const cut = text.slice(0, max)
@@ -48,6 +48,18 @@ function summarize(raw: string, max = 84): string {
 function usd(n: number): string {
   if (n === 0) return "Free"
   return n < 0.1 ? `$${n}` : `$${n.toFixed(2)}`
+}
+
+/**
+ * The card's context cell is a third of a phone width; an exact count such as
+ * 1,048,576 tokens always ends in an ellipsis there. Show the rounded size and
+ * leave the exact figure on the datasheet and in the hover title.
+ */
+function compactContext(tokens: number | undefined, fallback: string): string {
+  if (!tokens || tokens <= 0) return fallback.replace(" tokens", "")
+  if (tokens >= 1_000_000) return `${Number((tokens / 1_000_000).toFixed(2))}M`
+  if (tokens >= 1_000) return `${Math.round(tokens / 1_000)}K`
+  return String(tokens)
 }
 
 function isNewDrop(releaseDate: string, now: number = Date.now()): boolean {
@@ -460,8 +472,11 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                           <p className="text-caption font-sans font-medium text-fg-muted">
                             Context
                           </p>
-                          <p className="text-small font-sans font-semibold tabular-nums text-fg-strong mt-0.5 truncate">
-                            {model.contextWindow.replace(" tokens", "")}
+                          <p
+                            className="text-small font-sans font-semibold tabular-nums text-fg-strong mt-0.5 truncate"
+                            title={model.contextWindow}
+                          >
+                            {compactContext(model.contextWindowTokens, model.contextWindow)}
                           </p>
                         </div>
                         <div className="px-2.5 min-w-0">

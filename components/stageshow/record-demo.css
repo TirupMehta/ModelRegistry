@@ -183,6 +183,19 @@
   font-weight: 500;
   color: var(--ss-accent-text);
 }
+/* Source titles can run past the card (they are full citation titles, not
+   labels). Keep the line inside the frame and end it with an ellipsis instead
+   of letting the last words spill over the edge. */
+.rd .rd-link-text {
+  min-width: 0;
+  max-width: 100%;
+}
+.rd .rd-link-text .ss-swap__in,
+.rd .rd-link-text .ss-swap__out {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .rd .rd-link svg {
   flex: none;
   color: var(--ss-accent-text);

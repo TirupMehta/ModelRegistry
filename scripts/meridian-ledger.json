@@ -122,6 +122,11 @@
       "tests": 9,
       "inputs": "3d399aa6d413"
     },
+    "minimax-m4": {
+      "score": 556,
+      "tests": 9,
+      "inputs": "e02dc5989a4c"
+    },
     "mistral-large-4": {
       "score": 427,
       "tests": 10,

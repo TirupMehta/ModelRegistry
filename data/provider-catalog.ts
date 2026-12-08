@@ -43,6 +43,7 @@ export const openRouterModelIds: Record<string, string> = {
   "glimpse": "elorian/glimpse",
   "deepseek-v4-1-flash-1017": "deepseek/deepseek-v4.1-flash-1017",
   "minimax-m3-1-flash": "minimax/minimax-m3.1-flash",
+  "minimax-m4": "minimax/minimax-m4",
   "mercury-3": "inception/mercury-3",
   "kimi-k3-1-pro": "moonshotai/kimi-k3.1-pro",
   "gpt-6-1-terra": "openai/gpt-6.1-terra",
