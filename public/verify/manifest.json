@@ -1,7 +1,7 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.08-r4",
+  "datasetVersion": "2026.12.08-r5",
   "revisedAt": "2026-12-08",
   "generatedAt": "2026-12-08",
   "recordCount": 87,
@@ -38,8 +38,8 @@
     },
     {
       "path": "data/independent-benchmarks.ts",
-      "sha256": "e63f974157f51dc0098343e85bca6875986ba6e05e35f7f27958e8d5738348da",
-      "bytes": 35323
+      "sha256": "7014de7fb6441e903829ee9dbcbe7033882388ba788edf499ea60ff99a62d071",
+      "bytes": 35319
     },
     {
       "path": "data/irt-anchors.ts",
@@ -83,7 +83,7 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "57eb14a236b8891307348db47e87932bb4868adb5a3429a1c1d490d0bfc6f2e9",
+      "sha256": "01a0de4bbf707fb8c534f5e679b975a134cea8194d8cfb97ab7d6787e64f2920",
       "bytes": 410
     }
   ],
@@ -99,5 +99,5 @@
     "models": 33,
     "observations": 319
   },
-  "rootSha256": "b1c80cbd96567f3aa618d04cf2df681c9e4d1dd3c1d3297bcc3dbf707272d5f5"
+  "rootSha256": "2264750a8f8a8825a5cb1faa4529acf05214f86c0c3b52513d877e4f31208468"
 }

@@ -194,7 +194,7 @@ export const INDEPENDENT_EVALUATOR = {
   name: "Artificial Analysis",
   url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
   suite: "Intelligence Index v5.0.2",
-  retrievedAt: "2026-12-04",
+  retrievedAt: "2026-12-08",
   method:
     "Same suite, same harness, run by the evaluator through each provider's own API. Reasoning effort is the setting the evaluator reports for the model, which differs by model.",
 } as const
@@ -241,7 +241,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_FABLE,
     values: { intelligenceIndex: 65, aaBriefcase: 1779, automationBench: 76.4, terminalBench41: 61.6, frontierCode: 48.8, omniscience: 67, gdpPdf: 24.2, hleDiamond: 80.2, critPt: 76.5, terminalBenchScience: 73.3 },
     costPerTask: 26.54,
-    minutesPerTask: 42,
+    minutesPerTask: 41.5,
   },
   {
     modelId: "claude-opus-5-5",
@@ -249,7 +249,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_OPUS,
     values: { intelligenceIndex: 59, aaBriefcase: 1794, automationBench: 69.5, terminalBench41: 59.1, frontierCode: 46.9, omniscience: 48, gdpPdf: 26.2, hleDiamond: 67.9, critPt: 68.0, terminalBenchScience: 59.0 },
     costPerTask: 10.04,
-    minutesPerTask: 25.5,
+    minutesPerTask: 24.7,
   },
   {
     modelId: "claude-sonnet-5-5",
@@ -257,7 +257,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_FABLE,
     values: { intelligenceIndex: 55, aaBriefcase: 1810, automationBench: 71.8, terminalBench41: 65.2, frontierCode: 41.9, omniscience: 30, gdpPdf: 25.8, hleDiamond: 53.3, critPt: 59.0, terminalBenchScience: 53.3 },
     costPerTask: 10.02,
-    minutesPerTask: 31.8,
+    minutesPerTask: 32.9,
   },
   {
     modelId: "claude-haiku-5-5",
@@ -265,7 +265,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_HAIKU,
     values: { intelligenceIndex: 37, aaBriefcase: 1570, automationBench: 35.4, terminalBench41: 33.3, frontierCode: 34.9, omniscience: 12, gdpPdf: 20.8, hleDiamond: 29.6, critPt: 43.5, terminalBenchScience: 20.0 },
     costPerTask: 0.41,
-    minutesPerTask: 15.2,
+    minutesPerTask: 14.8,
   },
   {
     modelId: "gpt-6-2-astra",
@@ -273,7 +273,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_GPT62,
     values: { intelligenceIndex: 62, aaBriefcase: 1641, automationBench: 77.2, terminalBench41: 64.6, frontierCode: 45.4, omniscience: 50, gdpPdf: 29.8, hleDiamond: 72.2, critPt: 71.5, terminalBenchScience: 78.1 },
     costPerTask: 4.0,
-    minutesPerTask: 18.4,
+    minutesPerTask: 17.8,
   },
   {
     modelId: "gpt-6-2-sol",
@@ -281,7 +281,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_GPT62,
     values: { intelligenceIndex: 57, aaBriefcase: 1611, automationBench: 71.3, terminalBench41: 60.1, frontierCode: 44.4, omniscience: 40, gdpPdf: 30.0, hleDiamond: 64.0, critPt: 62.5, terminalBenchScience: 67.6 },
     costPerTask: 1.01,
-    minutesPerTask: 12.3,
+    minutesPerTask: 10.9,
   },
   {
     modelId: "gpt-6-astra",
@@ -289,7 +289,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: `${AA_PAGE}gpt-6-astra`,
     values: { intelligenceIndex: 57, aaBriefcase: 1569, automationBench: 68.5, frontierCode: 42.4, omniscience: 42, gdpPdf: 31.0, hleDiamond: 63.8, critPt: 70.5, terminalBenchScience: 63.3 },
     costPerTask: 6.24,
-    minutesPerTask: 21.2,
+    minutesPerTask: 18.5,
   },
   {
     modelId: "gpt-6-1-sol",
@@ -297,7 +297,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: `${AA_PAGE}gpt-6-1-sol`,
     values: { intelligenceIndex: 55, aaBriefcase: 1555, automationBench: 64.9, frontierCode: 40.6, omniscience: 42, gdpPdf: 31.0, hleDiamond: 58.8, critPt: 69.5, terminalBenchScience: 58.1 },
     costPerTask: 1.27,
-    minutesPerTask: 27.6,
+    minutesPerTask: 22.1,
   },
   {
     modelId: "gpt-6-1-terra",
@@ -305,7 +305,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_TERRA,
     values: { intelligenceIndex: 51, aaBriefcase: 1397, automationBench: 60.2, terminalBench41: 56.6, frontierCode: 42.1, omniscience: 30, gdpPdf: 28.6, hleDiamond: 47.3, critPt: 68.0, terminalBenchScience: 57.6 },
     costPerTask: 0.96,
-    minutesPerTask: 19.2,
+    minutesPerTask: 16.1,
   },
   {
     modelId: "gemini-4-argon",
@@ -313,7 +313,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_TERRA,
     values: { intelligenceIndex: 51, aaBriefcase: 1483, automationBench: 77.5, terminalBench41: 58.1, frontierCode: 25.7, omniscience: 46, gdpPdf: 21.8, hleDiamond: 56.7, critPt: 52.5, terminalBenchScience: 52.9 },
     costPerTask: 7.06,
-    minutesPerTask: 25,
+    minutesPerTask: 30.6,
   },
   {
     modelId: "gemini-4-carbon",
@@ -321,7 +321,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_CARBON,
     values: { intelligenceIndex: 60, aaBriefcase: 1611, automationBench: 77.8, terminalBench41: 66.2, frontierCode: 40.6, omniscience: 54, gdpPdf: 28.4, hleDiamond: 69.1, critPt: 69.0, terminalBenchScience: 64.8 },
     costPerTask: 7.76,
-    minutesPerTask: 38.7,
+    minutesPerTask: 32.8,
   },
   {
     modelId: "gemini-4-hydrogen",
@@ -330,7 +330,7 @@ export const independentRecords: IndependentRecord[] = [
     retrievedAt: "2026-11-13",
     values: { intelligenceIndex: 54, aaBriefcase: 1566, automationBench: 76.1, terminalBench41: 55.1, frontierCode: 39.0, omniscience: 46, gdpPdf: 27.6, hleDiamond: 58.8, critPt: 66.0, terminalBenchScience: 49.5 },
     costPerTask: 3.16,
-    minutesPerTask: 15.5,
+    minutesPerTask: 14.9,
   },
   {
     modelId: "gemini-4-neon",
@@ -339,7 +339,7 @@ export const independentRecords: IndependentRecord[] = [
     retrievedAt: "2026-11-19",
     values: { intelligenceIndex: 62, aaBriefcase: 1697, automationBench: 79.3, terminalBench41: 65.2, frontierCode: 44.4, omniscience: 55, gdpPdf: 28.0, hleDiamond: 71.3, critPt: 60.5, terminalBenchScience: 70.0 },
     costPerTask: 6.44,
-    minutesPerTask: 26.4,
+    minutesPerTask: 26.2,
   },
   {
     // One column, no reasoning variants: the evaluator lists the model once, at
@@ -350,7 +350,7 @@ export const independentRecords: IndependentRecord[] = [
     retrievedAt: "2026-11-19",
     values: { intelligenceIndex: 43, aaBriefcase: 1684, automationBench: 72.6, terminalBench41: 47.5, frontierCode: 26.5, omniscience: 28, gdpPdf: 26.2, hleDiamond: 44.9, critPt: 43, terminalBenchScience: 23.3 },
     costPerTask: 3.27,
-    minutesPerTask: 19.3,
+    minutesPerTask: 19.2,
   },
   {
     modelId: "gemini-3-8-flash",
@@ -358,7 +358,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: `${AA_PAGE}gemini-3-8-flash`,
     values: { intelligenceIndex: 31, aaBriefcase: 1204, automationBench: 59.9, terminalBench41: 18.2, frontierCode: 18.7, omniscience: 23, gdpPdf: 21.0, hleDiamond: 33.1, critPt: 46.5, terminalBenchScience: 10.0 },
     costPerTask: 7.77,
-    minutesPerTask: 17.8,
+    minutesPerTask: 14.4,
   },
   {
     modelId: "grok-4-7",
@@ -366,7 +366,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_GROK,
     values: { intelligenceIndex: 35, aaBriefcase: 1633, automationBench: 65.6, terminalBench41: 24.2, frontierCode: 28.9, omniscience: 31, gdpPdf: 20.0, hleDiamond: 23.2, critPt: 33.5, terminalBenchScience: 11.4 },
     costPerTask: 7.77,
-    minutesPerTask: 20.3,
+    minutesPerTask: 20.1,
   },
   {
     modelId: "kimi-k3-1-pro",
@@ -374,7 +374,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_KIMI,
     values: { intelligenceIndex: 47, aaBriefcase: 1671, automationBench: 73.3, terminalBench41: 68.2, frontierCode: 25.5, omniscience: 30, gdpPdf: 31.4, hleDiamond: 37.3, critPt: 49.5, terminalBenchScience: 34.3 },
     costPerTask: 3.68,
-    minutesPerTask: 38.4,
+    minutesPerTask: 35.8,
   },
   {
     modelId: "deepseek-v4-1-flash-1017",
@@ -382,7 +382,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_KIMI,
     values: { intelligenceIndex: 32, aaBriefcase: 1570, automationBench: 66.6, terminalBench41: 32.3, frontierCode: 28.2, omniscience: 1, gdpPdf: 17.2, hleDiamond: 25.3, critPt: 25.0, terminalBenchScience: 12.9 },
     costPerTask: 0.6,
-    minutesPerTask: 14.5,
+    minutesPerTask: 11.3,
   },
   {
     modelId: "mimo-v2-6-pro",
@@ -390,7 +390,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MIMO,
     values: { intelligenceIndex: 30, aaBriefcase: 1511, automationBench: 58.6, terminalBench41: 35.4, frontierCode: 24.0, omniscience: -4, gdpPdf: 19.2, hleDiamond: 15.2, critPt: 34.0, terminalBenchScience: 5.7 },
     costPerTask: 0.26,
-    minutesPerTask: 41.9,
+    minutesPerTask: 36.9,
   },
   {
     modelId: "mimo-v2-6-flash",
@@ -398,7 +398,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MIMO,
     values: { intelligenceIndex: 27, aaBriefcase: 1488, automationBench: 64.1, terminalBench41: 23.7, frontierCode: 21.6, omniscience: -11, gdpPdf: 9.0, hleDiamond: 13.7, critPt: 29.5, terminalBenchScience: 4.3 },
     costPerTask: 0.13,
-    minutesPerTask: 66.3,
+    minutesPerTask: 61,
   },
   {
     modelId: "muse-ember",
@@ -422,7 +422,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_SPARK,
     values: { intelligenceIndex: 25, aaBriefcase: 1282, automationBench: 49.7, terminalBench41: 8.1, frontierCode: 7.6, omniscience: 26, gdpPdf: 18.6, hleDiamond: 26.3, critPt: 29.5, terminalBenchScience: 1.9 },
     costPerTask: 1.77,
-    minutesPerTask: 5.7,
+    minutesPerTask: 5.2,
   },
   {
     modelId: "mistral-large-4",
@@ -430,7 +430,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MISTRAL,
     values: { intelligenceIndex: 26, aaBriefcase: 1346, automationBench: 57.8, terminalBench41: 24.7, frontierCode: 15.0, omniscience: 5, gdpPdf: 17.6, hleDiamond: 17.3, critPt: 27.0, terminalBenchScience: 4.3 },
     costPerTask: 2.06,
-    minutesPerTask: 15.5,
+    minutesPerTask: 12.6,
   },
   {
     modelId: "minimax-m3-1-flash",
@@ -471,7 +471,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_DSPRO,
     values: { intelligenceIndex: 23, aaBriefcase: 1252, automationBench: 56.7, terminalBench41: 14.1, frontierCode: 17.1, omniscience: -6, gdpPdf: 11.4, hleDiamond: 19.5, critPt: 23.5, terminalBenchScience: 5.7 },
     costPerTask: 1.77,
-    minutesPerTask: 22.3,
+    minutesPerTask: 17.5,
   },
   {
     modelId: "nemotron-3-ultra",
@@ -479,7 +479,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_DSPRO,
     values: { intelligenceIndex: 12, aaBriefcase: 880, automationBench: 3.0, terminalBench41: 0.5, frontierCode: 1.1, omniscience: 3, gdpPdf: 5.0, hleDiamond: 8.5, critPt: 15.0, terminalBenchScience: 0.0 },
     costPerTask: 2.5,
-    minutesPerTask: 4.8,
+    minutesPerTask: 5.1,
   },
   {
     modelId: "tencent-hy4",
@@ -487,7 +487,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_HY4,
     values: { intelligenceIndex: 35, aaBriefcase: 1444, automationBench: 65.6, terminalBench41: 37.9, frontierCode: 31.2, omniscience: 5, gdpPdf: 21.6, hleDiamond: 32.7, critPt: 39, terminalBenchScience: 12.9 },
     costPerTask: 1.03,
-    minutesPerTask: 13.5,
+    minutesPerTask: 13.3,
   },
   {
     modelId: "beam-1",
@@ -495,7 +495,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_BEAM,
     values: { intelligenceIndex: 18, aaBriefcase: 976, automationBench: 48.5, terminalBench41: 3.0, frontierCode: 5.1, omniscience: 2, gdpPdf: 11.6, hleDiamond: 12.8, critPt: 26.5, terminalBenchScience: 0.5 },
     costPerTask: 0.28,
-    minutesPerTask: 1.6,
+    minutesPerTask: 1.5,
   },
   {
     modelId: "glm-5-3-flash",
@@ -503,7 +503,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_FLASH,
     values: { intelligenceIndex: 28, aaBriefcase: 1447, automationBench: 60.4, terminalBench41: 32.8, frontierCode: 17.2, omniscience: 1, gdpPdf: 15.4, hleDiamond: 18.2, critPt: 24.5, terminalBenchScience: 4.8 },
     costPerTask: 0.58,
-    minutesPerTask: 42.1,
+    minutesPerTask: 38.3,
   },
   {
     // Read from the model's own page: the evaluator lists no comparison page for it.
@@ -513,7 +513,7 @@ export const independentRecords: IndependentRecord[] = [
     retrievedAt: "2026-12-02",
     values: { intelligenceIndex: 38, aaBriefcase: 1633, automationBench: 69.0, terminalBench41: 49.0, frontierCode: 28.8, omniscience: 34, gdpPdf: 16.2, hleDiamond: 20.5, critPt: 38.0, terminalBenchScience: 19.5 },
     costPerTask: 1.67,
-    minutesPerTask: 7.9,
+    minutesPerTask: 7,
   },
   {
     // Read from the model's own page: the evaluator lists no comparison page for it.
@@ -523,7 +523,7 @@ export const independentRecords: IndependentRecord[] = [
     retrievedAt: "2026-12-06",
     values: { intelligenceIndex: 42, aaBriefcase: 1652, automationBench: 69.4, terminalBench41: 46.5, frontierCode: 28.2, omniscience: 14, gdpPdf: 21.6, hleDiamond: 36.9, critPt: 52.0, terminalBenchScience: 24.8 },
     costPerTask: 5.08,
-    minutesPerTask: 14.1,
+    minutesPerTask: 14,
   },
   {
     // Read from the model's own page: the evaluator lists no comparison page for it.
@@ -533,7 +533,7 @@ export const independentRecords: IndependentRecord[] = [
     retrievedAt: "2026-12-06",
     values: { intelligenceIndex: 25, aaBriefcase: 1485, automationBench: 57.9, terminalBench41: 21.2, frontierCode: 16.1, omniscience: -2, gdpPdf: 15.6, hleDiamond: 11.1, critPt: 13.5, terminalBenchScience: 5.2 },
     costPerTask: 0.55,
-    minutesPerTask: 15.2,
+    minutesPerTask: 17,
   },
   {
     // The evaluator has run only part of its suite on this model: no index, no cost,
@@ -668,13 +668,13 @@ export interface NotEvaluatedRecord {
 const AA_MODEL_LIST = "https://artificialanalysis.ai/leaderboards/models"
 export const notEvaluatedRecords: NotEvaluatedRecord[] = [
   { modelId: "nano-banana-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Nano Banana 3", "Gemini Nano Banana 3"], checked: [AA_T2I, "https://artificialanalysis.ai/models/gemini-nano-banana-3", AA_MODEL_LIST], note: "The text-to-image board still lists Nano Banana 2.1 and Nano Banana Pro but not Nano Banana 3, and both candidate model-page slugs return 404, so the evaluator has published no image-arena result for it." },
-  { modelId: "gemini-4-live-translate", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Gemini 4 Live Translate"], checked: ["https://artificialanalysis.ai/models/gemini-4-live-translate", "https://artificialanalysis.ai/speech-translation", AA_S2S], note: "The evaluator has no page for it, its speech-translation path returns 404, and the speech-to-speech board lists Gemini 4 Live but not Live Translate, so the evaluator has published no result for it." },
+  { modelId: "gemini-4-live-translate", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Gemini 4 Live Translate"], checked: ["https://artificialanalysis.ai/models/gemini-4-live-translate", "https://artificialanalysis.ai/speech-translation", AA_S2S], note: "The evaluator has no page for it, its speech-translation path returns 404, and the speech-to-speech board lists Gemini 4 Live but not Live Translate, so the evaluator has published no result for it." },
   { modelId: "tencent-hy4-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-02", names: ["Hy4 flash", "Tencent Hy4 flash"], checked: ["https://artificialanalysis.ai/models/hy4-flash", "https://artificialanalysis.ai/models/tencent-hy4-flash", AA_MODEL_LIST], note: "Both model-page slugs return 404 and the model list names only Hy4, so the evaluator has published no result for it." },
-  { modelId: "mai-code-2", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["MAI Code 2", "Microsoft MAI Code 2"], checked: ["https://artificialanalysis.ai/models/mai-code-2", "https://artificialanalysis.ai/models/microsoft-mai-code-2", AA_MODEL_LIST], note: "No Artificial Analysis page exists for MAI Code 2 and the model list names no Microsoft MAI model, so the evaluator has published no result for it." },
-  { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A. It carries only legacy evaluations (GPQA Diamond, HLE, CritPt, Terminal-Bench Hard, tau2-Bench, IFBench and AA-LCR), none of the nine v5.0.2 index tests." },
-  { modelId: "qwen-3-8-2-4t-a95b", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Qwen3.8 2.4T"], checked: ["https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"], note: "Its page lists the Intelligence Index as N/A and omits FrontierCode and Terminal-Bench-Science. Six of the registry's ten tests exist, below the seven-test floor, so no complete set of results exists." },
-  { modelId: "mercury-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Mercury 3"], checked: ["https://artificialanalysis.ai/models/mercury-3", AA_MODEL_LIST], note: "There is no Mercury 3 page, and the model list shows only Mercury 2." },
-  { modelId: "ripple-65b-preview", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Ripple"], checked: ["https://artificialanalysis.ai/models/ripple-65b-preview", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
-  { modelId: "glimpse", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Glimpse"], checked: ["https://artificialanalysis.ai/models/glimpse", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
-  { modelId: "qwen-3-8-omni-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-04", names: ["Qwen3.8 Omni"], checked: ["https://artificialanalysis.ai/models/qwen3-8-omni-flash", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
+  { modelId: "mai-code-2", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["MAI Code 2", "Microsoft MAI Code 2"], checked: ["https://artificialanalysis.ai/models/mai-code-2", "https://artificialanalysis.ai/models/microsoft-mai-code-2", AA_MODEL_LIST], note: "No Artificial Analysis page exists for MAI Code 2 and the model list names no Microsoft MAI model, so the evaluator has published no result for it." },
+  { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A. It carries only legacy evaluations (GPQA Diamond, HLE, CritPt, Terminal-Bench Hard, tau2-Bench, IFBench and AA-LCR), none of the nine v5.0.2 index tests." },
+  { modelId: "qwen-3-8-2-4t-a95b", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Qwen3.8 2.4T"], checked: ["https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"], note: "Its page lists the Intelligence Index as N/A and omits FrontierCode and Terminal-Bench-Science. Six of the registry's ten tests exist, below the seven-test floor, so no complete set of results exists." },
+  { modelId: "mercury-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Mercury 3"], checked: ["https://artificialanalysis.ai/models/mercury-3", AA_MODEL_LIST], note: "There is no Mercury 3 page, and the model list shows only Mercury 2." },
+  { modelId: "ripple-65b-preview", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Ripple"], checked: ["https://artificialanalysis.ai/models/ripple-65b-preview", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
+  { modelId: "glimpse", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Glimpse"], checked: ["https://artificialanalysis.ai/models/glimpse", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
+  { modelId: "qwen-3-8-omni-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-08", names: ["Qwen3.8 Omni"], checked: ["https://artificialanalysis.ai/models/qwen3-8-omni-flash", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
 ]
