@@ -34,6 +34,46 @@ export default function Footer() {
               <span className="h-3 w-px bg-black/10 dark:bg-white/15" aria-hidden="true" />
               <span>Dataset revised {revisedLabel}</span>
             </p>
+            {/* Peerlist listing badge. Two anchors instead of one image
+                swapped by script: the theme is a class on <html>, so each
+                state can render the artwork it was designed for with no
+                client hook and no flash of the wrong theme. */}
+            <div className="mt-3 flex">
+              <a
+                href="https://peerlist.io/tirupmehta/project/modelregistry"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block dark:hidden"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party hosted badge; next/image would need a remotePatterns entry for peerlist.io */}
+                <img
+                  src="https://peerlist.io/api/v1/projects/embed/PRJHA9EJ9LDKNMRJG3J9OD89NDD7D6?showUpvote=true&theme=light"
+                  alt="ModelRegistry on Peerlist"
+                  width={296}
+                  height={72}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto max-w-full"
+                />
+              </a>
+              <a
+                href="https://peerlist.io/tirupmehta/project/modelregistry"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden dark:block"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- third-party hosted badge; next/image would need a remotePatterns entry for peerlist.io */}
+                <img
+                  src="https://peerlist.io/api/v1/projects/embed/PRJHA9EJ9LDKNMRJG3J9OD89NDD7D6?showUpvote=true&theme=dark"
+                  alt="ModelRegistry on Peerlist"
+                  width={296}
+                  height={72}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto max-w-full"
+                />
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-6 pt-5 sm:contents">
