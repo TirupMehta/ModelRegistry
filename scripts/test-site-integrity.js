@@ -192,6 +192,22 @@ check("header-fetches-prompt", headerSrc.includes("/api/agent-prompt"), true)
 const promptRouteSrc = fs.readFileSync(path.resolve(__dirname, "../app/api/agent-prompt/route.ts"), "utf8")
 check("prompt-route-single-sourced", promptRouteSrc.includes("lib/agent-prompts"), true)
 
+// data/benchmarks.ts is generated from the independent records and the lab
+// figures, and the IRT fit reads it. Every automated refresh in December left
+// it behind, so the store kept publishing older dates beside fresher values.
+// The generator has its own --check; the suite runs it so a data edit cannot
+// ship without regenerating the store. It costs one script run.
+const storeCheck = require("child_process").spawnSync(
+  process.execPath,
+  [path.resolve(__dirname, "build-benchmarks.mjs"), "--check"],
+  { encoding: "utf8" },
+)
+if (storeCheck.status !== 0) {
+  console.error((storeCheck.stdout || "").trim())
+  console.error((storeCheck.stderr || "").trim())
+}
+check("generated-benchmark-store-current", storeCheck.status === 0, true)
+
 if (failures.length > 0) {
   console.error(`\n❌ Site integrity failed with ${failures.length} mismatch(es).`)
   process.exit(1)

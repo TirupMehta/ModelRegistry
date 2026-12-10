@@ -79,6 +79,11 @@ jobs:
       # snapshot, so a refresh that does not re-sign cannot pass the suite.
       # This is the only gate that runs: a branch pushed with GITHUB_TOKEN does
       # not trigger CI, so a failure here is the last chance to catch it.
+      #
+      # The normalized store is rebuilt first: it is generated from these
+      # records, and every earlier automation left it behind, so the dates it
+      # publishes were older than the values they describe. write-revision
+      # hashes it, so it has to be current before the revision is computed.
       - name: Regenerate the dataset revision, re-sign the snapshot and run the tests
         if: steps.refresh.outputs.changed == 'true'
         env:
@@ -88,6 +93,7 @@ jobs:
             echo "::error::REGISTRY_SIGNING_PRIVATE_KEY is not set. The refresh changes two files the snapshot manifest hashes, so the manifest must be re-signed before test-snapshot will pass. Add the repository secret (the PEM signing key, or its base64) and re-run this workflow."
             exit 1
           fi
+          node scripts/build-benchmarks.mjs
           node scripts/write-revision.js
           # The evaluator moved a number, so published Meridian scores may move:
           # record them in the ledger so the pull request shows exactly which.
@@ -112,7 +118,7 @@ jobs:
           # -B so a second run on the same day updates the branch instead of
           # dying on "branch already exists"; the push below force-updates it.
           git checkout -B "$branch"
-          git add data/independent-benchmarks.ts data/revision.ts README.md scripts/meridian-ledger.json public/verify/manifest.json public/verify/manifest.sig public/.well-known/modelregistry-pubkey.pem
+          git add data/independent-benchmarks.ts data/benchmarks.ts data/revision.ts README.md scripts/meridian-ledger.json public/verify/manifest.json public/verify/manifest.sig public/.well-known/modelregistry-pubkey.pem
           git commit -m "chore(data): refresh independent results"
           git push --force origin "$branch"
 

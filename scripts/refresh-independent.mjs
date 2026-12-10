@@ -17,6 +17,12 @@
  *
  * A value is only ever copied as printed on the page. If a page cannot be read,
  * or a model column cannot be matched, the record is left alone and listed.
+ *
+ * The read date travels with the read: a record read today has its per-record
+ * date moved to today, so nothing attributes a fresh figure to an earlier
+ * visit, and a record that could not be read keeps the date it had. Because the
+ * page also feeds the normalized benchmark store, rebuild it and re-sign the
+ * snapshot afterwards - the workflow does both.
  */
 import fs from "node:fs"
 import path from "node:path"
@@ -56,6 +62,8 @@ const unread = []
 const partial = []
 const pages = new Map()
 const modelPages = new Map()
+/** Records whose figures were read from the evaluator today. */
+const readToday = new Set()
 
 for (const record of independentRecords) {
   // Comparison pages are the full suite. A model page only ever covers the
@@ -104,6 +112,7 @@ for (const [url, records] of pages) {
       unread.push(`${record.modelId}: column "${record.evaluatedAs}" not found (page has: ${parsed.columns.join("; ")})`)
       continue
     }
+    readToday.add(record.modelId)
     for (const [key, cells] of Object.entries(parsed.rows)) {
       recordChange(record, key, cells[index], key === "costPerTask" || key === "minutesPerTask")
     }
@@ -134,6 +143,7 @@ for (const [url, records] of modelPages) {
       continue
     }
     partial.push(`${record.modelId}: comparison page withdrawn, so only the Intelligence Index and time per task were re-read`)
+    readToday.add(record.modelId)
     recordChange(record, "intelligenceIndex", toNumber(row.Intelligence), false)
     recordChange(record, "minutesPerTask", toNumber(row["Time per Task Minutes"]), true)
   }
@@ -211,13 +221,30 @@ if (WRITE && changes.length > 0) {
   }
   const today = new Date().toISOString().slice(0, 10)
   source = source.replace(/(retrievedAt:\s*")\d{4}-\d{2}-\d{2}(")/, `$1${today}$2`)
+  // A record that carries its own, older date was read today all the same: the
+  // override exists because it was added after the last shared read. Leaving it
+  // behind would attribute a figure read now to an earlier visit, so the date
+  // moves with the read. Records that could not be read keep their last date.
+  let restamped = 0
+  for (const record of independentRecords) {
+    if (!readToday.has(record.modelId) || !record.retrievedAt) continue
+    const start = source.indexOf(`modelId: "${record.modelId}"`)
+    if (start < 0) continue
+    const end = source.indexOf("\n  },", start)
+    const block = source.slice(start, end)
+    const next = block.replace(/(retrievedAt:\s*")\d{4}-\d{2}-\d{2}(")/, `$1${today}$2`)
+    if (next === block) continue
+    source = source.slice(0, start) + next + source.slice(end)
+    restamped++
+  }
   for (const record of stillAbsent) {
     source = source.replace(new RegExp(`(modelId: "${record.modelId}",[^\\n]*checkedAt: ")\\d{4}-\\d{2}-\\d{2}(")`), `$1${today}$2`)
   }
   if (crlf) source = source.replace(/\n/g, "\r\n")
   fs.writeFileSync(DATA_FILE, source)
   console.log(`\nWrote ${changes.length} change(s) to data/independent-benchmarks.ts and set retrievedAt to ${today}.`)
-  console.log("Next: node scripts/write-revision.js && npm test")
+  if (restamped > 0) console.log(`  Moved ${restamped} record date(s) read today to ${today}.`)
+  console.log("Next: node scripts/build-benchmarks.mjs && node scripts/write-revision.js && npm test")
   process.exit(0)
 }
 
