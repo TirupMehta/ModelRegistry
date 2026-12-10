@@ -137,6 +137,11 @@
       "tests": 9,
       "inputs": "26952b7cd679"
     },
+    "muse-ember-1-1": {
+      "score": 533,
+      "tests": 9,
+      "inputs": "81604345b935"
+    },
     "muse-spark-open": {
       "score": 406,
       "tests": 9,

@@ -233,6 +233,7 @@ const G_HYDROGEN = "https://artificialanalysis.ai/models/releases/comparisons/cl
 const G_NEON = "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
 const G_QWEN4MAX = "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
 const G_M4 = "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
+const G_EMBER11 = "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
 
 export const independentRecords: IndependentRecord[] = [
   {
@@ -399,6 +400,15 @@ export const independentRecords: IndependentRecord[] = [
     values: { intelligenceIndex: 27, aaBriefcase: 1488, automationBench: 64.1, terminalBench41: 23.7, frontierCode: 21.6, omniscience: -11, gdpPdf: 9.0, hleDiamond: 13.7, critPt: 29.5, terminalBenchScience: 4.3 },
     costPerTask: 0.13,
     minutesPerTask: 66.3,
+  },
+  {
+    modelId: "muse-ember-1-1",
+    evaluatedAs: "Muse Ember 1.1 (Max)",
+    sourceUrl: G_EMBER11,
+    retrievedAt: "2026-12-10",
+    values: { intelligenceIndex: 41, aaBriefcase: 1571, automationBench: 71.6, terminalBench41: 54.0, frontierCode: 29.7, omniscience: 7, gdpPdf: 27.4, hleDiamond: 29.0, critPt: 46.5, terminalBenchScience: 27.1 },
+    costPerTask: 0.0773,
+    minutesPerTask: 5.1,
   },
   {
     modelId: "muse-ember",

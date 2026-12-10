@@ -18,6 +18,7 @@ export const openRouterModelIds: Record<string, string> = {
   "deepseek-v4-pro-0813": "deepseek/deepseek-v4-pro-0813",
   "deepseek-v4-flash-vision-exp": "deepseek/deepseek-v4-flash-vision-exp",
   "meta-muse-spark-1-3": "meta/muse-spark-1.3",
+  "muse-ember-1-1": "meta/muse-ember-1.1",
   "qwen-3-8-2-4t-a95b": "qwen/qwen3.8-2.4t-a95b",
   "qwen-3-8-flash": "qwen/qwen3.8-flash",
   "qwen-3-8-omni-flash": "qwen/qwen3.8-omni-flash",
