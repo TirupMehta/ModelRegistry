@@ -17,8 +17,8 @@ export default function Footer() {
       <div className="page-x pt-8 sm:pt-11 pb-6">
         <div className="flex flex-col sm:grid sm:grid-cols-[1.6fr_1fr_1fr_1fr] sm:items-start sm:gap-x-6 sm:gap-y-8 pb-6 sm:pb-9 text-left lg:grid-cols-[1.95fr_1fr_1fr_1fr]">
           <div className="border-b border-black/[0.07] pb-5 dark:border-white/[0.07] sm:border-0 sm:pb-0">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-heading sm:text-title font-display font-semibold tracking-tight text-fg-strong transition-colors">
-              <svg viewBox="7 7 18 18" width={22} height={22} aria-hidden="true" className="shrink-0 text-fg-strong">
+            <Link href="/" className="inline-flex items-center gap-2 text-heading sm:text-title lg:text-heading font-display font-semibold tracking-tight text-fg-strong transition-colors">
+              <svg viewBox="7 7 18 18" width={25} height={25} aria-hidden="true" className="shrink-0 text-fg-strong">
                 <rect x="7" y="7" width="8.5" height="8.5" rx="2.2" fill="currentColor" />
                 <rect x="16.5" y="7" width="8.5" height="8.5" rx="2.2" fill="currentColor" fillOpacity="0.45" />
                 <rect x="7" y="16.5" width="8.5" height="8.5" rx="2.2" fill="currentColor" fillOpacity="0.45" />
@@ -38,7 +38,7 @@ export default function Footer() {
                 swapped by script: the theme is a class on <html>, so each
                 state can render the artwork it was designed for with no
                 client hook and no flash of the wrong theme. */}
-            <div className="mt-3 flex">
+            <div className="mt-4 max-w-[260px]">
               <a
                 href="https://peerlist.io/tirupmehta/project/modelregistry"
                 target="_blank"
@@ -53,7 +53,7 @@ export default function Footer() {
                   height={72}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto max-w-full"
+                  className="h-auto w-full"
                 />
               </a>
               <a
@@ -70,7 +70,7 @@ export default function Footer() {
                   height={72}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto max-w-full"
+                  className="h-auto w-full"
                 />
               </a>
             </div>
