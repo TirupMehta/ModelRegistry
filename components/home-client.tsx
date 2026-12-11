@@ -263,8 +263,11 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
       </section>
 
       <section className="section page">
-        {/* Index: search, filters, then the ledger itself. */}
-        <TextWithBlur>
+        {/* Index: search, filters, then the ledger itself. Each row below is its
+            own scroll-reveal wrapper, and a transform makes a stacking context,
+            so this block needs its own rank to keep the refine panel above the
+            rows instead of behind them. */}
+        <TextWithBlur className="relative z-20">
           <div className="mb-2 mt-8 flex flex-col gap-3 md:mt-10 lg:flex-row lg:items-center lg:justify-between">
             {/* Unified Segmented Filter Track - grid-cols-5 so the five tabs
                 always fill the track exactly on every screen width (no

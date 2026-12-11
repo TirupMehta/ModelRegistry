@@ -113,6 +113,19 @@ for (const rel of ["components/share-card-modal.tsx", "components/alerts-popup.t
 }
 const select = read("components/select.tsx")
 check("the dropdown is a listbox with arrow-key and Escape handling", select.includes('role="listbox"') && select.includes("Escape") && select.includes("onOptionKeyDown"))
+// The menu is portalled to the end of <body>, so a Tab that is not handled leaves the
+// tab order there. Closing back onto the trigger keeps Tab moving through the filters.
+check("Tab out of the open menu closes it back onto the trigger", /event\.key === "Tab"[\s\S]{0,180}?close\(true\)/.test(select))
+check("clicking the open trigger keeps focus on the trigger", select.includes("open ? close(true)"))
+check("typing a letter jumps to the matching option", select.includes("isTypeahead") && select.includes("startsWith(query)") && select.includes("typeaheadIndex"))
+check("the trigger opens on typing and Home / End", /onTriggerKeyDown/.test(select) && select.includes('event.key === "Home" || event.key === "End"'))
+// Every model row is its own scroll-reveal wrapper, and a transform makes a stacking
+// context, so the filter block needs a rank of its own or its panel paints behind the rows.
+const homeBeforeFilter = read("components/home-client.tsx")
+const filterAt = homeBeforeFilter.indexOf("<ModelFilterControls")
+const revealAt = homeBeforeFilter.lastIndexOf("<TextWithBlur", filterAt)
+const filterWrapper = homeBeforeFilter.slice(revealAt, homeBeforeFilter.indexOf(">", revealAt) + 1)
+check("the refine panel's block outranks the scroll-reveal rows it opens over", /className="[^"]*\bz-\d+\b/.test(filterWrapper), filterWrapper)
 
 if (failures > 0) {
   console.error(`\n❌ User-experience guards failed: ${failures}.`)

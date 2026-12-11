@@ -7,10 +7,13 @@ import { Check, ChevronDown } from "lucide-react"
 /**
  * The one dropdown. Every filter and picker on the site uses it, so a dropdown
  * looks and behaves the same everywhere: 40px field, the menu in a portal so it
- * is never clipped, selected row tinted with a check, arrows / Home / End / Esc.
+ * is never clipped, selected row tinted with a check, arrows / Home / End / Esc,
+ * Tab closing back onto the trigger, and type-to-jump over long lists.
  */
 
 export type SelectOption = [string, string]
+
+const TYPEAHEAD_RESET_MS = 600
 
 export const fieldClass = "h-10 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] px-3 text-small text-fg-strong transition-colors hover:border-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/30 dark:hover:border-white/40"
 export const labelClass = "mb-1.5 block text-caption font-medium text-fg-muted"
@@ -37,6 +40,7 @@ export default function Select({
   const menuRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const typeahead = useRef({ text: "", at: 0 })
   const selectedLabel = options.find(([optionValue]) => optionValue === value)?.[1] ?? options[0][1]
 
   useEffect(() => {
@@ -91,6 +95,7 @@ export default function Select({
 
   const close = (restoreFocus: boolean) => {
     setOpen(false)
+    typeahead.current = { text: "", at: 0 }
     if (restoreFocus) triggerRef.current?.focus()
   }
 
@@ -98,6 +103,28 @@ export default function Select({
     const next = (index + options.length) % options.length
     setActiveIndex(next)
     optionRefs.current[next]?.focus()
+  }
+
+  const isTypeahead = (event: KeyboardEvent<HTMLElement>) =>
+    event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey
+
+  /** First label that starts with `query`, scanned forward from `from`. */
+  const matchIndex = (query: string, from: number) => {
+    for (let step = 0; step < options.length; step++) {
+      const index = (from + step) % options.length
+      if (options[index][1].toLowerCase().startsWith(query)) return index
+    }
+    return -1
+  }
+
+  /** One letter cycles the matches; a longer prefix refines the current one. */
+  const typeaheadIndex = (key: string) => {
+    const now = Date.now()
+    const previous = typeahead.current
+    const continues = previous.text.length > 0 && now - previous.at < TYPEAHEAD_RESET_MS
+    const text = continues ? previous.text + key.toLowerCase() : key.toLowerCase()
+    typeahead.current = { text, at: now }
+    return matchIndex(text, text.length > 1 ? activeIndex : activeIndex + 1)
   }
 
   const onOptionKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -113,10 +140,33 @@ export default function Select({
     } else if (event.key === "End") {
       event.preventDefault()
       moveActive(options.length - 1)
+    } else if (event.key === "Tab") {
+      // The menu is portalled to the end of the document, so let Tab continue from the
+      // trigger instead of jumping to whatever follows the portal.
+      close(true)
     } else if (event.key === "Escape") {
       event.preventDefault()
       event.stopPropagation()
       close(true)
+    } else if (isTypeahead(event)) {
+      event.preventDefault()
+      const match = typeaheadIndex(event.key)
+      if (match >= 0) moveActive(match)
+    }
+  }
+
+  const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault()
+      const selected = Math.max(0, options.findIndex(([optionValue]) => optionValue === value))
+      openAt(event.key === "ArrowDown" ? selected : selected - 1)
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault()
+      openAt(event.key === "Home" ? 0 : options.length - 1)
+    } else if (isTypeahead(event)) {
+      event.preventDefault()
+      const match = matchIndex(event.key.toLowerCase(), 0)
+      openAt(match >= 0 ? match : 0)
     }
   }
 
@@ -135,14 +185,8 @@ export default function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={id + "-options"}
-        onClick={() => open ? close(false) : openAt(Math.max(0, options.findIndex(([optionValue]) => optionValue === value)))}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            event.preventDefault()
-            const selected = Math.max(0, options.findIndex(([optionValue]) => optionValue === value))
-            openAt(event.key === "ArrowDown" ? selected : selected - 1)
-          }
-        }}
+        onClick={() => open ? close(true) : openAt(Math.max(0, options.findIndex(([optionValue]) => optionValue === value)))}
+        onKeyDown={onTriggerKeyDown}
         className={fieldClass + " flex items-center justify-between gap-2 text-left"}
       >
         <span className="truncate">{selectedLabel}</span>
