@@ -3,7 +3,10 @@ name: Ping search engines after a deploy
 # Bing, Yandex, Seznam and Naver accept IndexNow, and ChatGPT search, Copilot
 # and several answer engines read the Bing index. Telling them the moment the
 # site changes is the cheapest way to be found fast after a model launch.
-# Vercel deploys on push to main; this waits for it, then submits the sitemap.
+# This waits for the deploy, then submits the sitemap. If the host is not
+# reachable (DNS record missing, platform outage, paused project) the script
+# reports an annotation instead of a stack trace: that is infrastructure the
+# commit cannot fix, and the site check is the thing that should go red.
 on:
   push:
     branches: [main]

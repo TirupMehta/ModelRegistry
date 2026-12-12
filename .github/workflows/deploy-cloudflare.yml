@@ -1,0 +1,92 @@
+name: Deploy to Cloudflare Workers
+
+# Builds the Next.js app with the OpenNext Cloudflare adapter on a Linux
+# runner and deploys the Worker. This is the deploy path that actually works:
+# the adapter cannot bundle on a Windows checkout (it reads through pnpm's
+# junctions and esbuild gets access-denied), while Linux handles the same
+# layout. Runtime secrets (DATABASE_URL, GITHUB_WEBHOOK_SECRET, ...) belong
+# in the Cloudflare dashboard, never here.
+#
+# Required repository secrets:
+#   CLOUDFLARE_API_TOKEN   - Workers Scripts:Edit + Workers KV/R2 as needed
+#   CLOUDFLARE_ACCOUNT_ID  - the account that owns the modelregistry Worker
+# Optional repository variables:
+#   NEXT_PUBLIC_SITE_URL      (defaults to the canonical host)
+#   NEXT_PUBLIC_POSTHOG_HOST  (defaults to https://us.i.posthog.com)
+#   NEXT_PUBLIC_POSTHOG_KEY   (secret; omit to disable analytics)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "components/**"
+      - "data/**"
+      - "lib/**"
+      - "public/**"
+      - "next.config.mjs"
+      - "open-next.config.ts"
+      - "wrangler.jsonc"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-cloudflare.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Deploy only when the account token exists. Until then the workflow is
+      # a no-op with a notice rather than a red build nobody can fix from code.
+      - name: Check Cloudflare credentials
+        id: creds
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set; skipping the Cloudflare deploy. Add both Cloudflare secrets to enable it."
+          fi
+
+      # NEXT_PUBLIC_* is inlined into the client bundle at build time, so the
+      # canonical host must be present here, not only on the Worker.
+      - name: Build with OpenNext
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://modelregistry.tirup.in' }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com' }}
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+        run: pnpm exec opennextjs-cloudflare build
+
+      - name: Deploy Worker
+        if: steps.creds.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          quiet: true
