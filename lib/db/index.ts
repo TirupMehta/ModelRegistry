@@ -16,8 +16,8 @@ export class DatabaseNotConfiguredError extends Error {
 }
 
 /**
- * Neon's HTTP driver is the right fit here: this app deploys to Vercel, where
- * functions are frozen between invocations, so a TCP pool would be opened and
+ * Neon's HTTP driver is the right fit here: this app runs on Cloudflare Workers, where
+ * isolates are short-lived, so a TCP pool would be opened and
  * torn down constantly. Every query here is a single short statement over
  * HTTPS, which also means no pool sizing to tune and no connection ceiling to
  * exhaust under load.

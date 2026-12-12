@@ -30,7 +30,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", ...published],
+        // /api/og is the share-card image every page names in og:image and
+        // twitter:image. X, LinkedIn and Slack read robots.txt before fetching
+        // it, so `Disallow: /api/` alone leaves every link preview without an
+        // image. The longest matching rule wins, so this beats the /api/ block.
+        allow: ["/", "/api/og", ...published],
         disallow: ["/api/", "/data/", "/ingest/", "/compare/"],
       },
       {

@@ -186,8 +186,7 @@ export default function PrivacyPage() {
 
         <H2>Analytics</H2>
         <P>
-          The site uses Vercel Analytics and Speed Insights for aggregate page views and
-          real user performance, and PostHog for product analytics. PostHog records the
+          The site uses PostHog for product analytics. PostHog records the
           page you viewed, the referring page, any campaign parameters, your browser,
           operating system and device type, language, timezone, screen size, a random
           visitor ID, and a session ID. It also receives the small set of explicit events
@@ -252,7 +251,7 @@ export default function PrivacyPage() {
 
         <H2>Who processes data, and where</H2>
         <P>
-          Vercel hosts and serves the site and provides the aggregate analytics. Neon
+          Cloudflare hosts and serves the site. Neon
           hosts the Postgres database that stores waitlist entries. PostHog Cloud
           processes the analytics events described above on the project&apos;s behalf
           (United States region by default; the operator can select the EU region).
@@ -263,7 +262,7 @@ export default function PrivacyPage() {
           These providers act as processors under their data processing terms. Where data
           leaves your country, the providers rely on their standard contractual clauses
           and equivalent safeguards. Their terms are published at{" "}
-          <Ext href="https://vercel.com/legal/dpa">Vercel</Ext>,{" "}
+          <Ext href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</Ext>,{" "}
           <Ext href="https://posthog.com/dpa">PostHog</Ext>, and{" "}
           <Ext href="https://posthog.com/subprocessors">PostHog&apos;s subprocessors</Ext>.
           Links to GitHub, laboratories, and social profiles are ordinary outbound links,

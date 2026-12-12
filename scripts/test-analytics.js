@@ -148,7 +148,7 @@ console.log("Documentation")
 const env = read(".env.example")
 check(".env.example documents the project key and host", env.includes("NEXT_PUBLIC_POSTHOG_KEY") && env.includes("NEXT_PUBLIC_POSTHOG_HOST"))
 check("the privacy page names PostHog and the regional host", read("app/privacy/page.tsx").includes("PostHog") && read("app/privacy/page.tsx").includes("EU region"))
-check("the Markdown privacy policy matches", read("lib/markdown.ts").includes("**Analytics**: Vercel Analytics and Speed Insights") && read("lib/markdown.ts").includes("PostHog records page views"))
+check("the Markdown privacy policy matches", read("lib/markdown.ts").includes("**Analytics**: PostHog records") && read("lib/markdown.ts").includes("PostHog records page views"))
 check("the Markdown policy matches the /ingest forward", read("lib/markdown.ts").includes("The browser talks to /ingest on this domain"))
 check("the README explains setup", read("README.md").includes("NEXT_PUBLIC_POSTHOG_KEY=phc_") && read("README.md").includes("Discard client IP data"))
 
