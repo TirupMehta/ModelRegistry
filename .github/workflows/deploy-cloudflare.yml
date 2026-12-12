@@ -14,22 +14,13 @@ name: Deploy to Cloudflare Workers
 #   NEXT_PUBLIC_SITE_URL      (defaults to the canonical host)
 #   NEXT_PUBLIC_POSTHOG_HOST  (defaults to https://us.i.posthog.com)
 #   NEXT_PUBLIC_POSTHOG_KEY   (secret; omit to disable analytics)
+# Manual fallback only. The primary deploy is Cloudflare Workers Builds,
+# connected to this repository (Worker -> Settings -> Build), which needs no
+# token in GitHub at all. This workflow stays available for a manual deploy
+# when Workers Builds is unavailable, and deliberately does NOT run on push:
+# two automatic deploy paths racing the same Worker is how an old build
+# silently wins.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - "components/**"
-      - "data/**"
-      - "lib/**"
-      - "public/**"
-      - "next.config.mjs"
-      - "open-next.config.ts"
-      - "wrangler.jsonc"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - ".github/workflows/deploy-cloudflare.yml"
   workflow_dispatch:
 
 permissions:
