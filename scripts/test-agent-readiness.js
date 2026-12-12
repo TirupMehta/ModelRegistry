@@ -486,30 +486,33 @@ checkTrue("cli-page-title-product", /title:\s*"ModelRegistry CLI/.test(cliPage))
 checkTrue("cli-page-software-schema", cliPage.includes("SoftwareSourceCode"))
 checkTrue("sitemap-cli", sitemap.includes("/cli"))
 
-// 13. Docs reference rail: pinned while reading, released before the footer.
-// A `fixed` rail ignores the footer (it paints over it) and cannot be
-// constrained by the document column, so the rail must stay `sticky` inside
-// its reserved lane and cap its own height on short viewports.
+// 13. Docs section navigation: a fixed side rail on wide screens, a
+// sticky pill bar below that width. The rail must never move (no bouncing
+// dot, no sticky release) and must never become a scroll container again:
+// a contained vertical scroll strip beside the article swallowed every
+// wheel event over it, so the page would not scroll there. Rows are
+// compact with no internal scrolling; as a solid card it stays put at the
+// footer instead of fading or drifting away.
 const docsPagePath = path.resolve(__dirname, "../app/docs/page.tsx")
 checkTrue("docs-page-exists", fs.existsSync(docsPagePath))
 if (fs.existsSync(docsPagePath)) {
   const docsPage = fs.readFileSync(docsPagePath, "utf8")
-  const asideClass = (docsPage.match(/<aside className="([^"]+)"/) || [])[1] || ""
-  checkTrue("docs-rail-sticky", /\bsticky\b/.test(asideClass), asideClass)
-  checkTrue("docs-rail-not-fixed", !/\bfixed\b/.test(asideClass), asideClass)
-  checkTrue("docs-rail-lane", asideClass.includes("col-start-1"), asideClass)
-  checkTrue("docs-rail-self-start", asideClass.includes("self-start"), asideClass)
-  checkTrue("docs-rail-height-cap", asideClass.includes("max-h-["), asideClass)
-  checkTrue("docs-rail-inner-scroll", asideClass.includes("overflow-y-auto"), asideClass)
-  checkTrue("docs-rail-hidden-below-1440", asideClass.includes("hidden") && asideClass.includes("min-[1440px]:block"), asideClass)
+  checkTrue("docs-nav-used", docsPage.includes("<DocsNav />"))
+  checkTrue("docs-rail-no-scroll-trap", !docsPage.includes("overscroll-contain") && !docsPage.includes("overflow-y-auto"), "no vertical scroll trap anywhere on the docs page nav")
+  checkTrue("docs-rail-lane", docsPage.includes("col-start-1") && docsPage.includes("grid-cols-[12rem"), "grid spacer holds the rail lane open")
 }
 
 const docsNavPath = path.resolve(__dirname, "../components/docs-nav.tsx")
 checkTrue("docs-nav-exists", fs.existsSync(docsNavPath))
 if (fs.existsSync(docsNavPath)) {
   const docsNavSrc = fs.readFileSync(docsNavPath, "utf8")
-  checkTrue("docs-nav-readable-type", docsNavSrc.includes("!text-title"), "section links use the title size token")
-  checkTrue("docs-nav-label-type", docsNavSrc.includes("text-caption"), "REFERENCE label uses the caption size token")
+  checkTrue("docs-nav-fixed-rail", docsNavSrc.includes("fixed top-20") && docsNavSrc.includes("calc(50% - 39rem)"), "rail card is fixed in the lane below the site header, aligned with the container")
+  checkTrue("docs-nav-no-vertical-scroll", !docsNavSrc.includes("overflow-y-auto") && !docsNavSrc.includes("overscroll-contain") && !docsNavSrc.includes("max-h-["), "rail fits without a scroll container; wheel always reaches the page")
+  checkTrue("docs-nav-no-bounce", !docsNavSrc.includes("BounceSidebar"), "no bouncing dot: the active tick only changes color")
+  checkTrue("docs-nav-title", docsNavSrc.includes("On this page") && docsNavSrc.includes('aria-label="Reference sections"'), "rail title and nav landmark")
+  checkTrue("docs-nav-groups", docsNavSrc.includes("Examples and agents") && docsNavSrc.includes("GROUPS.flatMap"), "grouped index, spy derived from the same list")
+  checkTrue("docs-nav-card-stays", docsNavSrc.includes('className="card p-3"') && !docsNavSrc.includes("pastFooter") && !docsNavSrc.includes("opacity-0"), "solid card panel; it stays visible at the footer instead of fading away")
+  checkTrue("docs-nav-narrow-bar", docsNavSrc.includes("min-[1440px]:hidden") && docsNavSrc.includes("overflow-x-auto"), "pill bar only below rail width, horizontal scroll only")
 }
 
 // 14. Crawl policy. Content pages stay open to search and answer engines, but

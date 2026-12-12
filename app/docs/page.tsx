@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Metadata } from "next"
 import Header from "@/components/header"
 import TextWithBlur from "@/components/text-with-blur"
-import DocsSidebar, { DocsIndexChips } from "@/components/docs-nav"
+import DocsNav from "@/components/docs-nav"
 import { companies } from "@/data/companies"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
@@ -131,15 +131,15 @@ export default function DocsPage() {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
-      <div className="mx-auto w-full max-w-[78rem] min-[1440px]:grid min-[1440px]:grid-cols-[11rem_minmax(0,56rem)]">
-      {/* Reference rail lives in the reserved left lane and sticks while the
-          article scrolls. Sticky (not fixed) is what keeps it honest: its
-          containing block is the document column, so it stops at the last
-          paragraph and scrolls away with the page instead of sliding under the
-          footer. Short viewports scroll the rail itself. */}
-      <aside className="hidden min-[1440px]:col-start-1 min-[1440px]:row-start-1 min-[1440px]:block sticky top-8 z-30 w-44 max-h-[calc(100dvh-4rem)] self-start overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin]">
-        <DocsSidebar />
-      </aside>
+      <div className="mx-auto w-full max-w-[78rem] min-[1440px]:grid min-[1440px]:grid-cols-[12rem_minmax(0,56rem)]">
+      {/* The spacer holds the left lane open for the fixed side rail in
+          DocsNav (wide screens). The rail is not a scroll container and
+          has no overscroll containment, so wheel scrolling works over
+          every part of it; narrow screens get the pill bar instead. */}
+      <div
+        aria-hidden
+        className="hidden min-[1440px]:col-start-1 min-[1440px]:row-start-1 min-[1440px]:block"
+      />
 
       <section className="section page min-w-0 min-[1440px]:col-start-2 min-[1440px]:mx-0">
         {/* Breadcrumb */}
@@ -157,8 +157,9 @@ export default function DocsPage() {
           </div>
         </TextWithBlur>
 
-        {/* Mobile / tablet index chips (rail takes over on wide screens) */}
-        <DocsIndexChips />
+        {/* Section navigation: fixed side rail on wide screens (rendered by
+            DocsNav), sticky pill bar below that width */}
+        <DocsNav />
 
         {/* Content */}
         <div className="min-w-0 [&_p]:max-w-[54ch]">
