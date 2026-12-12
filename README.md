@@ -23,7 +23,7 @@ Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
 | Laboratory | Primary Flagship | Latest Checkpoint | Context | Access | Pricing |
 |:---|:---|:---|:---|:---|:---|
 | [**Anthropic**](https://www.anthropic.com) | [Claude Fable 5.2](https://modelregistry.tirup.in/models/claude-fable-5-2) | - | 1M | Proprietary | $8 in / $40 out |
-| [**OpenAI**](https://openai.com) | [GPT-6.2 Sol](https://modelregistry.tirup.in/models/gpt-6-2-sol) | - | 1M | Proprietary | $2 in / $10 out |
+| [**OpenAI**](https://openai.com) | [GPT-6.3 Astra](https://modelregistry.tirup.in/models/gpt-6-3-astra) | - | 1M | Proprietary | $8 in / $40 out |
 | [**Google DeepMind**](https://deepmind.google) | [Gemini 4 Carbon](https://modelregistry.tirup.in/models/gemini-4-carbon) | [Nano Banana 3](https://modelregistry.tirup.in/models/nano-banana-3) | 1M | Proprietary | $4 in / $20 out |
 | [**xAI**](https://x.ai) | [Grok 4.7](https://modelregistry.tirup.in/models/grok-4-7) | [Grok Voice 3.0](https://modelregistry.tirup.in/models/grok-voice-3) | 500k | Proprietary | $2 in / $6 out |
 | [**DeepSeek**](https://www.deepseek.com) | [DeepSeek V4.1 Flash 1017](https://modelregistry.tirup.in/models/deepseek-v4-1-flash-1017) | - | 1M | Open (MIT) | $0.3 in / $1.2 out *(Open)* |
@@ -295,7 +295,9 @@ pnpm run deploy    # opennextjs-cloudflare build && wrangler deploy
 pnpm run preview   # build and serve in the Workers runtime locally
 ```
 
-The GitHub workflow `Deploy to Cloudflare Workers` builds on a Linux runner and deploys on every push to `main` once two repository secrets exist (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Until they do, that workflow skips with a notice instead of failing.
+The repository is connected to **Cloudflare Workers Builds**, which builds and deploys every push to `main` on Cloudflare's own Linux runners — no deploy token lives in GitHub. Its build command must be `npx opennextjs-cloudflare build` and the deploy command `npx wrangler deploy`; `pnpm run build` alone produces `.next/` and no Worker output.
+
+Public build values (the canonical URL and the PostHog project token, which is public by design) are committed in `.env.production` and in `wrangler.jsonc`'s `vars`, so every build host inlines the same configuration and the dashboard cannot drift from the repo.
 
 Build a Windows checkout only with a hoisted install: the adapter bundles through `node_modules` and gets access-denied reading pnpm's junctions, so `pnpm install --node-linker=hoisted` first. Linux and CI need no flag.
 
