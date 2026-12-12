@@ -8,6 +8,17 @@
     "nodejs_compat_populate_process_env",
     "global_fetch_strictly_public"
   ],
+  // Public configuration, committed on purpose: these are inlined into the
+  // browser bundle anyway, and keeping them here means the Cloudflare
+  // dashboard and the deploy cannot drift apart (the dashboard warns when a
+  // runtime variable exists that this file does not declare).
+  // Secrets (DATABASE_URL, GITHUB_WEBHOOK_SECRET, WAITLIST_HASH_SECRET,
+  // NEXT_PUBLIC_POSTHOG_KEY) stay out of this file: wrangler uploads them from
+  // `wrangler secret put`, and a deploy never removes them.
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://modelregistry.tirup.in",
+    "NEXT_PUBLIC_POSTHOG_HOST": "https://us.i.posthog.com"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

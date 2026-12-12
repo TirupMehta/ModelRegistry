@@ -18,6 +18,9 @@ yarn-error.log*
 # env files
 .env*
 !.env.example
+# Production build values are public (canonical URL + PostHog project token),
+# committed so every build host inlines the same configuration.
+!.env.production
 
 # release signing key: generated locally, never committed
 /.secrets/
