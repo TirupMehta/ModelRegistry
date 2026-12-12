@@ -327,6 +327,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
   },
   {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "automationBench",
+    "label": "AutomationBench",
+    "domain": "agentic",
+    "rawScore": 76.2,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
+  },
+  {
     "modelSlug": "gpt-6-astra",
     "benchmarkId": "automationBench",
     "label": "AutomationBench",
@@ -859,6 +873,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
   },
   {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "critPt",
+    "label": "CritPt v2 (Hard)",
+    "domain": "reasoning",
+    "rawScore": 72,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "tools",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
+  },
+  {
     "modelSlug": "gpt-6-astra",
     "benchmarkId": "critPt",
     "label": "CritPt v2 (Hard)",
@@ -1377,6 +1405,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
   },
   {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "frontierCode",
+    "label": "FrontierCode 2.0",
+    "domain": "coding",
+    "rawScore": 48.4,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
+  },
+  {
     "modelSlug": "gpt-6-astra",
     "benchmarkId": "frontierCode",
     "label": "FrontierCode 2.0",
@@ -1893,6 +1935,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
+  },
+  {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "gdpPdf",
+    "label": "GDP.pdf",
+    "domain": "knowledge",
+    "rawScore": 31.6,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
     "modelSlug": "gpt-6-astra",
@@ -2455,6 +2511,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
   },
   {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "hleDiamond",
+    "label": "HLE-Diamond",
+    "domain": "reasoning",
+    "rawScore": 73.9,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
+  },
+  {
     "modelSlug": "gpt-6-astra",
     "benchmarkId": "hleDiamond",
     "label": "HLE-Diamond",
@@ -2985,6 +3055,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
+  },
+  {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "omniscience",
+    "label": "AA-Omniscience v1.1",
+    "domain": "knowledge",
+    "rawScore": 43,
+    "floorScore": -100,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
     "modelSlug": "gpt-6-astra",
@@ -3603,6 +3687,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/"
   },
   {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "terminalBench@terminal-bench-4.1-lab-reported",
+    "label": "Terminal-Bench (Terminal-Bench 4.1, lab-reported)",
+    "domain": "agentic",
+    "rawScore": 67.3,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier2_provider",
+    "evaluatorName": "OpenAI",
+    "evaluatedAt": "2026-12-11",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
     "modelSlug": "claude-fable-5-1",
     "benchmarkId": "terminalBench@terminal-bench-science-0.1",
     "label": "Terminal-Bench (Terminal-Bench-Science 0.1)",
@@ -3895,6 +3993,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
+  },
+  {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "terminalBench41",
+    "label": "Terminal-Bench 4.1",
+    "domain": "agentic",
+    "rawScore": 66.2,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
     "modelSlug": "grok-4-7",
@@ -4413,6 +4525,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra"
+  },
+  {
+    "modelSlug": "gpt-6-3-astra",
+    "benchmarkId": "terminalBenchScience",
+    "label": "Terminal-Bench-Science 0.1",
+    "domain": "agentic",
+    "rawScore": 82.9,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-12",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
     "modelSlug": "gpt-6-astra",

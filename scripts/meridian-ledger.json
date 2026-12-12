@@ -97,6 +97,11 @@
       "tests": 9,
       "inputs": "229b69077782"
     },
+    "gpt-6-3-astra": {
+      "score": 640,
+      "tests": 9,
+      "inputs": "a1cba8751a09"
+    },
     "grok-4-7": {
       "score": 493,
       "tests": 10,
