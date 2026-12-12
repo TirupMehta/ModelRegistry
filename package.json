@@ -23,6 +23,10 @@
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:verify": "node scripts/verify-db.mjs",
     "db:studio": "drizzle-kit studio",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "test": "node scripts/validate-registry.js && node scripts/test-completeness.js && node scripts/test-meridian.js && node scripts/test-fallback.js && node scripts/test-site-integrity.js && node scripts/test-user-experience.js && node scripts/test-analytics.js && node scripts/test-provenance.js && node scripts/test-public-trust.js && node scripts/test-share.js && node scripts/test-currency.js && node scripts/test-price-windows.js && node scripts/test-design-tokens.js && node scripts/test-agent-readiness.js && node scripts/test-cli.js && node scripts/test-canonical-schema.js && node scripts/test-snapshot.js && node scripts/test-irt.js",
     "test:routes": "node scripts/test-routes.js"
   },
@@ -44,6 +48,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -54,7 +59,8 @@
     "postcss": "^8.5.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^5",
-    "typescript-eslint": "^8.70.1"
+    "typescript-eslint": "^8.70.1",
+    "wrangler": "^4.173.1"
   },
   "pnpm": {
     "overrides": {

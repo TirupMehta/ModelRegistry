@@ -22,7 +22,16 @@ const eslintConfig = [
     },
   },
   {
-    ignores: [".next/**", ".intake/**", "node_modules/**", "next-env.d.ts"],
+    ignores: [
+      ".next/**",
+      ".intake/**",
+      "node_modules/**",
+      "next-env.d.ts",
+      // OpenNext/Workers build output (contains copied node_modules).
+      ".open-next/**",
+      ".wrangler/**",
+      "cloudflare-env.d.ts",
+    ],
   },
 ]
 

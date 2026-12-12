@@ -76,6 +76,9 @@ const registry = {
   "@/lib/utils": utils,
   // lib/markdown imports only the static repo URL from lib/github; the stub
   // keeps the markdown registry loadable without network code.
+  "@/public/verify/manifest.json": JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, "../public/verify/manifest.json"), "utf8")
+  ),
   "../github": { REPO_URL: "https://github.com/TirupMehta/ModelRegistry" },
   "@/lib/github": { REPO_URL: "https://github.com/TirupMehta/ModelRegistry" },
 }

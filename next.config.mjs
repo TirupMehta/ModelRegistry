@@ -1,3 +1,5 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
+
 /** @type {import('next').NextConfig} */
 
 /**
@@ -161,5 +163,9 @@ const nextConfig = {
     ]
   },
 }
+
+// Lets `next dev` see Cloudflare bindings locally (no-op outside dev).
+// The Workers build itself is driven by open-next.config.ts + wrangler.jsonc.
+initOpenNextCloudflareForDev()
 
 export default nextConfig

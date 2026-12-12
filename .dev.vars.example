@@ -1,0 +1,17 @@
+# Local Workers development variables (cp .dev.vars.example .dev.vars).
+# Never commit real secrets. Production values belong in
+# `wrangler secret put` / the Cloudflare dashboard, not in wrangler.jsonc.
+NEXTJS_ENV=development
+
+# Waitlist database (Neon). Used by /api/alerts/waitlist.
+DATABASE_URL=
+
+# GitHub webhook refresh fails closed without this secret.
+GITHUB_WEBHOOK_SECRET=
+
+# Optional: GitHub repository data for /open-source.
+GITHUB_TOKEN=
+
+# PostHog server-side events (waitlist signups).
+NEXT_PUBLIC_POSTHOG_KEY=
+NEXT_PUBLIC_POSTHOG_HOST=

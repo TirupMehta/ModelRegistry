@@ -3,6 +3,7 @@ import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import fs from "node:fs"
 import path from "node:path"
+import snapshotManifestJson from "@/public/verify/manifest.json"
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/site"
 import { REPO_URL } from "@/lib/github"
 import { formatPrice, isUsdPriced, priceSymbol } from "@/lib/utils"
@@ -1616,10 +1617,17 @@ function verifyDocument(): MarkdownDocument {
     scores: { sha256: string; methodVersion: string; models: number }
     rootSha256: string
   } | null = null
+  let signed = false
   try {
     manifest = JSON.parse(fs.readFileSync(read("manifest.json"), "utf8"))
+    signed = fs.existsSync(read("manifest.sig"))
   } catch {
-    manifest = null
+    // Workers (OpenNext) has no filesystem for public/: fall back to the
+    // same committed manifest bundled at build time. The signature file is
+    // committed alongside it (scripts/sign-snapshot.mjs regenerates both),
+    // so a bundled manifest means a signed one.
+    manifest = (snapshotManifestJson ?? null) as NonNullable<typeof manifest>
+    signed = manifest !== null
   }
 
   if (!manifest) {
@@ -1635,7 +1643,6 @@ ${resourceLinks("/verify")}
     }
   }
 
-  const signed = fs.existsSync(read("manifest.sig"))
   const files =
     manifest.files.length > 0
       ? `## Files covered
