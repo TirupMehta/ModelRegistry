@@ -15,22 +15,22 @@
     "claude-fable-5-2": {
       "score": 646,
       "tests": 9,
-      "inputs": "1e521a6fd67d"
+      "inputs": "e1cbe27aea44"
     },
     "claude-haiku-5-5": {
       "score": 471,
       "tests": 10,
-      "inputs": "d12b4a7c338a"
+      "inputs": "994216ebd197"
     },
     "claude-opus-5-5": {
       "score": 611,
       "tests": 10,
-      "inputs": "4642b07eb980"
+      "inputs": "a40da2b6484b"
     },
     "claude-sonnet-5-5": {
       "score": 587,
       "tests": 10,
-      "inputs": "3608bb94b00f"
+      "inputs": "7dec96fedeba"
     },
     "deepseek-v4-1-flash-1017": {
       "score": 479,
@@ -40,7 +40,7 @@
     "deepseek-v4-pro-0813": {
       "score": 410,
       "tests": 10,
-      "inputs": "4bdf69900831"
+      "inputs": "d35d1e1270ee"
     },
     "gemini-3-8-flash": {
       "score": 472,
@@ -50,7 +50,7 @@
     "gemini-4-argon": {
       "score": 571,
       "tests": 10,
-      "inputs": "9039743d3555"
+      "inputs": "55a440c26936"
     },
     "gemini-4-carbon": {
       "score": 621,
@@ -60,12 +60,12 @@
     "gemini-4-hydrogen": {
       "score": 593,
       "tests": 9,
-      "inputs": "66988c3eb22a"
+      "inputs": "a56fda333844"
     },
     "gemini-4-neon": {
       "score": 626,
       "tests": 9,
-      "inputs": "f13e8adf0d2a"
+      "inputs": "5e8fef6a7c97"
     },
     "glm-5-3": {
       "score": 464,
@@ -105,7 +105,7 @@
     "kimi-k3-1-pro": {
       "score": 564,
       "tests": 10,
-      "inputs": "38a1ad326752"
+      "inputs": "07efe4e057aa"
     },
     "mimo-v2-6-flash": {
       "score": 429,
@@ -115,7 +115,7 @@
     "mimo-v2-6-pro": {
       "score": 466,
       "tests": 10,
-      "inputs": "8ff590fa5ea2"
+      "inputs": "f5741e50a01e"
     },
     "minimax-m3-1-flash": {
       "score": 473,
@@ -123,14 +123,14 @@
       "inputs": "3d399aa6d413"
     },
     "minimax-m4": {
-      "score": 556,
+      "score": 555,
       "tests": 9,
-      "inputs": "e02dc5989a4c"
+      "inputs": "9f98358995bb"
     },
     "mistral-large-4": {
       "score": 427,
       "tests": 10,
-      "inputs": "d76f8501f932"
+      "inputs": "f0f723dcd7f5"
     },
     "muse-ember": {
       "score": 504,
@@ -140,7 +140,7 @@
     "muse-ember-1-1": {
       "score": 533,
       "tests": 9,
-      "inputs": "81604345b935"
+      "inputs": "5934286a9d41"
     },
     "muse-spark-open": {
       "score": 406,
@@ -170,12 +170,12 @@
     "qwen4-max": {
       "score": 549,
       "tests": 9,
-      "inputs": "d986bbab4a4d"
+      "inputs": "971b41a00db4"
     },
     "tencent-hy4": {
       "score": 496,
       "tests": 9,
-      "inputs": "203973eb0bf8"
+      "inputs": "f458f2fa46bc"
     }
   }
 }
