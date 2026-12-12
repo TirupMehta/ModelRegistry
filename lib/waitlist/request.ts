@@ -1,4 +1,5 @@
 import { createHmac } from "node:crypto"
+import { readEnv } from "@/lib/env"
 
 /**
  * Request-level helpers for the waitlist endpoint: who is calling (for rate
@@ -22,7 +23,7 @@ export function clientIp(request: Request): string | null {
  * recomputed from a guessed IP.
  */
 export function rateLimitKey(ip: string): string {
-  const secret = process.env.WAITLIST_HASH_SECRET ?? "modelregistry-waitlist"
+  const secret = readEnv("WAITLIST_HASH_SECRET") ?? "modelregistry-waitlist"
   return createHmac("sha256", secret).update(ip).digest("hex")
 }
 

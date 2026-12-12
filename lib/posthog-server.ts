@@ -1,5 +1,6 @@
 import { PostHog } from "posthog-node"
 import { randomUUID } from "node:crypto"
+import { readEnv } from "@/lib/env"
 
 /**
  * Server-side events for things a browser cannot report reliably: a completed
@@ -14,8 +15,8 @@ import { randomUUID } from "node:crypto"
  * GeoIP is disabled so the event carries no location derived from the caller.
  */
 
-const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
-const HOST = (process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/+$/, "")
+const KEY = readEnv("NEXT_PUBLIC_POSTHOG_KEY")
+const HOST = (readEnv("NEXT_PUBLIC_POSTHOG_HOST") || "https://us.i.posthog.com").replace(/\/+$/, "")
 
 let client: PostHog | undefined
 

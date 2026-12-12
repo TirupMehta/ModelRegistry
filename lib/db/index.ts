@@ -1,6 +1,7 @@
 import { neon } from "@neondatabase/serverless"
 import { drizzle } from "drizzle-orm/neon-http"
 import * as schema from "./schema"
+import { readFirstEnv } from "@/lib/env"
 
 /**
  * Thrown when the deployment has no connection string. Callers translate this
@@ -25,7 +26,7 @@ export class DatabaseNotConfiguredError extends Error {
  * would rebuild the fetch plumbing on every call.
  */
 function createDatabase() {
-  const url = process.env.DATABASE_URL ?? process.env.POSTGRES_URL
+  const url = readFirstEnv("DATABASE_URL", "POSTGRES_URL")
   if (!url) throw new DatabaseNotConfiguredError()
 
   return drizzle(neon(url), { schema })
@@ -41,7 +42,7 @@ export function getDb(): Database {
 }
 
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL ?? process.env.POSTGRES_URL)
+  return Boolean(readFirstEnv("DATABASE_URL", "POSTGRES_URL"))
 }
 
 export { schema }

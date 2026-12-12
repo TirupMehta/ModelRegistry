@@ -19,6 +19,7 @@
 
 import { createHmac, timingSafeEqual } from "crypto"
 import { revalidatePath, revalidateTag } from "next/cache"
+import { readEnv } from "@/lib/env"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
   const body = await request.text()
   const event = request.headers.get("x-github-event") ?? "unknown"
 
-  const secret = process.env.GITHUB_WEBHOOK_SECRET
+  const secret = readEnv("GITHUB_WEBHOOK_SECRET")
   if (!secret) {
     // Fail closed. Without a secret there is nothing to verify, and an endpoint
     // that accepts unsigned POSTs from anyone is a free way to churn the cache
