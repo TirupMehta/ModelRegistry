@@ -90,7 +90,8 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"          cache: pnpm
+          node-version: "24"
+          cache: pnpm
 
       - run: pnpm install --frozen-lockfile
       # Self-contained: rebuilds here instead of sharing artifacts so this
@@ -114,31 +115,3 @@ jobs:
       # OG PNG bytes, and payload budget, all against real rendering.
       - name: Run live route contract tests
         run: BASE_URL=http://localhost:3100 pnpm test:routes
-
-  # Production runs the OpenNext Workers build, not `next build`. If the
-  # adapter stops bundling (a dependency that reads the filesystem, a runtime
-  # API that workerd lacks) CI stays green while every deploy fails. This job
-  # builds exactly what Cloudflare uploads, before the merge.
-  worker-build:
-    name: Workers build (OpenNext)
-    runs-on: ubuntu-latest
-    needs: validate
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 9
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      - name: Build the Worker bundle
-        run: pnpm exec opennextjs-cloudflare build
-
-      - name: Assert the Worker entry exists
-        run: test -f .open-next/worker.js && test -d .open-next/assets

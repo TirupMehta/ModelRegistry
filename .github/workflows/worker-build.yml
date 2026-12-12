@@ -1,0 +1,49 @@
+name: Worker build
+
+# Production uploads the OpenNext bundle (.open-next/worker.js), not the output
+# of `next build`. A dependency that reads the filesystem, or a runtime API
+# workerd lacks, keeps CI green while every deploy fails. This builds exactly
+# what Cloudflare uploads, on every pull request and on main.
+#
+# It lives in its own file on purpose: the main CI workflow is what contributors
+# depend on, and a build experiment must never be able to stop it from running.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker-build:
+    name: OpenNext bundle builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the Worker bundle
+        run: pnpm exec opennextjs-cloudflare build
+
+      - name: Assert the Worker entry and assets exist
+        run: |
+          test -f .open-next/worker.js
+          test -d .open-next/assets

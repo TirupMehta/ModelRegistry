@@ -59,15 +59,17 @@ jobs:
           check "/api/v1/nope" 404
 
           # Agent discovery must keep advertising the machine files, otherwise
-          # the AFDocs checks regress silently.
-          link=$(curl -sSI --max-time 20 "$base/docs" | tr -d '\r' | grep -i '^link:' || true)
+          # the AFDocs checks regress silently. Uses GET on purpose: the
+          # Link header is attached to the rendered response, and a HEAD probe
+          # sees a different header set.
+          link=$(curl -sS -D - -o /dev/null --max-time 20 "$base/docs" | tr -d '\r' | grep -i '^link:' || true)
           case "$link" in
             *'rel="llms-txt"'*) echo "ok   Link header advertises llms.txt" ;;
             *) echo "FAIL Link header is missing rel=llms-txt"; fail=1 ;;
           esac
 
           # The Markdown variant must be Markdown, not HTML with a .md name.
-          ctype=$(curl -sSI --max-time 20 "$base/docs.md" | tr -d '\r' | grep -i '^content-type:' || true)
+          ctype=$(curl -sS -D - -o /dev/null --max-time 20 "$base/docs.md" | tr -d '\r' | grep -i '^content-type:' || true)
           case "$ctype" in
             *text/markdown*) echo "ok   /docs.md is text/markdown" ;;
             *) echo "FAIL /docs.md content-type: $ctype"; fail=1 ;;
