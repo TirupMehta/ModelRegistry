@@ -277,6 +277,15 @@ export const independentRecords: IndependentRecord[] = [
     minutesPerTask: 17.3,
   },
   {
+    modelId: "gpt-6-3-astra",
+    evaluatedAs: "GPT-6.3 Astra (Max)",
+    sourceUrl: "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol",
+    retrievedAt: "2026-12-12",
+    values: { intelligenceIndex: 64, aaBriefcase: 1753, automationBench: 76.2, terminalBench41: 66.2, frontierCode: 48.4, omniscience: 43, gdpPdf: 31.6, hleDiamond: 73.9, critPt: 72, terminalBenchScience: 82.9 },
+    costPerTask: 6.13,
+    minutesPerTask: 11.7,
+  },
+  {
     modelId: "gpt-6-2-sol",
     evaluatedAs: "GPT-6.2 Sol (Max)",
     sourceUrl: G_GPT62,

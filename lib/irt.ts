@@ -364,10 +364,11 @@ export function fitIrt(rawObservations: readonly IrtObservation[], options: IrtO
       if (row.observation.sourceTier === "tier1_independent") providerOnly = false
     }
     const se = 1 / Math.sqrt(information)
+    const roundedTheta = Math.round(theta[m] * 10000) / 10000
     scored.push({
       slug: modelSlugs[m],
-      theta: Math.round(theta[m] * 10000) / 10000,
-      index: scaleIndex(theta[m]),
+      theta: roundedTheta,
+      index: scaleIndex(roundedTheta),
       se: Math.round(se * 10000) / 10000,
       ci90: [scaleIndex(theta[m] - Z90 * se), scaleIndex(theta[m] + Z90 * se)],
       observations: fitted.length,

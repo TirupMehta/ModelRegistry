@@ -14,87 +14,117 @@ export interface ProviderApiId {
 
 export const providerApiIds: ProviderApiId[] = [
   {
+    "modelId": "amazon-ergo-1-0",
+    "id": "model-card-amazon-ergo-1-0.html",
+    "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    "verifiedAt": "2026-12-12"
+  },
+  {
     "modelId": "chatgpt-images-2-5",
     "id": "gpt-image-2.5-flare",
     "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "chatgpt-images-2-6",
     "id": "gpt-image-2.6-flare",
     "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gemini-3-8-flash",
     "id": "gemini-3.8-flash",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gemini-3-8-live-extended-thinking",
     "id": "gemini-3.8-live-extended-thinking",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gemini-4-hydrogen",
     "id": "gemini-4-hydrogen",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gemini-4-live",
     "id": "gemini-4-live",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-live",
-    "verifiedAt": "2026-12-03"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gemini-4-live-translate",
     "id": "gemini-4-live-translate",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-live-translate",
-    "verifiedAt": "2026-12-03"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gemini-4-neon",
     "id": "gemini-4-neon",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gpt-6-1-terra",
     "id": "gpt-6.1-terra",
     "sourceUrl": "https://platform.openai.com/docs/models/gpt-6.1-terra",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gpt-6-2-astra",
     "id": "gpt-6.2-astra",
     "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "gpt-6-2-sol",
     "id": "gpt-6.2-sol",
     "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
+  },
+  {
+    "modelId": "gpt-6-3-astra",
+    "id": "gpt-6.3-astra",
+    "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "mistral-large-4",
     "id": "mistral-large-4-0",
     "sourceUrl": "https://docs.mistral.ai/models/mistral-large-4-0",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
+  },
+  {
+    "modelId": "nano-banana-3",
+    "id": "gemini-nano-banana-3",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3",
+    "verifiedAt": "2026-12-12"
+  },
+  {
+    "modelId": "qwen-3-8-omni-flash",
+    "id": "qwen3-8-omni-flash",
+    "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-omni-flash",
+    "verifiedAt": "2026-12-12"
+  },
+  {
+    "modelId": "qwen4-max",
+    "id": "qwen4-max",
+    "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "ripple-65b-preview",
     "id": "ripple-65b-preview",
     "sourceUrl": "https://www.together.ai/models/ripple-65b-preview",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   },
   {
     "modelId": "sarvam-105b",
     "id": "sarvam-105b",
     "sourceUrl": "https://docs.sarvam.ai/api-reference-docs/getting-started/models/sarvam-105b",
-    "verifiedAt": "2026-11-27"
+    "verifiedAt": "2026-12-12"
   }
 ]

@@ -31,9 +31,9 @@ export const companies: Record<string, Company> = {
     website: "https://openai.com",
     headquarters: "San Francisco, CA",
     accentColor: "#10a37f",
-    description: "Pioneered the AGI era with GPT-6.2 Astra, the everyday flagship GPT-6.2 Sol, the half-price mid-tier GPT-6.1 Terra (visual reasoning + precise computer use), the GPT-6 Sol/Luna efficiency tiers, the Astra critical-capability cybersecurity model, and ChatGPT Images 2.6 (Flare + Sunburst) with one-step GIFs and SVG export.",
-    latestFlagship: "GPT-6.2 Sol",
-    latestReasoning: "GPT-6.2 Sol / GPT-6.2 Astra",
+    description: "Pioneered the AGI era with GPT-6.3 Astra, the new multimodal flagship (native audio and video understanding plus persistent mode that can run for up to 24 hours), the lower-cost everyday GPT-6.2 Sol, the half-price mid-tier GPT-6.1 Terra (visual reasoning + precise computer use), the GPT-6 Sol/Luna efficiency tiers, the Astra critical-capability cybersecurity model, and ChatGPT Images 2.6 (Flare + Sunburst) with one-step GIFs and SVG export.",
+    latestFlagship: "GPT-6.3 Astra",
+    latestReasoning: "GPT-6.3 Astra / GPT-6.2 Sol",
     openWeightsAdvocate: false,
   },
   google: {

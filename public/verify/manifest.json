@@ -1,20 +1,20 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.11",
-  "revisedAt": "2026-12-11",
-  "generatedAt": "2026-12-11",
-  "recordCount": 88,
+  "datasetVersion": "2026.12.12-r5",
+  "revisedAt": "2026-12-12",
+  "generatedAt": "2026-12-12",
+  "recordCount": 89,
   "files": [
     {
       "path": "data/api-ids.ts",
-      "sha256": "a74518a945914e21826a6310da8a6570e943fb0613c7c28184d91793a8cd92cf",
-      "bytes": 3121
+      "sha256": "49bbf26857175094bd310209aacee1c2d988f816bbada5823ef817000deedd91",
+      "bytes": 4086
     },
     {
       "path": "data/benchmarks.ts",
-      "sha256": "47932ecf0b817d3100796a2c623e41858d266e3080e9796d337131ccba4ab060",
-      "bytes": 147638
+      "sha256": "77999333f8faba0e212903e883a3942214d1352fdb7fc628560ccae11e6f85f3",
+      "bytes": 151637
     },
     {
       "path": "data/canonical-overrides.ts",
@@ -23,8 +23,8 @@
     },
     {
       "path": "data/companies.ts",
-      "sha256": "74558621595d308ef20b20a1a38e62071cae8bba69a60c60b31ee927df6b4632",
-      "bytes": 13230
+      "sha256": "cc41e85259f9866976627afd67183d2c7fe49707679c3327d5ed0f732d035246",
+      "bytes": 13355
     },
     {
       "path": "data/epoch-eci.ts",
@@ -38,8 +38,8 @@
     },
     {
       "path": "data/independent-benchmarks.ts",
-      "sha256": "305cbaba2a8ceed65b84c5c147295ffb5fb9b47cf2900c782e99f82a6612706a",
-      "bytes": 35834
+      "sha256": "aaa10e8dc465ce780f461f9763760a0319c0788929755aa0fb9ebe7a8d78bb6b",
+      "bytes": 36302
     },
     {
       "path": "data/irt-anchors.ts",
@@ -48,12 +48,12 @@
     },
     {
       "path": "data/irt-scores.ts",
-      "sha256": "e56c9a56e31cdb8a1a19084eef2e250cd1dcf8a17a6c80e3debf3b41f90c1200",
-      "bytes": 19722
+      "sha256": "c6e199f14bfb46fc1d599ad68b62e13f91fa466dbe27f81a05c88a27c5c1be70",
+      "bytes": 22301
     },
     {
       "path": "data/leaderboard.ts",
-      "sha256": "4a6028d79289dca40c01076d5b194d5a1d72e0d7c0272828abeefc4ce84b3439",
+      "sha256": "ee282ff71eb84b5e3740cea9a746996a8e052de773eaf80d59146ca4be784386",
       "bytes": 2953
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "path": "data/models.ts",
-      "sha256": "a0d57a06463a3f1f8615a259e5452dc684f8f9a609dcd129cb5c21fbc7a77c51",
-      "bytes": 600678
+      "sha256": "d8647ad9b66bd357dc60511ea0c811db51610e91d8c3e71020c5a73309a16237",
+      "bytes": 611533
     },
     {
       "path": "data/price-history.ts",
@@ -83,21 +83,21 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "f25040b4788c3c220473529b6c72339f0c7f30bb1f7dc74831eaaa3324cde752",
-      "bytes": 407
+      "sha256": "1c1a664a4d989cbbb98947b85fe63e876a8270dc3a89d95204ff374e77d0bb3e",
+      "bytes": 410
     }
   ],
   "canonicalDataset": {
-    "sha256": "285ba1334956412cb7c816d1a3bed751ce1b31c7a0bff21680eae1dc6f12bb1e",
-    "bytes": 569742,
-    "records": 88
+    "sha256": "32c3456a21a2c58220409603bb8a519e0757d96ad15022da80d2b55c71daa7bb",
+    "bytes": 579668,
+    "records": 89
   },
   "scores": {
     "methodVersion": "4.0.0",
-    "sha256": "bed7ebd9c0dc369d3a76980bbd4693a385cea3e7915ae1ed636578983f2b40e2",
+    "sha256": "3d5189fe2f3cbee69cc7b51bd3e6f0b2dcc3465161c54053beb5198c154e755a",
     "bytes": 3809,
     "models": 34,
     "observations": 328
   },
-  "rootSha256": "44c262983859a1056b3a5dcb5450204b644f69ea2fa8b12143fb90467fa77624"
+  "rootSha256": "bf1fb7812bfddb57ab7e0c6a06cfb87e5dffe5c4bb1c74b9bc9e15d7d635a76e"
 }
