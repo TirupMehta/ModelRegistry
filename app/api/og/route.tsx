@@ -78,7 +78,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url)
     const theme = themeFromParam(searchParams.get("theme"))
     const palette = PALETTES[theme]
-    const { fonts, display, sans } = await loadOgFonts()
+    const { fonts, display, sans } = await loadOgFonts(new URL(req.url).origin)
 
     const modelId = searchParams.get("model")
     const labId = searchParams.get("lab")?.toLowerCase()

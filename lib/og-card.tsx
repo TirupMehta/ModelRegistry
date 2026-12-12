@@ -68,15 +68,24 @@ export type OgFont = { name: string; data: ArrayBuffer; weight: 300 | 400 | 500 
  * The read anchor is relative to the compiled route chunk, which sits at a
  * different depth than this module, so each candidate path is tried in turn
  * (absolute cwd last). One of them resolves in dev, start, and serverless.
+ *
+ * Workers has no filesystem for `public/`: there the same file is fetched
+ * from the deployment's static assets (open-next serves `public/` as ASSETS),
+ * so `origin` is the request origin. Bytes are memoised per isolate, which
+ * matters because satori needs the font on every card.
  */
-export function loadOgFonts(): Promise<{ fonts: OgFont[]; display: string; sans: string }> {
+const FONT_CACHE = new Map<string, ArrayBuffer>()
+
+export function loadOgFonts(origin?: string): Promise<{ fonts: OgFont[]; display: string; sans: string }> {
   const sources: Array<{ family: string; file: string; weight: 300 | 500 | 600 | 700 }> = [
     { family: DISPLAY_FAMILY, file: "space-grotesk-300.ttf", weight: 300 },
     { family: DISPLAY_FAMILY, file: "space-grotesk-700.ttf", weight: 700 },
     { family: SANS_FAMILY, file: "plus-jakarta-sans-500.ttf", weight: 500 },
     { family: SANS_FAMILY, file: "plus-jakarta-sans-600.ttf", weight: 600 },
   ]
-  const readFont = async (file: string): Promise<Buffer | null> => {
+  const readFont = async (file: string): Promise<ArrayBuffer | null> => {
+    const cached = FONT_CACHE.get(file)
+    if (cached) return cached
     const candidates = [
       new URL(`../../../public/fonts/${file}`, import.meta.url),
       new URL(`../../public/fonts/${file}`, import.meta.url),
@@ -85,9 +94,28 @@ export function loadOgFonts(): Promise<{ fonts: OgFont[]; display: string; sans:
     ]
     for (const candidate of candidates) {
       try {
-        return await readFile(candidate)
+        const buf = await readFile(candidate)
+        const data = buf.buffer.slice(
+          buf.byteOffset,
+          buf.byteOffset + buf.byteLength
+        ) as ArrayBuffer
+        FONT_CACHE.set(file, data)
+        return data
       } catch {
         // Try the next anchor.
+      }
+    }
+    // No filesystem (Workers): read the same file from static assets.
+    if (origin) {
+      try {
+        const res = await fetch(new URL(`/fonts/${file}`, origin))
+        if (res.ok) {
+          const data = await res.arrayBuffer()
+          FONT_CACHE.set(file, data)
+          return data
+        }
+      } catch {
+        // Fall through to the system faces.
       }
     }
     console.error(`[og] font ${file} not found under public/fonts`)
@@ -98,12 +126,8 @@ export function loadOgFonts(): Promise<{ fonts: OgFont[]; display: string; sans:
   return Promise.all(
     sources.map(async ({ family, file, weight }) => {
       try {
-        const buf = await readFont(file)
-        if (!buf) return
-        const data = buf.buffer.slice(
-          buf.byteOffset,
-          buf.byteOffset + buf.byteLength
-        ) as ArrayBuffer
+        const data = await readFont(file)
+        if (!data) return
         fonts.push({ name: family, data, weight, style: "normal" })
         loaded.push(family)
       } catch (e) {

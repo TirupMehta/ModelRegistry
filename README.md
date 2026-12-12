@@ -9,7 +9,7 @@
 
 **ModelRegistry** is a community-driven, machine-readable index tracking the state of foundational artificial intelligence. Rather than letting outdated models clutter developer workflows or burying flagship LLMs under niche audio drops, ModelRegistry maintains a clear dual-tier structure:
 
-1. **Primary Foundation Flagships**: The reigning general-purpose models developers actually use in production (e.g. Meta Muse Wonder, GPT-6.2 Sol, Anthropic Claude Fable 5.2, Google Gemini 4 Carbon, DeepSeek V4.1 Flash 1017).
+1. **Primary Foundation Flagships**: The reigning general-purpose models developers actually use in production (e.g. Meta Muse Wonder, GPT-6.3 Astra, Anthropic Claude Fable 5.2, Google Gemini 4 Carbon, DeepSeek V4.1 Flash 1017).
 2. **Latest Specialized Checkpoints**: Newly dropped breakthroughs (e.g. Nano Banana 3, Gemini 4 Live, Qwen4-35B-A3B, MAI Transcribe 2.5).
 
 Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
@@ -23,7 +23,7 @@ Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
 | Laboratory | Primary Flagship | Latest Checkpoint | Context | Access | Pricing |
 |:---|:---|:---|:---|:---|:---|
 | [**Anthropic**](https://www.anthropic.com) | [Claude Fable 5.2](https://modelregistry.tirup.in/models/claude-fable-5-2) | - | 1M | Proprietary | $8 in / $40 out |
-| [**OpenAI**](https://openai.com) | [GPT-6.2 Sol](https://modelregistry.tirup.in/models/gpt-6-2-sol) | - | 1M | Proprietary | $2 in / $10 out |
+| [**OpenAI**](https://openai.com) | [GPT-6.3 Astra](https://modelregistry.tirup.in/models/gpt-6-3-astra) | - | 1M | Proprietary | $8 in / $40 out |
 | [**Google DeepMind**](https://deepmind.google) | [Gemini 4 Carbon](https://modelregistry.tirup.in/models/gemini-4-carbon) | [Nano Banana 3](https://modelregistry.tirup.in/models/nano-banana-3) | 1M | Proprietary | $4 in / $20 out |
 | [**xAI**](https://x.ai) | [Grok 4.7](https://modelregistry.tirup.in/models/grok-4-7) | [Grok Voice 3.0](https://modelregistry.tirup.in/models/grok-voice-3) | 500k | Proprietary | $2 in / $6 out |
 | [**DeepSeek**](https://www.deepseek.com) | [DeepSeek V4.1 Flash 1017](https://modelregistry.tirup.in/models/deepseek-v4-1-flash-1017) | - | 1M | Open (MIT) | $0.3 in / $1.2 out *(Open)* |
@@ -285,6 +285,33 @@ NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ```
 
 In the PostHog project settings, enable **Discard client IP data** to match the site's privacy policy. The key is a public project key, not a personal API key.
+
+### Deployment (Cloudflare Workers)
+
+The site runs on Cloudflare Workers through the OpenNext adapter. `wrangler.jsonc` and `open-next.config.ts` are committed, so the build never has to run the adapter's interactive migration.
+
+```bash
+pnpm run deploy    # opennextjs-cloudflare build && wrangler deploy
+pnpm run preview   # build and serve in the Workers runtime locally
+```
+
+The GitHub workflow `Deploy to Cloudflare Workers` builds on a Linux runner and deploys on every push to `main` once two repository secrets exist (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Until they do, that workflow skips with a notice instead of failing.
+
+Build a Windows checkout only with a hoisted install: the adapter bundles through `node_modules` and gets access-denied reading pnpm's junctions, so `pnpm install --node-linker=hoisted` first. Linux and CI need no flag.
+
+**Runtime secrets** live in the Cloudflare dashboard (Worker → Settings → Variables and Secrets), never in `wrangler.jsonc`:
+
+| Variable | Kind | Needed for |
+| --- | --- | --- |
+| `DATABASE_URL` | secret | `/api/alerts/waitlist` (Neon) |
+| `WAITLIST_HASH_SECRET` | secret | waitlist rate-limit key hashing |
+| `GITHUB_WEBHOOK_SECRET` | secret | `/api/github-refresh` (fails closed without it) |
+| `NEXT_PUBLIC_POSTHOG_KEY` | secret, build time | analytics; omit to disable |
+| `NEXT_PUBLIC_POSTHOG_HOST` | plaintext, build time | PostHog region host |
+| `NEXT_PUBLIC_SITE_URL` | plaintext, build time | canonical URLs, feeds, OG images |
+| `WAITLIST_RATE_LIMIT_MAX` / `WAITLIST_RATE_LIMIT_WINDOW_SECONDS` | plaintext | optional rate-limit tuning |
+
+`NEXT_PUBLIC_*` values are inlined into the client bundle, so set them before the first build and redeploy after changing them. `REGISTRY_SIGNING_PRIVATE_KEY` is only for `scripts/sign-snapshot.mjs` in CI; the Worker never needs it.
 
 ---
 
