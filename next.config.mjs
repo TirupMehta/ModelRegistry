@@ -54,8 +54,7 @@ const nextConfig = {
               '</llms.txt>; rel="llms-txt", </llms-full.txt>; rel="llms-full-txt", </.well-known/mcp/server-card.json>; rel="mcp-server-card", </.well-known/agent-card.json>; rel="agent-card", </.well-known/agent-skills/index.json>; rel="agent-skills"',
           },
           { key: "X-Llms-Txt", value: "/llms.txt" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          {
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },          {
             // Report-only on purpose. The site is statically prerendered, so a
             // nonce-based script policy would force every page to render per
             // request and undo the request budget work. This policy blocks every
@@ -84,6 +83,21 @@ const nextConfig = {
       },
       { source: "/api", headers: RATE_LIMIT_HEADERS },
       { source: "/api/:path*", headers: RATE_LIMIT_HEADERS },
+      // Content negotiation depends on `Accept`: the same URL serves HTML or
+      // Markdown depending on the header (middleware rewrites, see
+      // lib/content-negotiation.ts). Next emits its own Vary for RSC, but it
+      // never adds Accept, so a shared cache could answer a Markdown request
+      // with cached HTML. This restates Next's tokens plus Accept, which is
+      // exactly what the Markdown route already sends, so both variants agree.
+      {
+        source: "/:path((?!api/|_next/|.*\\.[a-zA-Z0-9]+$).*)",
+        headers: [
+          {
+            key: "Vary",
+            value: "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept",
+          },
+        ],
+      },
       // Machine files are for agents and feeds, not search results. They stay
       // fully crawlable and linked; noindex only keeps them out of the index so
       // the crawl budget stays on the HTML pages people search for.

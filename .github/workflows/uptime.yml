@@ -1,0 +1,76 @@
+name: Production uptime
+
+# The registry is served from Cloudflare Workers, which has no health check of
+# its own. This runs a shallow sweep of the public contract on a schedule and
+# after every push, so a bad deploy or an expired secret shows up here instead
+# of in a visitor's browser. It never writes: reads only.
+on:
+  schedule:
+    # Every 6 hours, offset from the hour so it does not stack with other jobs.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  sweep:
+    name: Public surfaces answer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check every public surface
+        run: |
+          set -euo pipefail
+          base="https://modelregistry.tirup.in"
+          fail=0
+          check() {
+            path="$1"; want="$2"
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 -H "user-agent: uptime-check" "$base$path" || echo 000)
+            if [ "$code" = "$want" ]; then
+              printf 'ok   %s %s\n' "$code" "$path"
+            else
+              printf 'FAIL %s (want %s) %s\n' "$code" "$want" "$path"
+              fail=1
+            fi
+          }
+          check "/" 200
+          check "/docs" 200
+          check "/docs.md" 200
+          check "/skill.md" 200
+          check "/llms.txt" 200
+          check "/llms-full.txt" 200
+          check "/openapi.json" 200
+          check "/sitemap.xml" 200
+          check "/robots.txt" 200
+          check "/api/v1/models" 200
+          check "/api/check-updates" 200
+          check "/api/og?page=%2Fdocs" 200
+          check "/.well-known/mcp/server-card.json" 200
+          check "/.well-known/agent-card.json" 200
+          check "/.well-known/agent-skills/index.json" 200
+          check "/no-such-page" 404
+          check "/api/v1/nope" 404
+
+          # Agent discovery must keep advertising the machine files, otherwise
+          # the AFDocs checks regress silently.
+          link=$(curl -sSI --max-time 20 "$base/docs" | tr -d '\r' | grep -i '^link:' || true)
+          case "$link" in
+            *'rel="llms-txt"'*) echo "ok   Link header advertises llms.txt" ;;
+            *) echo "FAIL Link header is missing rel=llms-txt"; fail=1 ;;
+          esac
+
+          # The Markdown variant must be Markdown, not HTML with a .md name.
+          ctype=$(curl -sSI --max-time 20 "$base/docs.md" | tr -d '\r' | grep -i '^content-type:' || true)
+          case "$ctype" in
+            *text/markdown*) echo "ok   /docs.md is text/markdown" ;;
+            *) echo "FAIL /docs.md content-type: $ctype"; fail=1 ;;
+          esac
+
+          exit "$fail"
