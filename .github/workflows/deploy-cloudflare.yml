@@ -82,6 +82,23 @@ jobs:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
         run: pnpm exec opennextjs-cloudflare build
 
+      # Fail with an actionable message instead of a silent deploy error. An
+      # OAuth login token lasts about an hour; a permanent API token (My
+      # Profile -> API Tokens -> "Edit Cloudflare Workers") does not expire
+      # on a schedule and is what this secret should hold.
+      - name: Verify the Cloudflare token
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ! pnpm exec wrangler whoami > /tmp/whoami.txt 2>&1; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not valid (expired or revoked). Replace it with a permanent API token: Cloudflare dashboard -> My Profile -> API Tokens -> Create Token -> 'Edit Cloudflare Workers'."
+            cat /tmp/whoami.txt
+            exit 1
+          fi
+          cat /tmp/whoami.txt
+
       - name: Deploy Worker
         if: steps.creds.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v3
@@ -89,4 +106,3 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
-          quiet: true
