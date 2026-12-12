@@ -6,8 +6,10 @@ import { readEnv } from "@/lib/env"
  * limiting) and whether the call came from this site.
  */
 
-/** Vercel sets `x-forwarded-for`; the left-most entry is the original client. */
+/** Cloudflare sets `cf-connecting-ip` to the original client; `x-forwarded-for` (left-most entry) is the fallback. */
 export function clientIp(request: Request): string | null {
+  const cf = request.headers.get("cf-connecting-ip")?.trim()
+  if (cf) return cf
   const forwarded = request.headers.get("x-forwarded-for")
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim()

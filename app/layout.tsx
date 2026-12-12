@@ -17,8 +17,6 @@ import {
   personNode,
   websiteNode,
 } from "@/lib/entities"
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -212,8 +210,6 @@ window.setTimeout(function(){document.documentElement.classList.remove('no-trans
         <FeedbackInit />
         <div className="flex-1 flex flex-col [&>main]:!min-h-0">{children}</div>
         <Footer />
-        <Analytics />
-        <SpeedInsights />
         <PostHogAnalytics />
       </body>
     </html>
