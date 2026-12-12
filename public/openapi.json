@@ -437,6 +437,60 @@
         }
       }
     },
+    "/skill.md": {
+      "get": {
+        "operationId": "getSkillMd",
+        "tags": ["agents"],
+        "summary": "Agent skill definition (agentskills.io format)",
+        "description": "The query-modelregistry skill: when to use the registry, endpoints, workflows, error codes and limits, with YAML frontmatter (name, description, license, compatibility). The same text is served at /skills/query-modelregistry/SKILL.md and hashed into the /.well-known/agent-skills/index.json discovery digest.",
+        "responses": {
+          "200": {
+            "description": "Markdown skill file.",
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/mcp/server-card.json": {
+      "get": {
+        "operationId": "getMcpServerCard",
+        "tags": ["mcp"],
+        "summary": "MCP server card with tool schemas",
+        "description": "Discovery card for the hosted MCP server at /api/mcp (also /mcp): name, version, transport, capabilities and every tool with its title, description, inputSchema and read-only annotations, so a client can pre-populate tool metadata without an initialize call.",
+        "responses": {
+          "200": {
+            "description": "Server card JSON.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "operationId": "getAgentCard",
+        "tags": ["agents"],
+        "summary": "A2A agent card",
+        "description": "Agent-to-Agent (protocol 0.3) card naming the site, its documentation URL, its HTTP+JSON MCP interfaces and its agent skill with digest, for clients that discover agents before connecting to anything.",
+        "responses": {
+          "200": {
+            "description": "Agent card JSON.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mcp": {
       "post": {
         "operationId": "mcpRpc",

@@ -314,6 +314,59 @@ async function main() {
     }
   }
 
+  // `.md` URL variant: the same Markdown by URL alone, no negotiation needed.
+  try {
+    const { res } = await get("/docs.md")
+    const ct = res.headers.get("content-type") || ""
+    const body = await res.text()
+    if (res.status === 200 && ct.includes("text/markdown") && body.includes("ModelRegistry API Reference") && body.slice(0, 400).includes("/llms.txt")) {
+      pass("markdown .md url /docs.md (llms.txt directive near top)", `${body.length}B`)
+    } else {
+      fail("markdown .md url /docs.md", `status ${res.status}, ct '${ct}', llmsEarly=${body.slice(0, 400).includes("/llms.txt")}`)
+    }
+  } catch (e) {
+    fail("markdown .md url /docs.md", e.message)
+  }
+
+  // Agent discovery documents: root skill, MCP server card, agent card, /mcp alias.
+  try {
+    const { res } = await get("/skill.md")
+    const body = await res.text()
+    if (res.status === 200 && body.startsWith("---") && body.includes("name: query-modelregistry")) pass("root /skill.md")
+    else fail("root /skill.md", `status ${res.status}`)
+  } catch (e) {
+    fail("root /skill.md", e.message)
+  }
+  try {
+    const { res } = await get("/.well-known/mcp/server-card.json")
+    const body = await res.json()
+    const tools = Array.isArray(body.tools) ? body.tools.map((t) => t.name) : []
+    if (res.status === 200 && body.transport === "http" && tools.includes("get_model")) pass("mcp server-card.json", `${tools.length} tools`)
+    else fail("mcp server-card.json", `status ${res.status}, transport '${body.transport}'`)
+  } catch (e) {
+    fail("mcp server-card.json", e.message)
+  }
+  try {
+    const { res } = await get("/.well-known/agent-card.json")
+    const body = await res.json()
+    if (res.status === 200 && body.name === "ModelRegistry" && Array.isArray(body.supportedInterfaces)) pass("agent-card.json")
+    else fail("agent-card.json", `status ${res.status}`)
+  } catch (e) {
+    fail("agent-card.json", e.message)
+  }
+  try {
+    const res = await fetch(`${BASE}/mcp`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "route-test", version: "1.0" } } }),
+    })
+    const body = await res.json()
+    if (res.status === 200 && body.result?.serverInfo?.name === "modelregistry") pass("mcp /mcp alias initialize")
+    else fail("mcp /mcp alias initialize", `status ${res.status}`)
+  } catch (e) {
+    fail("mcp /mcp alias initialize", e.message)
+  }
+
   // Unknown API path: JSON 404 with code, hint, docs and the endpoint list.
   try {
     const { res } = await get("/api/v1/nope")
@@ -647,7 +700,7 @@ async function main() {
     const hasH1 = /^# ModelRegistry/m.test(text)
     const hasBlockquote = /^> /m.test(text)
     const hasLinks = /\]\(https:\/\//.test(text)
-    const hasTerms = text.includes("](https://modelregistry.tirup.in/terms)")
+    const hasTerms = text.includes("](https://modelregistry.tirup.in/terms.md)")
     if (res.status === 200 && hasWhen && hasHow && hasH1 && hasBlockquote && hasLinks && hasTerms) {
       pass("llms.txt agent instructions", "H1, summary, Markdown links")
     } else {

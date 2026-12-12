@@ -20,6 +20,10 @@ export const metadata: Metadata = withShare({
     "ModelRegistry API reference: free unauthenticated REST API, OpenAPI 3.1 description, RSS, llms.txt, CLI, badges and health endpoints for the open frontier AI model registry. Authentication, rate limits, error codes, full field reference, and copy-paste examples.",
   alternates: {
     canonical: `${SITE_URL}/docs`,
+    types: {
+      "text/markdown": `${SITE_URL}/docs.md`,
+      "text/plain": `${SITE_URL}/llms.txt`,
+    },
   },
   openGraph: {
     title: "ModelRegistry API & Feeds Reference",
@@ -185,6 +189,28 @@ export default function DocsPage() {
                     /openapi.json
                   </a>
                   ; every operation there has a unique operationId.
+                </p>
+                <p>
+                  Machine-readable site guide:{" "}
+                  <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">
+                    llms.txt
+                  </a>{" "}
+                  (full matrix:{" "}
+                  <a href="/llms-full.txt" target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">
+                    llms-full.txt
+                  </a>
+                  ). This page as Markdown:{" "}
+                  <a href="/docs.md" className="text-accent-ink hover:underline">
+                    /docs.md
+                  </a>{" "}
+                  - every page on the site answers at its{" "}
+                  <code className="font-mono text-small">.md</code> URL and to{" "}
+                  <code className="font-mono text-small">Accept: text/markdown</code>. Agent
+                  skill:{" "}
+                  <a href="/skill.md" target="_blank" rel="noopener noreferrer" className="text-accent-ink hover:underline">
+                    /skill.md
+                  </a>
+                  .
                 </p>
               </div>
             </TextWithBlur>
@@ -489,7 +515,7 @@ const { total, models } = await (
                   .
                 </p>
                 <div className="tile mb-3">
-                  <ParamRow name="Accept: text/markdown" type="header" desc="Any HTML page, including /, returns Markdown with Content-Type: text/markdown and Vary: Accept. HTML is unchanged for text/html." />
+                  <ParamRow name="Accept: text/markdown · /….md" type="header" desc="Any HTML page, including /, returns Markdown with Content-Type: text/markdown and Vary: Accept - reach it by appending .md to the page URL (e.g. /docs.md) or by content negotiation. HTML is unchanged for text/html." />
                   <ParamRow name="GET /api/markdown?path=/…" type="endpoint" desc="Direct Markdown view without relying on negotiation. Unknown paths return a Markdown 404 with a recovery block." />
                   <ParamRow name="GET /llms.txt · /llms-full.txt" type="text" desc="Compact site guide, then the exhaustive field matrix." />
                   <ParamRow name="GET /.well-known/agent-skills/index.json" type="JSON" desc="Agent Skills discovery index with a digest computed from the served SKILL.md." />
@@ -597,8 +623,9 @@ node ModelRegistry/cli/index.mjs markdown /docs`}
               </p>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
                 Register the URL{" "}
-                <code className="font-mono text-small">{SITE_URL}/api/mcp</code> - most clients
-                take it verbatim in their MCP config:
+                <code className="font-mono text-small">{SITE_URL}/api/mcp</code> (the short{" "}
+                <code className="font-mono text-small">{SITE_URL}/mcp</code> address reaches the
+                same server) - most clients take it verbatim in their MCP config:
               </p>
               <CodeBlock
                 code={`{

@@ -171,6 +171,10 @@ export default function RootLayout({
     <html lang="en" className="no-transitions" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="application/rss+xml" title="ModelRegistry RSS Feed" href="/rss.xml" />
+        {/* llms.txt directive in the head of every page, so an agent that
+            opens any HTML page finds the machine-readable site guide near
+            the top instead of buried at the first in-body mention. */}
+        <link rel="alternate" type="text/plain" title="ModelRegistry llms.txt site guide" href="/llms.txt" />
       </head>
       <body
         className={`${sans.variable} ${display.variable} font-sans antialiased bg-[var(--bg)] text-[var(--fg)] transition-colors duration-200 relative min-h-dvh flex flex-col`}

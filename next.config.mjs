@@ -42,6 +42,16 @@ const nextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
+          // Agent discovery on every response (the Mintlify llms.txt
+          // convention): a tool that lands on any page can find the site
+          // guide, the full matrix, the MCP server card, the agent card and
+          // the skills index without crawling to a footer link.
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="llms-txt", </llms-full.txt>; rel="llms-full-txt", </.well-known/mcp/server-card.json>; rel="mcp-server-card", </.well-known/agent-card.json>; rel="agent-card", </.well-known/agent-skills/index.json>; rel="agent-skills"',
+          },
+          { key: "X-Llms-Txt", value: "/llms.txt" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           {
             // Report-only on purpose. The site is statically prerendered, so a
@@ -122,6 +132,31 @@ const nextConfig = {
         // /api/agent-skills; the well-known URI rewrites to it.
         source: "/.well-known/agent-skills/index.json",
         destination: "/api/agent-skills",
+      },
+      // Alternate discovery locations agents probe, following the Mintlify
+      // conventions: the same documents at their .well-known addresses,
+      // under the /docs base path this audit started from, and the MCP
+      // server at the short /mcp and /docs/mcp addresses. One canonical
+      // route each; rewrites only change the address, never the content.
+      { source: "/.well-known/llms.txt", destination: "/llms.txt" },
+      { source: "/.well-known/llms-full.txt", destination: "/llms-full.txt" },
+      { source: "/docs/llms.txt", destination: "/llms.txt" },
+      { source: "/docs/llms-full.txt", destination: "/llms-full.txt" },
+      { source: "/docs/skill.md", destination: "/skill.md" },
+      { source: "/mcp", destination: "/api/mcp" },
+      { source: "/docs/mcp", destination: "/api/mcp" },
+      { source: "/.well-known/mcp.json", destination: "/.well-known/mcp" },
+      {
+        source: "/.well-known/agent-skills/:name/SKILL.md",
+        destination: "/skills/query-modelregistry/SKILL.md",
+      },
+      {
+        source: "/.well-known/skills/:name/skill.md",
+        destination: "/skills/query-modelregistry/SKILL.md",
+      },
+      {
+        source: "/.well-known/skills/:name/SKILL.md",
+        destination: "/skills/query-modelregistry/SKILL.md",
       },
     ]
   },

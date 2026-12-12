@@ -11,6 +11,13 @@
 export const QUERY_MODELREGISTRY_SKILL_MD = `---
 name: query-modelregistry
 description: Query ModelRegistry by Tirup Mehta. Use when you need source-linked facts about public frontier AI models - compare context windows, prices, modalities, or licenses, find a lab's flagship or newest checkpoint, fetch one record by id, diff the changelog, or poll for updates. Free, unauthenticated, read-only REST API plus feeds.
+license: MIT
+compatibility: Requires HTTP access to https://modelregistry.tirup.in. No API key, account, or local runtime dependencies; curl, fetch, or any HTTP client works.
+metadata:
+  author: Tirup Mehta
+  version: "1.0"
+  homepage: https://modelregistry.tirup.in
+  documentation: https://modelregistry.tirup.in/docs
 ---
 
 # Query ModelRegistry
@@ -188,6 +195,46 @@ The \`/v1/\` prefix is a stability contract: breaking renames ship under a
 new version, never silently. Additive changes (new fields, labs, models)
 land in v1 without notice. Model \`id\` values are append-only - entries are
 never deleted or recycled.
+
+## Capabilities
+
+- List and filter every tracked frontier model record (lab, category, open weights, flagship, latest checkpoint) in one JSON response.
+- Fetch one full record by stable id, with per-field source citations and its dated changelog.
+- Diff the registry since a date, so a client fetches only what changed.
+- Read the dataset revision and coverage counts from the health heartbeat.
+- Read any site page as Markdown by URL, by content negotiation, or through the MCP resources.
+- Subscribe to dated changes over RSS or JSON Feed instead of polling pages.
+
+## Workflows
+
+### Answer "what is <lab>'s current flagship?"
+
+1. \`GET /api/v1/models?company=<lab>&flagshipOnly=true\`.
+2. Cite the returned record's name, release date, and primary source URL - not just the name.
+
+### Compare two or more models
+
+1. Fetch each record by id (\`GET /api/v1/models/{id}\`).
+2. Compare the same fields on both records (context window, pricing unit and currency, modalities, license, release date).
+3. Keep lab-reported benchmarks labelled as lab-reported, and never rank two figures from different tests or versions against each other.
+
+### Keep a local copy current
+
+1. Poll \`GET /api/v1/changes?since=YYYY-MM-DD\` with the date you last synced (inclusive).
+2. Fetch only the changed records via \`GET /api/v1/models/{id}\`.
+3. Send \`If-None-Match\` with the previous \`ETag\` on repeat fetches and treat 304 as unchanged.
+
+## Integration
+
+- REST: \`GET https://modelregistry.tirup.in/api/v1/models\` (OpenAPI 3.1 at \`/openapi.json\`).
+- MCP: \`POST https://modelregistry.tirup.in/api/mcp\` (also \`/mcp\`); tools \`list_models\`, \`get_model\`, \`list_labs\`, \`get_changes\`, \`get_health\`, \`read_page_markdown\`. Discovery at \`/.well-known/mcp\`.
+- Markdown: append \`.md\` to any page URL (e.g. \`/docs.md\`), or send \`Accept: text/markdown\`.
+- CLI: \`node cli/index.mjs models --flagship-only\` from a repository checkout; zero dependencies.
+- Discovery: \`/llms.txt\` (site guide), \`/llms-full.txt\` (full matrix), \`/.well-known/agent-skills/index.json\` (this skill, with digest), \`/.well-known/agent-card.json\`.
+
+## Context and limits
+
+ModelRegistry indexes what laboratories publish about public frontier models; it does not host models, run inference, or store training artifacts. Every figure carries its primary source and the date the registry last checked it. \`lastVerifiedAt\` is a source-review date, not a live availability signal. Benchmark figures are lab-reported unless a record says otherwise, and an unmapped model in provider listings is not evidence it is unavailable anywhere.
 
 ## Support
 

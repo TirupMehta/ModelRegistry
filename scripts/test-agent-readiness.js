@@ -197,6 +197,17 @@ const docs = renderMarkdown("/docs")
 check("md-docs-status", docs.status, 200)
 checkTrue("md-docs-endpoints", docs.body.includes("/api/v1/changes") && docs.body.includes("/api/markdown"))
 checkTrue("md-docs-error-contract", docs.body.includes("model_not_found") && docs.body.includes("Retry-After"))
+// `.md` URL variant resolves to the same document, llms.txt directive near
+// the top, and the pages the llms.txt .md links point at all render.
+check("md-docs-md-status", renderMarkdown("/docs.md").status, 200)
+checkTrue("md-docs-md-same-body", renderMarkdown("/docs.md").body === docs.body)
+checkTrue("md-docs-llms-near-top", docs.body.slice(0, 400).includes("/llms.txt"))
+check("md-best-task-status", renderMarkdown("/best/coding").status, 200)
+checkTrue("md-best-task-content", renderMarkdown("/best/coding").body.includes("coding"))
+check("md-insights-status", renderMarkdown("/insights").status, 200)
+check("md-insights-cost-status", renderMarkdown("/insights/cost-of-intelligence").status, 200)
+check("md-insights-claims-status", renderMarkdown("/insights/lab-claims-vs-independent").status, 200)
+check("md-compare-index-status", renderMarkdown("/compare").status, 200)
 
 const flagship = modelsData.find((m) => m.isCompanyFlagship)
 const modelDoc = renderMarkdown(`/models/${flagship.id}`)
@@ -430,6 +441,13 @@ checkTrue("mcp-landing-module", fs.existsSync(path.resolve(__dirname, "../lib/mc
 }
 checkTrue("mcp-prompts-exported", mcpToolsSrc.includes("export const PROMPT_LIST") && mcpToolsSrc.includes("export function getPrompt"))
 checkTrue("well-known-mcp", fs.existsSync(path.resolve(__dirname, "../app/.well-known/mcp/route.ts")))
+checkTrue("mcp-md-rewrite", middleware.includes("/\\.md$/i"))
+checkTrue("skill-md-root-route", fs.existsSync(path.resolve(__dirname, "../app/skill.md/route.ts")))
+checkTrue("mcp-server-card-route", fs.existsSync(path.resolve(__dirname, "../app/.well-known/mcp/server-card.json/route.ts")))
+checkTrue("agent-card-route", fs.existsSync(path.resolve(__dirname, "../app/.well-known/agent-card.json/route.ts")))
+checkTrue("skills-legacy-index-route", fs.existsSync(path.resolve(__dirname, "../app/.well-known/skills/index.json/route.ts")))
+checkTrue("mcp-alias-rewrite", fs.readFileSync(path.resolve(__dirname, "../next.config.mjs"), "utf8").includes('source: "/mcp"'))
+checkTrue("llms-wellknown-rewrite", fs.readFileSync(path.resolve(__dirname, "../next.config.mjs"), "utf8").includes('source: "/.well-known/llms.txt"'))
 
 // 9. Rate-limit headers are actually emitted by the server config.
 const nextConfig = fs.readFileSync(path.resolve(__dirname, "../next.config.mjs"), "utf8")

@@ -13,11 +13,13 @@ import { INDEPENDENT_BENCHMARKS, ARENA_EVALUATOR } from "@/data/independent-benc
 import { buildAgreement } from "@/lib/agreement"
 import { LEADERBOARD_VERSION, MIN_COHORT_SIZE, leaderboardStats } from "@/lib/leaderboards"
 import { splitLineup } from "@/lib/currency"
-import { buildBestAnswers } from "@/lib/best"
-import { buildComparison, compareHref, resolveComparison } from "@/lib/seo"
+import { bestPageTitle, bestSlug, buildBestAnswers } from "@/lib/best"
+import { costStory, labClaimStory } from "@/lib/insights"
+import { buildComparison, compareHref, publishedComparisons, resolveComparison } from "@/lib/seo"
 import { IRT_COHORTS, IRT_COUNTS, IRT_METHOD, IRT_SCORES } from "@/data/irt-scores"
 import { providerApiIds } from "@/data/api-ids"
 import { huggingfaceSnapshot } from "@/data/huggingface"
+import { API_USE_PROMPT, buildContributePrompt } from "@/lib/agent-prompts"
 
 /**
  * Markdown representations of the public site, served through
@@ -177,6 +179,34 @@ All of the above are free, unauthenticated, and read-only. Send
 
 function docsDocument(): MarkdownDocument {
   const labIds = Object.keys(companies).join(", ")
+  const labList = Object.values(companies)
+  // Sample mirrors GET /api/v1/models in trimmed form, derived from the live
+  // dataset exactly as the HTML reference derives it, so the two cannot rot
+  // independently.
+  const sampleFlagship = modelsData.find((m) => m.isCompanyFlagship)
+  const openaiFlagship = modelsData.find((m) => m.companyId === "openai" && m.isCompanyFlagship)
+  const openaiCheckpoint = modelsData.find(
+    (m) => m.companyId === "openai" && m.isLatestCheckpoint && !m.isCompanyFlagship
+  )
+  const sampleSourceUrl =
+    sampleFlagship?.sources?.[0]?.url ?? sampleFlagship?.links?.announcement ?? ""
+  const sampleResponse = `{
+  "status": "success",
+  "total": ${modelsData.length},
+  "updatedAt": "${datasetRevision.revisedAt}",
+  "datasetVersion": "${datasetRevision.datasetVersion}",
+  "metadata": { "registry": "ModelRegistry", "license": "Open Data / MIT" },
+  "companies": [{ "id": "openai", "page": "/companies/openai",
+    "latestFlagship": "${openaiFlagship?.name ?? ""}", "latestCheckpoint": "${openaiCheckpoint?.name ?? ""}" }],
+  "models": [{
+    "id": "${sampleFlagship?.id ?? ""}",
+    "name": "${sampleFlagship?.name ?? ""}",
+    "releaseDate": "${sampleFlagship?.releaseDate ?? ""}",
+    "pricing": { "input": ${sampleFlagship?.pricing.input ?? 0}, "output": ${sampleFlagship?.pricing.output ?? 0} },
+    "verificationStatus": "${sampleFlagship?.verificationStatus ?? ""}",
+    "sources": [{ "url": "${sampleSourceUrl}", "sourceType": "${sampleFlagship?.sources?.[0]?.sourceType ?? "announcement"}" }]
+  }]
+}`
   const body = `# ModelRegistry API Reference
 
 Free, unauthenticated, read-only REST API for the open frontier AI model
@@ -187,9 +217,46 @@ Base URL: ${SITE_URL}
 Machine description: ${SITE_URL}/openapi.json (OpenAPI 3.1)
 OpenAPI operation ids map 1:1 to the endpoints below.
 
+ModelRegistry exposes every record as machine-readable data. The REST API
+serves versioned JSON, feeds cover syndication and AI ground truth, and
+badges plus CLI routes cover embedding and terminal workflows. Everything
+below is public, free, and requires no account.
+
+## Authentication
+
+There is none. No API keys, no tokens, no OAuth scopes, no signup. Every
+endpoint on this page answers anonymous requests, from browsers, servers,
+CI jobs, and agents alike. Responses include
+\`Access-Control-Allow-Origin: *\`, so browser-side applications can call the
+API directly without a proxy.
+
+Because the API is open by design, please cache responses on your side for
+high-traffic use. The dataset changes when labs ship - typically a few
+times per week - so aggressive polling gains nothing.
+
+## Rate limits and caching
+
+No per-client limit is enforced on reads today. Every API response
+advertises the advisory budget so an agent can self-throttle instead of
+discovering it through a 429:
+
+| Header or route | Kind | Meaning |
+| --- | --- | --- |
+| \`RateLimit\` | header | \`"default";r=600;t=60\` - 600 requests per 60-second window. |
+| \`X-RateLimit-Limit\` · \`X-RateLimit-Window\` | header | 600 and 60, for clients that only read the X-RateLimit-* family. |
+| \`Retry-After\` | header | Seconds to wait, sent with any 429. |
+| REST · feeds · badges | edge cache | public, s-maxage=3600, stale-while-revalidate=86400. Freshness of up to one hour; stale copies served while revalidating. |
+| \`/api/check-updates\` | dynamic | Evaluated per request. Its upstream heartbeat is cached for 5 minutes; the counts always reflect the live dataset. |
+
+Practical guidance: poll \`/api/check-updates\` no more than once every
+5 minutes, and treat a change in \`trackedModelsCount\` as your signal to
+re-fetch \`/api/v1/models\`. For incremental sync, poll
+\`/api/v1/changes?since=YYYY-MM-DD\` and fetch only the changed records via
+\`/api/v1/models/{id}\`.
+
 ## Conventions
 
-- GET and HEAD only. There are no write operations.
+- GET only - the registry is read-only, so there are no write, update, or delete operations.
 - Unknown filter values return HTTP 200 with an empty collection, not an error.
 - Ids are stable kebab-case and matched case-insensitively.
 - Cache responses: REST and feeds send \`public, s-maxage=3600, stale-while-revalidate=86400\`.
@@ -199,7 +266,10 @@ OpenAPI operation ids map 1:1 to the endpoints below.
 
 ## Errors
 
-Errors are JSON, never HTML:
+The API prefers empty results over failed requests. Unknown filter values
+return HTTP 200 with an empty collection - parse defensively and key off
+\`status\` and \`total\`. Real errors are always JSON, never an HTML error
+page, and always carry a machine-readable code:
 
 \`\`\`json
 {
@@ -216,18 +286,33 @@ Machine-readable \`code\` values include \`bad_request\`, \`invalid_date\`,
 \`method_not_allowed\`, \`rate_limited\`, and \`internal_error\`. Branch on
 \`code\`; show \`error\` to people; follow \`hint\` to recover.
 
+| Case | Status | Meaning |
+| --- | --- | --- |
+| 200 + empty list | filters | \`?company=unknownlab\` or a category with no matches. status stays "success", total is 0. |
+| bad_request | 400 · 422 | Missing or malformed input. The error field says what to fix. |
+| invalid_date · invalid_limit | 400 | /api/v1/changes rejects malformed dates and limits with these codes. |
+| model_not_found · route_not_found | 404 | Unknown record id or unknown API path. 404s list valid endpoints and, where resolvable, a suggested record. |
+| method_not_allowed | 405 | Anything other than GET or HEAD on /api/v1/*. An Allow header lists the supported methods. |
+| rate_limited | 429 | Throttled request. Retry-After gives the wait in seconds. |
+| 500 | og images | /api/og returns a plain-text error body if card rendering fails. Retry once before reporting. |
+
 ## GET /api/v1/models
 
-Full registry plus a per-laboratory rollup.
+The primary endpoint. Returns the full registry - every model with its
+specifications - plus a per-laboratory rollup. All parameters are optional
+and combinable.
 
 | Parameter | Type | Meaning |
 | --- | --- | --- |
-| \`company\` | string | Laboratory id: ${labIds} |
-| \`category\` | string | flagship, reasoning, open-weights, code, multimodal, audio, image, video |
-| \`openWeights\` | "true" \\| "false" | Downloadable weights or proprietary API models |
-| \`flagshipOnly\` | "true" \\| "false" | Exactly one primary flagship per laboratory |
-| \`latestOnly\` | "true" \\| "false" | Each laboratory's newest shipped checkpoint |
-| \`If-None-Match\` | header | ETag from a previous response; 304 when unchanged |
+| \`company\` | string | Lab id: ${labIds} |
+| \`category\` | string | flagship · reasoning · open-weights · code · multimodal · audio · image · video |
+| \`openWeights\` | string | "true" for downloadable weights, "false" for proprietary API models. |
+| \`flagshipOnly\` | string | "true" returns exactly one primary flagship per laboratory. |
+| \`latestOnly\` | string | "true" returns each lab's newest shipped checkpoint(s). |
+
+\`\`\`json
+${sampleResponse}
+\`\`\`
 
 \`\`\`bash
 curl -s "${SITE_URL}/api/v1/models?flagshipOnly=true"
@@ -235,31 +320,230 @@ curl -s "${SITE_URL}/api/v1/models?flagshipOnly=true"
 
 ## GET /api/v1/models/{id}
 
-One record without the full payload. Unknown ids return a JSON 404 with a
-flagship \`suggestion\` when the slug resolves to one laboratory. Supports
-\`If-None-Match\`.
+Poll one model without pulling the full registry. IDs are stable
+kebab-case and matched case-insensitively. Unknown ids return a JSON
+404 with a flagship suggestion when the slug unambiguously belongs to
+one lab. Supports \`If-None-Match\` / 304 like the list endpoint.
 
-## GET /api/v1/models/{id}/providers
+\`\`\`bash
+curl -s ${SITE_URL}/api/v1/models/gpt-6-astra | head -c 300
+# 404 shape: {"status":"error","error":"Model 'xyz' not found.","suggestion":"...","suggestionPage":"/models/..."}
+\`\`\`
 
-Current OpenRouter endpoint listings, provider prices, and limits for an
-explicitly mapped model. This live provider snapshot is separate from
-lab-sourced registry facts and does not change their verification status.
+### GET /api/v1/models/{id}/providers
+
+Returns current OpenRouter endpoint listings, provider-specific prices, and
+limits where an exact model mapping exists. This provider snapshot does not
+update or verify the lab-sourced facts in the registry. An unmapped record
+may still be available through other providers.
+
+\`\`\`bash
+curl -s ${SITE_URL}/api/v1/models/gpt-6-astra/providers
+\`\`\`
+
 \`status\` is \`listed\`, \`unmapped\`, \`no_endpoints\`, or \`lookup_failed\`.
 
 ## GET /api/v1/changes
 
-Changelog entries across all records, newest first.
+Incremental sync over per-model changelog history - same source as
+[changelog](${SITE_URL}/changelog), newest first. Poll with
+\`?since=YYYY-MM-DD\` (inclusive), then fetch each changed record via
+\`/api/v1/models/{id}\`. Unknown model/company filters return 200 with an
+empty list; malformed dates return 400.
 
 | Parameter | Type | Meaning |
 | --- | --- | --- |
-| \`since\` | date | Inclusive lower bound, YYYY-MM-DD |
-| \`until\` | date | Inclusive upper bound, YYYY-MM-DD |
-| \`model\` | string | One record id |
-| \`company\` | string | One laboratory id |
-| \`limit\` | integer | Default 100, capped at 500 |
+| \`since\` | date | Inclusive lower bound, YYYY-MM-DD - e.g. 2026-10-01. |
+| \`until\` | date | Inclusive upper bound, YYYY-MM-DD. |
+| \`model\` | string | Filter to one record id (case-insensitive). |
+| \`company\` | string | Filter to one laboratory id (e.g. openai). |
+| \`limit\` | integer | Max entries returned. Defaults to 100, capped at 500. total is the full match count. |
 
 Malformed dates or limits return 400 with code \`invalid_date\` or
 \`invalid_limit\`.
+
+\`\`\`bash
+curl -s "${SITE_URL}/api/v1/changes?since=2026-10-01" | head -c 300
+\`\`\`
+
+## The model object
+
+Every entry in \`models[]\` follows this shape. Fields marked conditional
+appear only where they apply.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| \`id\` | string | Stable kebab-case identifier. Never reused; suitable as a long-lived foreign key. |
+| \`companyId\` · \`companyName\` | string | Owning laboratory. companyId matches ?company= and /companies/:id. |
+| \`name\` · \`version\` | string | Display name and lab version string (e.g. "6.0-Astra", "V4.1-Flash-Beta"). |
+| \`releaseDate\` | date | First public availability, YYYY-MM-DD. The canonical ordering key across the registry. |
+| \`isCompanyFlagship\` | boolean | Exactly one true per lab - its primary general-purpose model. |
+| \`isLatestCheckpoint\` | boolean | True for the lab's newest shipped release. May coincide with the flagship. |
+| \`category\` · \`categoryLabel\` | string | Machine bucket (image, video, flagship…) plus the human display label. |
+| \`contextWindow(Tokens)\` | string · number | Human string plus sortable token count. Visual models use descriptive windows with a 0 count so they never outrank token models. |
+| \`parameters\` | string | Architecture description. "Undisclosed (…)" where the lab has published nothing - never fabricated. |
+| \`pricing\` · \`pricingUnit\` · \`pricingCurrency\` | object · string? · string? | Per-1M-token input/output USD by default; pricingUnit (e.g. "per second") marks non-token billing; pricingCurrency (e.g. "INR" or "CNY") marks a price the lab publishes in another currency, shown as published and never converted. |
+| \`modalities\` | string[] | Text · Vision · Audio · Video · Code · Image, as applicable. |
+| \`benchmarks\` | object | Lab-published scores only (sweBench, mmluPro, gpqa…). Empty object means none published. |
+| \`links\` | object | Official announcement, playground, paper, apiDocs, weights URLs. Announcement is mandatory per contribution policy. |
+| \`variants?\` | object[] | Named sub-releases shipped under one entry (e.g. API twins), each with role, detail, pricing note, and docs link. |
+
+## Examples
+
+Each recipe below does one job - pick your language, copy, run.
+
+### 01 · One flagship per lab - cURL
+
+\`\`\`bash
+curl -s "${SITE_URL}/api/v1/models?flagshipOnly=true" | head -c 400
+\`\`\`
+
+### 02 · Newest video checkpoints - Python
+
+\`\`\`python
+import requests
+res = requests.get("${SITE_URL}/api/v1/models",
+    params={"category": "video", "latestOnly": "true"}).json()
+for m in res["models"]:
+    print(m["name"], "-", m["releaseDate"])
+\`\`\`
+
+### 03 · Filter by lab in the browser - JavaScript
+
+\`\`\`javascript
+// No proxy needed - the API sends Access-Control-Allow-Origin: *
+const { total, models } = await (
+  await fetch("${SITE_URL}/api/v1/models?company=deepseek")
+).json();
+\`\`\`
+
+## Agent prompts
+
+Copy-paste prompts that teach any AI agent to contribute models or query
+this registry. Same source as the header button and README - always current.
+
+1. Copy the prompt
+2. Paste to your agent
+3. Run pnpm test & open a PR
+
+### Contribute a model - full workflow
+
+\`\`\`text
+${buildContributePrompt()}
+\`\`\`
+
+### Query the API - agent briefing
+
+\`\`\`text
+${API_USE_PROMPT}
+\`\`\`
+
+## Agent access
+
+The same site serves agents without a separate API. Ask for Markdown
+with content negotiation, discover it through
+[llms.txt](${SITE_URL}/llms.txt), and read the machine description from
+[OpenAPI 3.1](${SITE_URL}/openapi.json).
+
+| Route | Kind | Meaning |
+| --- | --- | --- |
+| \`Accept: text/markdown\` | header | Any HTML page, including /, returns Markdown with Content-Type: text/markdown and Vary: Accept. HTML is unchanged for text/html. |
+| \`GET /api/markdown?path=/…\` | endpoint | Direct Markdown view without relying on negotiation. Unknown paths return a Markdown 404 with a recovery block. |
+| \`GET /llms.txt\` · \`/llms-full.txt\` | text | Compact site guide, then the exhaustive field matrix. |
+| \`GET /.well-known/agent-skills/index.json\` | JSON | Agent Skills discovery index with a digest computed from the served SKILL.md. |
+| \`GET /sitemap.xml\` | XML | Every indexable HTML URL, with content-based lastModified dates. |
+
+\`\`\`bash
+# Markdown version of the homepage
+curl -sS -H 'Accept: text/markdown' ${SITE_URL}/
+
+# Markdown 404: same status, parseable body
+curl -sS -i -H 'Accept: text/markdown' ${SITE_URL}/no-such-page
+
+# Machine description with operationIds and error schemas
+curl -s ${SITE_URL}/openapi.json | head -c 400
+\`\`\`
+
+## CLI and plain text
+
+Three terminal-native routes need no install at all - the root URL sniffs
+curl and answers in plain text. For filters, tables, and \`--json\` output
+there is also an official CLI (\`cli/\` in the repository: zero
+dependencies, Node 18+). See the [CLI page](${SITE_URL}/cli) for install
+and commands.
+
+### GET /
+
+\`\`\`bash
+curl -s ${SITE_URL}   # auto-detected dashboard
+\`\`\`
+
+### GET /latest
+
+\`\`\`bash
+curl -s ${SITE_URL}/latest   # short alias for the feed
+\`\`\`
+
+### GET /api/v1/cli
+
+\`\`\`bash
+curl -s ${SITE_URL}/api/v1/cli   # flagships + checkpoints table
+\`\`\`
+
+### CLI package
+
+\`\`\`bash
+git clone https://github.com/TirupMehta/ModelRegistry.git
+node ModelRegistry/cli/index.mjs models --flagship-only
+node ModelRegistry/cli/index.mjs model <id> --json
+node ModelRegistry/cli/index.mjs changes --since 2026-11-01
+node ModelRegistry/cli/index.mjs markdown /docs
+\`\`\`
+
+Zero-dependency Node 18+ script, published package prepared at \`cli/\`
+(not yet on npm). Every command supports \`--json\` and \`--base-url\`.
+
+## MCP server
+
+A hosted Model Context Protocol server for any MCP-capable AI client:
+Claude, Cursor, Codex, Windsurf, or your own agent. Stateless JSON-RPC
+2.0 over POST (MCP 2025-06-18 revision), serving the same dataset the
+REST API serves, so the two surfaces never disagree.
+
+Register the URL \`${SITE_URL}/api/mcp\` - most clients take it verbatim in
+their MCP config:
+
+\`\`\`json
+{
+  "mcpServers": {
+    "modelregistry": {
+      "url": "${SITE_URL}/api/mcp"
+    }
+  }
+}
+\`\`\`
+
+Claude Code: \`claude mcp add --transport http modelregistry ${SITE_URL}/api/mcp\`
+
+| Tool | Meaning |
+| --- | --- |
+| \`list_models\` | Filtered /api/v1/models, trimmed per-record output. |
+| \`get_model\` | One full record: specs, benchmarks, per-field source citations, changelog. |
+| \`list_labs\` | Every tracked laboratory with flagship and checkpoint. |
+| \`get_changes\` | Changelog entries since a date for incremental sync. |
+| \`get_health\` | Dataset version, coverage, oldest source review date. |
+| \`read_page_markdown\` | Any page rendered as Markdown. |
+
+The server also exposes four prompts (\`registry_overview\`,
+\`research_model\`, \`compare_models\`, \`incremental_sync\`) and eight
+Markdown resources (\`modelregistry://home\`, \`/docs\`, \`/about\`,
+\`/methodology\`, \`/open-source\`, \`/cli\`, \`/contact\`, \`/privacy\`,
+\`/llms.txt\`, plus \`modelregistry://page/{+path}\` for any page).
+Auto-discovery: \`${SITE_URL}/.well-known/mcp\`.
+
+Missing records return \`model_not_found\` inside an \`isError\` result - the
+same code + hint contract as the REST API. Tool outcomes are data facts
+only: no live availability claims.
 
 ## GET /api/v1/snapshot
 
@@ -274,25 +558,65 @@ upstream reachability heartbeat. Poll no more than once every five minutes.
 
 Fixed-width plain-text flagships table for terminals.
 
-## Feeds and machine-readable files
+## Feeds
 
-- \`/rss.xml\` - RSS 2.0, newest first
-- \`/feed.json\` - JSON Feed 1.1
-- \`/llms.txt\` - compact per-lab summary
-- \`/llms-full.txt\` - exhaustive field matrix
-- \`/openapi.json\` - OpenAPI 3.1 description
+- [GET /rss.xml](${SITE_URL}/rss.xml): RSS 2.0 - one item per model, newest first.
+- [GET /feed.json](${SITE_URL}/feed.json): JSON Feed 1.1.
+- [GET /llms.txt](${SITE_URL}/llms.txt): Per-lab ground truth for answer engines and crawlers.
+- [GET /llms-full.txt](${SITE_URL}/llms-full.txt): Exhaustive dump - every field of every model, including variants.
+- [GET /openapi.json](${SITE_URL}/openapi.json): OpenAPI 3.1 description.
 
-## Agent access
+## Badges and health
 
-- Send \`Accept: text/markdown\` to any HTML route, including \`/\`, for Markdown.
-- Or call \`${SITE_URL}/api/markdown?path=/\` directly (substitute any path).
-- Discovery index: \`/.well-known/agent-skills/index.json\`
-- Skill file: \`/skills/query-modelregistry/SKILL.md\`
-- 404 responses in Markdown include a recovery block with valid URLs.
+Live SVG shields for lab flagships and per-model specs, plus a heartbeat
+endpoint with edge-cache status and live dataset counts.
+
+\`\`\`text
+[![OpenAI](${SITE_URL}/api/badge/openai)](${SITE_URL})
+${SITE_URL}/api/badge/[company]
+${SITE_URL}/api/badge?model=<id>&type=spec|context|pricing|status
+${SITE_URL}/api/check-updates
+\`\`\`
+
+## Versioning
+
+The \`/v1/\` prefix is a stability contract: breaking renames or removals
+ship under a new version, never silently. Additive changes - new fields,
+new labs, new models - land in v1 without notice. Recent additive changes:
+per-record provenance (\`sources\`, \`fieldSources\`, \`verificationStatus\`,
+\`changeLog\`), dataset versioning, ETag support, per-second pricing units
+for audio models, and scheduled price windows (\`promoEndsAt\`) on pricing
+citations.
+
+Model \`id\` values are append-only. Entries are never deleted or recycled -
+retired slugs resolve to the lab's flagship through the fallback documented
+in the Errors section.
+
+## Laboratories
+
+Every lab has a profile page with its full release history. Pass its id as
+\`?company=\` to filter the API.
+
+${labList.map((lab) => `- [${lab.name}](${SITE_URL}/companies/${lab.id})`).join("\n")}
+
+## Citing this registry
+
+Cite the canonical record URL plus the dataset version you used, e.g.
+\`https://modelregistry.tirup.in/models/mistral-large-4 (dataset ${datasetRevision.datasetVersion})\`.
+Record IDs are stable; field values can be corrected, with history on
+[changelog](${SITE_URL}/changelog). Versioned full-dataset downloads:
+\`/api/v1/snapshot\`. Benchmark figures are lab-reported - cite the linked
+primary source for the number itself.
+
+## Support
+
+Something wrong with the data or an endpoint? Open an issue on
+[GitHub](https://github.com/TirupMehta/ModelRegistry/issues) - model
+corrections take 60 seconds via \`data/models.ts\`, and the full pipeline
+(site, API, feeds, README) re-syncs automatically.
 `
   return { status: 200, body }
 }
-
 function modelDocument(id: string): MarkdownDocument | null {
   const model = modelsData.find((m) => m.id.toLowerCase() === id.toLowerCase())
   if (!model) return null
@@ -415,6 +739,10 @@ ${resourceLinks(path)}
 const STATIC_PAGES: Record<string, () => MarkdownDocument> = {
   "/": homeDocument,
   "/docs": docsDocument,
+  "/insights": insightsDocument,
+  "/insights/lab-claims-vs-independent": labClaimsDocument,
+  "/insights/cost-of-intelligence": costDocument,
+  "/compare": compareIndexDocument,
   "/score": scoreDocument,
   "/best": bestDocument,
   "/trust": trustDocument,
@@ -918,6 +1246,131 @@ The highest overall score is the first answer above, but no model leads every te
 ${resourceLinks("/best")}
 `
   return { status: 200, body }
+}
+
+function bestTaskDocument(slug: string): MarkdownDocument | null {
+  const answer = buildBestAnswers().find((a) => bestSlug(a.id) === slug)
+  if (!answer) return null
+  const leader = answer.entries[0]
+  const open = answer.openLeader
+    ? `\nBest open-weights result: [${answer.openLeader.model.name}](${SITE_URL}/models/${answer.openLeader.model.id}) (${answer.openLeader.value}, rank ${answer.openLeader.rank} of ${answer.field}).\n`
+    : ""
+  const body = `# ${bestPageTitle(answer)}
+
+${answer.answer}
+
+${leader ? `${leader.model.name} leads on ${answer.measure} (${leader.value}) among ${answer.field} current models. Independent results, not lab claims. Updated ${datasetRevision.revisedAt}.` : ""}
+
+## Ranking
+
+${table(
+    ["Place", "Model", "Laboratory", "Value"],
+    answer.entries.map((entry) => [
+      String(entry.rank),
+      `[${entry.model.name}](${SITE_URL}/models/${entry.model.id})`,
+      entry.model.companyName,
+      entry.value,
+    ])
+  )}
+${open}
+${answer.caveat}
+
+Dataset revision ${datasetRevision.datasetVersion}, revised ${REVISED_LABEL}.
+
+${resourceLinks(`/best/${slug}`)}
+`
+  return { status: 200, body }
+}
+
+function insightsDocument(): MarkdownDocument {
+  const claims = labClaimStory()
+  const cost = costStory()
+  const claimsLine =
+    claims.total === 0
+      ? "Laboratory figures still name Terminal-Bench 4.0; the independent ruler is 4.1, so no like-for-like pair is published yet."
+      : `${claims.lowerCount} of ${claims.total} lab-reported Terminal-Bench scores are lower when run independently, by ${Math.abs(claims.meanGap)} points on average.`
+  const costLine =
+    cost.cheapestAbove50 && cost.priciest
+      ? `${cost.cheapestAbove50.model.name} reaches an index of ${cost.cheapestAbove50.index} for $${cost.cheapestAbove50.costPerTask.toFixed(2)} per task; the most expensive model costs $${cost.priciest.costPerTask.toFixed(2)}.`
+      : "Cost per task against the independent index."
+  const body = `${frontMatter(
+    "AI model insights",
+    "Short, sourced data stories about AI models: how lab claims compare with independent runs, and what intelligence costs per task. Each comes with a CSV."
+  )}
+
+Updated ${datasetRevision.revisedAt}.
+
+## Stories
+
+- [Do AI labs' benchmark claims hold up?](${SITE_URL}/insights/lab-claims-vs-independent): ${claimsLine}
+- [What does AI intelligence cost?](${SITE_URL}/insights/cost-of-intelligence): ${costLine}
+
+${resourceLinks("/insights")}
+`
+  return { status: 200, body }
+}
+
+function labClaimsDocument(): MarkdownDocument {
+  const story = labClaimStory()
+  const body = `# Do AI labs' benchmark claims hold up?
+
+${
+  story.total === 0
+    ? "Laboratory figures still name Terminal-Bench 4.0; the independent ruler is 4.1, so no like-for-like pair is published yet."
+    : `${story.lowerCount} of ${story.total} lab-reported Terminal-Bench scores are lower when run independently, by ${Math.abs(story.meanGap)} points on average.`
+}
+
+| Model | Laboratory | Test | Lab-reported | Independent | Gap | Same version |
+| --- | --- | --- | --- | --- | --- | --- |
+${story.rows
+  .map(
+    (row) =>
+      `| [${row.model.name}](${SITE_URL}/models/${row.model.id}) | ${row.model.companyName} | ${cell(row.test)} | ${row.lab} | ${row.independent} | ${row.gap} | ${row.likeForLike ? "yes" : "no"} |`
+  )
+  .join("\n")}
+
+${resourceLinks("/insights/lab-claims-vs-independent")}
+`
+  return { status: 200, body }
+}
+
+function costDocument(): MarkdownDocument {
+  const story = costStory()
+  const body = `# What does AI intelligence cost?
+
+${
+  story.cheapestAbove50 && story.priciest
+    ? `${story.cheapestAbove50.model.name} reaches an index of ${story.cheapestAbove50.index} for $${story.cheapestAbove50.costPerTask.toFixed(2)} per task; the most expensive model costs $${story.priciest.costPerTask.toFixed(2)}.`
+    : "Cost per task against the independent index."
+}
+
+| Model | Laboratory | Intelligence index | Cost per task (USD) | Minutes per task | Index points per dollar | On cost frontier |
+| --- | --- | --- | --- | --- | --- | --- |
+${story.rows
+  .map(
+    (row) =>
+      `| [${row.model.name}](${SITE_URL}/models/${row.model.id}) | ${row.model.companyName} | ${row.index} | $${row.costPerTask.toFixed(2)} | ${row.minutesPerTask} | ${Math.round(row.pointsPerDollar * 100) / 100} | ${row.onFrontier ? "yes" : "no"} |`
+  )
+  .join("\n")}
+
+${resourceLinks("/insights/cost-of-intelligence")}
+`
+  return { status: 200, body }
+}
+
+function compareIndexDocument(): MarkdownDocument {
+  const pairs = publishedComparisons(modelsData)
+  return listDocument(
+    "/compare",
+    "Head to head comparisons",
+    `Published model-versus-model comparisons, each built only where the two records share comparable evidence. ${pairs.length} comparisons are published; every other pairing is withheld rather than scored on mismatched tests.`,
+    ["Comparison", "Laboratory A", "Laboratory B"],
+    pairs.map(({ a, b }) => [
+      `[${a.name} vs ${b.name}](${SITE_URL}${compareHref(a, b)})`,
+      a.companyName,
+      b.companyName,
+    ])
+  )
 }
 
 function scoreDocument(): MarkdownDocument {
@@ -1442,31 +1895,60 @@ function notFoundDocument(path: string, reason?: string): MarkdownDocument {
  * Unknown paths deliberately return a 404 status so an agent sees the same
  * truth a browser sees, with a body it can parse instead of an HTML shell.
  */
+/**
+ * llms.txt directive at the top of every Markdown document. Audits look for
+ * the directive in the first part of the document; the resource links at the
+ * bottom are too late for a reader (or a checker) that stops early. Documents
+ * that already name llms.txt near the top are left untouched.
+ */
+function withLlmsDirective(doc: MarkdownDocument): MarkdownDocument {
+  if (!doc.body.startsWith("# ") || doc.body.slice(0, 400).includes("/llms.txt")) return doc
+  const nl = doc.body.indexOf("\n")
+  if (nl === -1) return doc
+  const line = `\n> Machine-readable site guide: [llms.txt](${SITE_URL}/llms.txt) · Full matrix: [llms-full.txt](${SITE_URL}/llms-full.txt)\n`
+  return { ...doc, body: doc.body.slice(0, nl) + line + doc.body.slice(nl) }
+}
+
 export function renderMarkdown(pathname: string): MarkdownDocument {
   const raw = (pathname || "/").split("?")[0].split("#")[0]
   const normalized = raw.length > 1 && raw.endsWith("/") ? raw.slice(0, -1) : raw
-  const path = normalized === "" ? "/" : normalized
+  // `.md` URL variant: /docs.md renders the /docs document. Skill artifacts
+  // (/skill.md, .../SKILL.md) are files, not page variants, and never reach
+  // this resolver - this guard keeps them out if one is passed directly.
+  const stripped =
+    /\.md$/i.test(normalized) && !/(^|\/)skill\.md$/i.test(normalized)
+      ? normalized.replace(/\.md$/i, "")
+      : normalized
+  const path = stripped === "" ? "/" : stripped
 
   const staticPage = Object.hasOwn(STATIC_PAGES, path) ? STATIC_PAGES[path] : undefined
-  if (staticPage) return staticPage()
+  if (staticPage) return withLlmsDirective(staticPage())
 
   const modelMatch = /^\/models\/([^/]+)$/.exec(path)
   if (modelMatch) {
     const doc = modelDocument(decodeURIComponent(modelMatch[1]))
-    return doc ?? notFoundDocument(path, "No tracked model has that id.")
+    return withLlmsDirective(doc ?? notFoundDocument(path, "No tracked model has that id."))
   }
 
   const companyMatch = /^\/companies\/([^/]+)$/.exec(path)
   if (companyMatch) {
     const doc = companyDocument(decodeURIComponent(companyMatch[1]))
-    return doc ?? notFoundDocument(path, "No tracked laboratory has that id.")
+    return withLlmsDirective(doc ?? notFoundDocument(path, "No tracked laboratory has that id."))
+  }
+
+  const bestMatch = /^\/best\/([^/]+)$/.exec(path)
+  if (bestMatch) {
+    const doc = bestTaskDocument(decodeURIComponent(bestMatch[1]))
+    return withLlmsDirective(doc ?? notFoundDocument(path, "No best-by-task page has that slug."))
   }
 
   const compareMatch = /^\/compare\/([^/]+)$/.exec(path)
   if (compareMatch) {
     const doc = compareDocument(decodeURIComponent(compareMatch[1]))
-    return doc ?? notFoundDocument(path, "That comparison is not published, or the pair is no longer comparable.")
+    return withLlmsDirective(
+      doc ?? notFoundDocument(path, "That comparison is not published, or the pair is no longer comparable.")
+    )
   }
 
-  return notFoundDocument(path)
+  return withLlmsDirective(notFoundDocument(path))
 }
