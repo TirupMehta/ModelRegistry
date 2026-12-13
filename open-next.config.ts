@@ -7,6 +7,11 @@ import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incre
 // Static Assets with no extra bindings to provision. If ISR-style
 // revalidation ever needs a writable cache, swap this for the R2
 // incremental cache and add the NEXT_INC_CACHE_R2_BUCKET binding.
+//
+// Cache interception stays OFF on purpose. It caches a response under the
+// request URL, and Cloudflare's cache key ignores `Vary`, so a page that
+// answers both HTML and Markdown by `Accept` could hand a cached HTML body to
+// an agent that asked for Markdown. Correct content beats a cheaper hit.
 export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
 })
