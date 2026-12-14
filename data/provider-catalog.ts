@@ -43,6 +43,7 @@ export const openRouterModelIds: Record<string, string> = {
   "nemotron-3-5-super-vl": "nvidia/nemotron-3.5-super-vl",
   "glimpse": "elorian/glimpse",
   "deepseek-v4-1-flash-1017": "deepseek/deepseek-v4.1-flash-1017",
+  "deepseek-v4-1-flash-1214": "deepseek/deepseek-v4.1-flash-1214",
   "minimax-m3-1-flash": "minimax/minimax-m3.1-flash",
   "minimax-m4": "minimax/minimax-m4",
   "mercury-3": "inception/mercury-3",

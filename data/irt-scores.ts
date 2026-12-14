@@ -25,7 +25,7 @@ export interface IrtMethod {
 export const IRT_METHOD: IrtMethod = {
   "version": "1.0.0",
   "name": "ModelRegistry IRT",
-  "asOf": "2026-12-12",
+  "asOf": "2026-12-14",
   "scale": {
     "mean": 50,
     "sd": 15
@@ -45,10 +45,10 @@ export const IRT_METHOD: IrtMethod = {
 }
 
 export const IRT_COUNTS = {
-  "observations": 338,
+  "observations": 340,
   "duplicatesRemoved": 0,
   "fittedObservations": 323,
-  "cohorts": 22,
+  "cohorts": 24,
   "keptCohorts": 11,
   "scoredModels": 39
 }
@@ -136,6 +136,15 @@ export const IRT_COHORTS: IrtCohort[] = [
     "ceilingShare": 0
   },
   {
+    "id": "sweBench@swe-sweep__none",
+    "benchmarkId": "sweBench@swe-sweep",
+    "domain": "coding",
+    "toolMode": "none",
+    "models": 1,
+    "status": "insufficient_overlap",
+    "ceilingShare": 0
+  },
+  {
     "id": "sweBench@verified__none",
     "benchmarkId": "sweBench@verified",
     "domain": "coding",
@@ -183,6 +192,15 @@ export const IRT_COHORTS: IrtCohort[] = [
   {
     "id": "terminalBench@terminal-bench-4.0-xhigh-effort__none",
     "benchmarkId": "terminalBench@terminal-bench-4.0-xhigh-effort",
+    "domain": "agentic",
+    "toolMode": "none",
+    "models": 1,
+    "status": "insufficient_overlap",
+    "ceilingShare": 0
+  },
+  {
+    "id": "terminalBench@terminal-bench-4.1__none",
+    "benchmarkId": "terminalBench@terminal-bench-4.1",
     "domain": "agentic",
     "toolMode": "none",
     "models": 1,

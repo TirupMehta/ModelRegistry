@@ -67,9 +67,9 @@ export const companies: Record<string, Company> = {
     website: "https://www.deepseek.com",
     headquarters: "Hangzhou, China",
     accentColor: "#4f46e5",
-    description: "Open-source frontier champion behind the DeepSeek-V4.1 family (552B Causal Encoder-Decoder MoE, native multimodal, MIT-licensed; current checkpoint V4.1-Flash-1017, Oct 17 2026) with DSpark speculative decoding and 1M context.",
-    latestFlagship: "DeepSeek V4.1 Flash",
-    latestReasoning: "DeepSeek V4.1 Flash (Thinking Mode)",
+    description: "Open-source frontier champion behind the DeepSeek-V4.1 family (Mixture-of-Experts, native multimodal, MIT-licensed; current checkpoint V4.1-Flash-1214, Dec 14 2026) with DSpark speculative decoding and 1M context.",
+    latestFlagship: "DeepSeek V4.1 Flash 1214",
+    latestReasoning: "DeepSeek V4.1 Flash 1214 (Thinking Mode)",
     openWeightsAdvocate: true,
   },
   meta: {

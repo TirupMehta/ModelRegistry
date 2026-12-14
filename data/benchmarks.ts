@@ -3435,6 +3435,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/raw/main/README.md"
   },
   {
+    "modelSlug": "deepseek-v4-1-flash-1214",
+    "benchmarkId": "sweBench@swe-sweep",
+    "label": "SWE-bench (SWE-sweep)",
+    "domain": "coding",
+    "rawScore": 13.1,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier2_provider",
+    "evaluatorName": "DeepSeek",
+    "evaluatedAt": "2026-12-14",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
     "modelSlug": "beam-1",
     "benchmarkId": "sweBench@verified",
     "label": "SWE-bench (Verified)",
@@ -3629,6 +3643,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Anthropic",
     "evaluatedAt": "2026-09-22",
     "sourceUrl": "https://www.anthropic.com/claude-opus-5-5"
+  },
+  {
+    "modelSlug": "deepseek-v4-1-flash-1214",
+    "benchmarkId": "terminalBench@terminal-bench-4.1",
+    "label": "Terminal-Bench (Terminal-Bench 4.1)",
+    "domain": "agentic",
+    "rawScore": 61.1,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier2_provider",
+    "evaluatorName": "DeepSeek",
+    "evaluatedAt": "2026-12-14",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
   },
   {
     "modelSlug": "gemini-4-carbon",

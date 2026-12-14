@@ -9,7 +9,7 @@
 
 **ModelRegistry** is a community-driven, machine-readable index tracking the state of foundational artificial intelligence. Rather than letting outdated models clutter developer workflows or burying flagship LLMs under niche audio drops, ModelRegistry maintains a clear dual-tier structure:
 
-1. **Primary Foundation Flagships**: The reigning general-purpose models developers actually use in production (e.g. Meta Muse Wonder, GPT-6.3 Astra, Anthropic Claude Fable 5.2, Google Gemini 4 Carbon, DeepSeek V4.1 Flash 1017).
+1. **Primary Foundation Flagships**: The reigning general-purpose models developers actually use in production (e.g. Meta Muse Wonder, GPT-6.3 Astra, Anthropic Claude Fable 5.2, Google Gemini 4 Carbon, DeepSeek V4.1 Flash 1214).
 2. **Latest Specialized Checkpoints**: Newly dropped breakthroughs (e.g. Nano Banana 3, Gemini 4 Live, Qwen4-35B-A3B, MAI Transcribe 2.5).
 
 Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
@@ -26,7 +26,7 @@ Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
 | [**OpenAI**](https://openai.com) | [GPT-6.3 Astra](https://modelregistry.tirup.in/models/gpt-6-3-astra) | - | 1M | Proprietary | $8 in / $40 out |
 | [**Google DeepMind**](https://deepmind.google) | [Gemini 4 Carbon](https://modelregistry.tirup.in/models/gemini-4-carbon) | [Nano Banana 3](https://modelregistry.tirup.in/models/nano-banana-3) | 1M | Proprietary | $4 in / $20 out |
 | [**xAI**](https://x.ai) | [Grok 4.7](https://modelregistry.tirup.in/models/grok-4-7) | [Grok Voice 3.0](https://modelregistry.tirup.in/models/grok-voice-3) | 500k | Proprietary | $2 in / $6 out |
-| [**DeepSeek**](https://www.deepseek.com) | [DeepSeek V4.1 Flash 1017](https://modelregistry.tirup.in/models/deepseek-v4-1-flash-1017) | - | 1M | Open (MIT) | $0.3 in / $1.2 out *(Open)* |
+| [**DeepSeek**](https://www.deepseek.com) | [DeepSeek V4.1 Flash 1214](https://modelregistry.tirup.in/models/deepseek-v4-1-flash-1214) | - | 1M | Open (MIT) | $0.3 in / $1.2 out *(Open)* |
 | [**Meta AI**](https://ai.meta.com) | [Muse Wonder](https://modelregistry.tirup.in/models/muse-wonder) | [Muse Ember 1.1](https://modelregistry.tirup.in/models/muse-ember-1-1) | 1M | Proprietary | $4 in / $20 out |
 | [**Alibaba Cloud (Qwen)**](https://qwenlm.github.io) | [Qwen4-Max](https://modelregistry.tirup.in/models/qwen4-max) | [Qwen4-35B-A3B](https://modelregistry.tirup.in/models/qwen4-35b-a3b) | 1M | Proprietary | $1.5 in / $4.5 out |
 | [**Mistral AI**](https://mistral.ai) | [Mistral Large 4](https://modelregistry.tirup.in/models/mistral-large-4) | [Voxtral Transcribe 3](https://modelregistry.tirup.in/models/voxtral-transcribe-3) | 1M | Open (Mistral Ecosystem Open Weight) | $0.7 in / $2.1 out *(Open)* |
