@@ -10,7 +10,7 @@ import { safeJsonLd } from "@/lib/utils"
 import { API_USE_PROMPT, buildContributePrompt } from "@/lib/agent-prompts"
 import PromptBlock from "@/components/prompt-block"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
-import { withShare } from "@/lib/share"
+import { ogImageUrl, withShare } from "@/lib/share"
 
 const SITE_URL = "https://modelregistry.tirup.in"
 
@@ -115,6 +115,7 @@ export default function DocsPage() {
     description:
       "Free unauthenticated REST API, RSS, llms.txt, CLI, badges and health endpoints for the open frontier AI model registry.",
     url: `${SITE_URL}/docs`,
+    image: ogImageUrl({ page: "/docs" }),
     author: {
       "@type": "Organization",
       name: "ModelRegistry Open Source Contributors",

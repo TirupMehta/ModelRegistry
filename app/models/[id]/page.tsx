@@ -9,7 +9,7 @@ import { resolveCompanyFallback } from "@/lib/model-fallback"
 import { modelSiblings, modelFolio } from "@/lib/registry"
 import { articleShareFields } from "@/lib/share"
 import { ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from "@/lib/entities"
-import { measuredProperties } from "@/lib/seo"
+import { isoDateTime, measuredProperties } from "@/lib/seo"
 import { buildAlternatives } from "@/lib/alternatives"
 import { safeJsonLd } from "@/lib/utils"
 import Header from "@/components/header"
@@ -108,8 +108,9 @@ export default async function ModelPage({ params }: Props) {
     "@id": `https://modelregistry.tirup.in/models/${model.id}#datasheet`,
     headline: `${model.name} - specs, context and benchmarks`,
     description: model.highlight,
-    datePublished: model.releaseDate,
-    dateModified: model.lastVerifiedAt,
+    image: `https://modelregistry.tirup.in/api/og?model=${model.id}`,
+    datePublished: isoDateTime(model.releaseDate),
+    dateModified: isoDateTime(model.lastVerifiedAt),
     author: { "@id": ORGANIZATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
     maintainer: { "@id": PERSON_ID },

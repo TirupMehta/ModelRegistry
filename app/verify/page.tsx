@@ -5,9 +5,9 @@ import Link from "next/link"
 import Header from "@/components/header"
 import CopyButton from "@/components/copy-button"
 import { SITE_URL } from "@/lib/site"
-import { breadcrumbList } from "@/lib/seo"
+import { breadcrumbList, isoDateTime } from "@/lib/seo"
 import { safeJsonLd } from "@/lib/utils"
-import { withShare } from "@/lib/share"
+import { ogImageUrl, withShare } from "@/lib/share"
 
 export const metadata: Metadata = withShare(
   {
@@ -111,9 +111,10 @@ export default function VerifyPage() {
     description:
       "How to check the published SHA-256 manifest and Ed25519 signature behind the ModelRegistry dataset, offline, without trusting the site.",
     url: `${SITE_URL}/verify`,
+    image: ogImageUrl({ page: "/verify" }),
     isPartOf: { "@id": `${SITE_URL}/#website` },
     inLanguage: "en",
-    ...(manifest ? { dateModified: manifest.revisedAt } : {}),
+    ...(manifest ? { dateModified: isoDateTime(manifest.revisedAt) } : {}),
   }
 
   return (

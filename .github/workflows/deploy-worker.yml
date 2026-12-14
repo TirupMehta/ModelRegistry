@@ -1,0 +1,70 @@
+name: Deploy worker
+
+# Production deploys run here, not on a Windows workstation: pnpm's isolated
+# linker creates junctions that OpenNext's bundling step cannot read on
+# Windows ("Cannot read directory ... Access is denied" from esbuild), while
+# the same bundle builds cleanly on Linux (see worker-build.yml).
+#
+# Required repository secrets (created by the account holder, never committed):
+#   CLOUDFLARE_API_TOKEN     Custom token: Account > Workers Scripts > Edit,
+#                            Account > Workers KV Storage > Edit.
+#   CLOUDFLARE_ACCOUNT_ID    From `wrangler whoami`.
+# Until they exist the deploy step fails auth while build/validate stay green;
+# add the secrets, then re-run this workflow manually.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "data/**"
+      - "open-next.config.ts"
+      - "wrangler.jsonc"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a deploy mid-upload.
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy to Cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm validate
+
+      - name: Build the Worker bundle
+        run: pnpm exec opennextjs-cloudflare build
+
+      - name: Assert the Worker entry and assets exist
+        run: |
+          test -f .open-next/worker.js
+          test -d .open-next/assets
+
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec opennextjs-cloudflare deploy

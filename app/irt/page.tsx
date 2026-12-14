@@ -4,9 +4,10 @@ import Header from "@/components/header"
 import { modelsData } from "@/data/models"
 import { IRT_COHORTS, IRT_COUNTS, IRT_METHOD, IRT_SCORES } from "@/data/irt-scores"
 import { datasetRevision } from "@/data/revision"
-import { SITE, breadcrumbList } from "@/lib/seo"
+import { SITE, breadcrumbList, isoDateTime } from "@/lib/seo"
 import { safeJsonLd } from "@/lib/utils"
-import { withShare } from "@/lib/share"
+import { DATASET_ID } from "@/lib/entities"
+import { ogImageUrl, withShare } from "@/lib/share"
 
 export const metadata: Metadata = withShare(
   {
@@ -73,10 +74,11 @@ export default function IrtPage() {
     description:
       "A regularized 2-parameter item response theory estimate of frontier model ability, fitted on observed benchmark results only, with 90% intervals and a frozen scale.",
     url: `${SITE}/irt`,
+    image: ogImageUrl({ page: "/irt" }),
     isPartOf: { "@id": `${SITE}/#website` },
-    about: { "@id": `${SITE}/api/v1/models` },
+    about: { "@id": DATASET_ID },
     inLanguage: "en",
-    dateModified: datasetRevision.revisedAt,
+    dateModified: isoDateTime(datasetRevision.revisedAt),
     isBasedOn: IRT_METHOD.independent,
   }
 

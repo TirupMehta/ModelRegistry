@@ -2,7 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Header from "@/components/header"
 import { safeJsonLd } from "@/lib/utils"
-import { withShare } from "@/lib/share"
+import { DATASET_ID, ORGANIZATION_ID, PERSON_ID } from "@/lib/entities"
+import { isoDateTime } from "@/lib/seo"
+import { ogImageUrl, withShare } from "@/lib/share"
 
 export const metadata: Metadata = withShare({
   title: "Methodology - How ModelRegistry verifies models",
@@ -33,12 +35,11 @@ export default function MethodologyPage() {
     "@type": "WebPage",
     name: "ModelRegistry methodology",
     url: "https://modelregistry.tirup.in/methodology",
-    dateModified: "2026-11-03",
-    about: {
-      "@type": "Dataset",
-      name: "Frontier AI Models Specification Registry",
-      url: "https://modelregistry.tirup.in/api/v1/models",
-    },
+    image: ogImageUrl({ page: "/methodology" }),
+    dateModified: isoDateTime("2026-11-03"),
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    about: { "@id": DATASET_ID },
   }
   const jsonLdBreadcrumb = {
     "@context": "https://schema.org",

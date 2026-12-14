@@ -113,7 +113,7 @@ export default async function CompanyPage({ params }: Props) {
     name: lab.name,
     url: lab.website,
     description: lab.description,
-    location: lab.headquarters,
+    location: { "@type": "Place", name: lab.headquarters },
   }
 
   const jsonLdFAQ = {

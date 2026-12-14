@@ -98,7 +98,7 @@ for (const p of ["methodology", "editorial-policy", "changelog", "flagships", "p
   check(`sitemap covers /${p}`, sitemap.includes(`/${p}`))
 }
 check("model JSON-LD uses TechArticle", read("app/models/[id]/page.tsx").includes('"@type": "TechArticle"'))
-check("model JSON-LD carries dateModified", read("app/models/[id]/page.tsx").includes("dateModified: model.lastVerifiedAt"))
+check("model JSON-LD carries dateModified", read("app/models/[id]/page.tsx").includes("dateModified: isoDateTime(model.lastVerifiedAt)"))
 check("model JSON-LD carries citations", read("app/models/[id]/page.tsx").includes("citation: model.sources"))
 check("no invisible FAQPage schema in layout", !read("app/layout.tsx").includes('"@type": "FAQPage"'))
 check(

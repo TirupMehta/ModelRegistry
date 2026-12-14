@@ -4,7 +4,7 @@ import Header from "@/components/header"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { safeJsonLd } from "@/lib/utils"
-import { SITE, breadcrumbList, faqPage } from "@/lib/seo"
+import { SITE, breadcrumbList, faqPage, isoDateTime, itemList } from "@/lib/seo"
 import {
   LEADERBOARD_VERSION,
   MIN_COHORT_SIZE,
@@ -25,7 +25,7 @@ import {
 import { splitLineup } from "@/lib/currency"
 import RankingsSwitcher from "@/components/rankings-switcher"
 import { ArrowLeft, ChevronDown } from "lucide-react"
-import { withShare } from "@/lib/share"
+import { ogImageUrl, withShare } from "@/lib/share"
 
 export const metadata: Metadata = withShare({
   title: "AI model benchmark comparison and scores",
@@ -145,7 +145,9 @@ export default function ScorePage() {
     description:
       "Cross-test score on a fixed reference scale, with a 95% band and the disagreement between tests published alongside it.",
     url: `${SITE}/score`,
-    dateModified: datasetRevision.revisedAt,
+    image: ogImageUrl({ page: "/score" }),
+    datePublished: isoDateTime(datasetRevision.revisedAt),
+    dateModified: isoDateTime(datasetRevision.revisedAt),
     author: { "@id": `${SITE}/#organization` },
     publisher: { "@id": `${SITE}/#organization` },
     isPartOf: { "@id": `${SITE}/#website` },
@@ -165,19 +167,12 @@ export default function ScorePage() {
     ],
   }
 
-  const jsonLdList = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
+  const jsonLdList = itemList({
     name: "AI model cross-test standing",
-    url: `${SITE}/score`,
-    numberOfItems: standing.rows.length,
-    itemListOrder: "https://schema.org/ItemListUnordered",
-    itemListElement: standing.rows.map((row) => ({
-      "@type": "ListItem",
-      name: `${row.model.name}: standing ${row.standing.toFixed(1)}, ${row.cohorts} tests, spread ${row.spread.toFixed(0)} points`,
-      url: `${SITE}/models/${row.model.id}`,
-    })),
-  }
+    path: "/score",
+    models: standing.rows.map((row) => row.model),
+    order: "https://schema.org/ItemListUnordered",
+  })
 
   return (
     <main id="content" tabIndex={-1} className="relative min-h-screen focus:outline-none">

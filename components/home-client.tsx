@@ -229,7 +229,9 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
     <>
       <noscript>
         <article style={{ maxWidth: "48rem", margin: "0 auto", padding: "2rem 1.5rem", fontFamily: "var(--font-sans), system-ui, sans-serif", lineHeight: 1.6, color: "var(--fg)" }}>
-          <h1>ModelRegistry: AI model comparison, pricing, context and benchmarks</h1>
+          <p style={{ fontSize: "1.5rem", fontWeight: 700, lineHeight: 1.3, margin: "0 0 1rem" }}>
+            <strong>ModelRegistry: AI model comparison, pricing, context and benchmarks</strong>
+          </p>
           <p>
             Official open machine-readable registry of premier frontier artificial intelligence models across {labNames}.
           </p>

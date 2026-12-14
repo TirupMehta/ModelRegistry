@@ -5,10 +5,12 @@ import { CORE_KEYWORDS, ORGANIZATION_ID, PERSON_ID } from "@/lib/entities"
 import { SITE_URL } from "@/lib/site"
 import { safeJsonLd } from "@/lib/utils"
 import { REPO_URL, fetchRepoSnapshot, type RepoSnapshot } from "@/lib/github"
-import { withShare } from "@/lib/share"
+import { datasetRevision } from "@/data/revision"
+import { isoDateTime } from "@/lib/seo"
+import { ogImageUrl, withShare } from "@/lib/share"
 
 export const metadata: Metadata = withShare({
-  title: "Open source - how ModelRegistry is built and how to contribute",
+  title: "Open source: how to contribute",
   description:
     "ModelRegistry is MIT licensed and developed in public: the dataset records, site source, CLI, and agent skills live in one repository. Latest pushes, community contributors, merged pull requests, and every way to contribute.",
   keywords: CORE_KEYWORDS,
@@ -160,6 +162,10 @@ export default async function OpenSourcePage() {
     description:
       "How the ModelRegistry registry, dataset, CLI, and agent skills are developed in public under an MIT license, with the latest pushes from the repository.",
     isPartOf: { "@id": `${SITE_URL}/#website` },
+    image: ogImageUrl({ page: "/open-source" }),
+    dateModified: isoDateTime(datasetRevision.revisedAt),
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORGANIZATION_ID },
     about: { "@id": ORGANIZATION_ID },
     mainEntity: { "@id": PERSON_ID },
     citation: REPO_URL,

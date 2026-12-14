@@ -8,10 +8,10 @@ import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "./site"
  * tirup.in and blogs.tirup.in already publish. Three domains, one person, no
  * competing entities for an indexer to merge on its own.
  */
-export const PERSON_ID = "https://tirup.in/about"
+export const PERSON_ID = "https://tirup.in/about#person"
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
-export const DATASET_ID = `${SITE_URL}/api/v1/models`
+export const DATASET_ID = `${SITE_URL}/#dataset`
 
 export const AUTHOR_NAME = "Tirup Mehta"
 export const AUTHOR_URL = "https://tirup.in"
@@ -64,6 +64,9 @@ export const organizationNode = {
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/icon.svg`,
+    // app/icon.svg declares width/height/viewBox 32x32.
+    width: 32,
+    height: 32,
   },
   description:
     "Open, source-linked registry of frontier AI model specifications: context windows, parameters, pricing, release dates, and lab-published benchmarks.",

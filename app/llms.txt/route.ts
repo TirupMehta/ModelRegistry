@@ -106,7 +106,7 @@ ModelRegistry is built and maintained by Tirup Mehta (also written TirupMehta), 
 
 - ${link("Portfolio", "https://tirup.in")}
 - ${link("Writing", "https://blogs.tirup.in")}
-- ${link("Person entity", "https://tirup.in/about")}
+- ${link("Person entity", "https://tirup.in/about#person")}
 - ${link("Source and issues", REPO)}
 
 ## Trust, scope and limits

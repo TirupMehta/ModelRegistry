@@ -9,6 +9,7 @@ import { INDEPENDENT_EVALUATOR } from "@/lib/independent"
 import { ArrowLeft } from "lucide-react"
 import { Disclosure, PageHeader } from "@/components/ui"
 import { withShare } from "@/lib/share"
+import { PERSON_ID } from "@/lib/entities"
 
 const story = labClaimStory()
 const EMPTY = story.total === 0
@@ -50,7 +51,7 @@ export default function LabClaimsPage() {
     datePublished: `${datasetRevision.revisedAt}T00:00:00Z`,
     dateModified: `${datasetRevision.revisedAt}T00:00:00Z`,
     inLanguage: "en",
-    author: { "@id": `${SITE}/#person` },
+    author: { "@id": PERSON_ID },
     publisher: { "@id": `${SITE}/#organization` },
     mainEntityOfPage: url,
     isPartOf: { "@id": `${SITE}/#website` },

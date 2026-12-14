@@ -9,6 +9,7 @@ import { INDEPENDENT_EVALUATOR } from "@/lib/independent"
 import { ArrowLeft } from "lucide-react"
 import { Disclosure, PageHeader } from "@/components/ui"
 import { withShare } from "@/lib/share"
+import { PERSON_ID } from "@/lib/entities"
 
 const story = costStory()
 const usd = (n: number) => `$${n.toFixed(2)}`
@@ -49,7 +50,7 @@ export default function CostPage() {
     datePublished: `${datasetRevision.revisedAt}T00:00:00Z`,
     dateModified: `${datasetRevision.revisedAt}T00:00:00Z`,
     inLanguage: "en",
-    author: { "@id": `${SITE}/#person` },
+    author: { "@id": PERSON_ID },
     publisher: { "@id": `${SITE}/#organization` },
     mainEntityOfPage: url,
     isPartOf: { "@id": `${SITE}/#website` },

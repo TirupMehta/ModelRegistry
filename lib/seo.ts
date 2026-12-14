@@ -27,6 +27,11 @@ export function abs(path: string): string {
   return `${SITE}${path.startsWith("/") ? path : `/${path}`}`
 }
 
+/** Date-only values ("2026-11-09") become full ISO datetimes; datetimes pass through unchanged. */
+export function isoDateTime(value: string): string {
+  return value.includes("T") ? value : `${value}T00:00:00Z`
+}
+
 /* ------------------------------------------------------------------ */
 /* Generic builders                                                    */
 /* ------------------------------------------------------------------ */
@@ -69,7 +74,7 @@ export function itemList({
       "@type": "ListItem",
       position: index + 1,
       name: `${model.name} (${model.companyName})`,
-      url: abs(`/models/${model.id}`),
+      item: abs(`/models/${model.id}`),
     })),
   }
 }
