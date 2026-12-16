@@ -25,7 +25,7 @@ export interface IrtMethod {
 export const IRT_METHOD: IrtMethod = {
   "version": "1.0.0",
   "name": "ModelRegistry IRT",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-16",
   "scale": {
     "mean": 50,
     "sd": 15
