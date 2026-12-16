@@ -1081,18 +1081,24 @@ entries of ${modelsData.reduce((n, m) => n + m.changeLog.length, 0)}.`,
     listDocument(
       "/flagships",
       "Current flagship by laboratory",
-      "Exactly one primary general-purpose model per laboratory, as recorded in the registry.",
-      ["Laboratory", "Flagship", "Released", "Context", "Pricing"],
+      "Exactly one primary general-purpose model per laboratory, as recorded in the registry, with the laboratory's newest release linked beside it when a different model shipped more recently.",
+      ["Laboratory", "Flagship", "Released", "Context", "Pricing", "Latest release"],
       modelsData
         .filter((m) => m.isCompanyFlagship)
         .sort((a, b) => Object.keys(companies).indexOf(a.companyId) - Object.keys(companies).indexOf(b.companyId))
-        .map((m) => [
-          m.companyName,
-          `[${m.name}](${SITE_URL}/models/${m.id})`,
-          m.releaseDate,
-          m.contextWindowTokens > 0 ? m.contextWindow : "n/a",
-          pricingLabel(m),
-        ])
+        .map((m) => {
+          const latest = modelsData
+            .filter((candidate) => candidate.companyId === m.companyId && candidate.isLatestCheckpoint && candidate.id !== m.id)
+            .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))[0]
+          return [
+            m.companyName,
+            `[${m.name}](${SITE_URL}/models/${m.id})`,
+            m.releaseDate,
+            m.contextWindowTokens > 0 ? m.contextWindow : "n/a",
+            pricingLabel(m),
+            latest ? `[${latest.name}](${SITE_URL}/models/${latest.id}) (${latest.releaseDate})` : "-",
+          ]
+        })
     ),
   "/pricing": () =>
     listDocument(

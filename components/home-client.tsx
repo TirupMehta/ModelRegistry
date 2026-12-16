@@ -149,16 +149,22 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
   // New Drops is a purely datewise feed: released in the last
   // NEW_DROPS_WINDOW_DAYS, newest releaseDate first.
   const filteredModels = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    const searching = q !== ""
     const filtered = models.filter((model) => {
-      // Flagships tab is the LLM-frontier landing strip: company flagships
-      // except pure video generators (they live under the Visual tab).
-      if (activeTab === "flagships" && (!model.isCompanyFlagship || model.category === "video")) return false
-      if (activeTab === "latest-drops" && !isNewDrop(model.releaseDate)) return false
-      if (activeTab === "open-weights" && !model.openWeights) return false
-      if (activeTab === "visual" && model.category !== "image" && model.category !== "video") return false
+      // A search is global: it must find a non-flagship release such as a
+      // latest checkpoint even when the visitor has not switched off the
+      // default Flagships tab. Tabs only scope the list when nothing is typed.
+      if (!searching) {
+        // Flagships tab is the LLM-frontier landing strip: company flagships
+        // except pure video generators (they live under the Visual tab).
+        if (activeTab === "flagships" && (!model.isCompanyFlagship || model.category === "video")) return false
+        if (activeTab === "latest-drops" && !isNewDrop(model.releaseDate)) return false
+        if (activeTab === "open-weights" && !model.openWeights) return false
+        if (activeTab === "visual" && model.category !== "image" && model.category !== "video") return false
+      }
 
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase()
+      if (searching) {
         const matchName = model.name.toLowerCase().includes(q)
         const matchCompany = model.companyName.toLowerCase().includes(q)
         const matchHighlight = model.highlight.toLowerCase().includes(q)
@@ -423,20 +429,23 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
               return (
                 // Rows past the limit stay in the page (so find-in-page and crawlers still see them) but are not shown.
                 <TextWithBlur key={model.id} className={collapsed && index >= COLLAPSED_COUNT ? "hidden" : ""}>
-                  <button
-                    type="button"
-                    onClick={() => openModel(model)}
-                    aria-label={`View details for ${model.name}`}
+                  <div
                     className={[
-                      "group block w-full cursor-pointer text-left transition-colors duration-150 active:scale-[0.985] sm:active:scale-100",
+                      "w-full transition-colors duration-150",
                       // Mobile: true card
-                      "rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--surface-raised)] p-4 shadow-sm active:border-accent/50",
+                      "rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--surface-raised)] p-4 shadow-sm",
                       // Desktop ledger row only where there is room for the
                       // summary and the specs side by side.
-                      "lg:rounded-xl lg:border-0 lg:shadow-none lg:bg-transparent lg:dark:bg-transparent lg:p-0 lg:mx-0 lg:px-3 lg:py-4 lg:active:border-transparent",
+                      "lg:rounded-xl lg:border-0 lg:shadow-none lg:bg-transparent lg:dark:bg-transparent lg:p-0 lg:mx-0 lg:px-3 lg:py-4",
                       "lg:hover:bg-[var(--tile)] lg:hover:shadow-sm",
                     ].join(" ")}
                   >
+                    <button
+                      type="button"
+                      onClick={() => openModel(model)}
+                      aria-label={`View details for ${model.name}`}
+                      className="group block w-full cursor-pointer text-left active:scale-[0.985] sm:active:scale-100"
+                    >
                     {/* Card layout below the wide ledger breakpoint */}
                     <div className="lg:hidden">
                       {/* Lab + date */}
@@ -493,18 +502,6 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                           </p>
                         </div>
                       </div>
-
-                      {specializedDrop && activeTab === "flagships" && (
-                        <div className="mt-2.5 text-small font-sans text-fg-muted">
-                          <span className="block truncate" title={`${specializedDrop.name} (${specializedDrop.categoryLabel})`}>
-                            Checkpoint:{" "}
-                            <span className="text-fg underline underline-offset-2 font-normal">
-                              {specializedDrop.name}
-                            </span>{" "}
-                            ({specializedDrop.categoryLabel})
-                          </span>
-                        </div>
-                      )}
                     </div>
 
                     {/* Desktop ledger row (lg and up): name and facts on one line, summary below. */}
@@ -531,13 +528,22 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                         <span aria-hidden="true"> · </span>
                         {summarize(model.highlight)}
                       </p>
-                      {specializedDrop && activeTab === "flagships" && (
-                        <p className="mt-1 truncate text-small text-fg-muted">
-                          Also from this lab: <span className="text-fg">{specializedDrop.name}</span> ({specializedDrop.categoryLabel})
-                        </p>
-                      )}
                     </div>
-                  </button>
+                    </button>
+                    {specializedDrop && activeTab === "flagships" && (
+                      <p className="mt-2.5 truncate text-small font-sans text-fg-muted lg:mt-1">
+                        Latest release:{" "}
+                        <Link
+                          href={`/models/${specializedDrop.id}`}
+                          title={`${specializedDrop.name} (${specializedDrop.categoryLabel})`}
+                          className="font-medium text-fg underline underline-offset-2 hover:text-accent-ink"
+                        >
+                          {specializedDrop.name}
+                        </Link>{" "}
+                        ({specializedDrop.categoryLabel})
+                      </p>
+                    )}
+                  </div>
                 </TextWithBlur>
               )
             })

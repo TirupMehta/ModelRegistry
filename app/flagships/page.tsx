@@ -37,7 +37,8 @@ export default function FlagshipsPage() {
           <time dateTime={datasetRevision.revisedAt} className="tabular-nums">{datasetRevision.revisedAt}</time>
         </p>
         <p className="text-body text-fg leading-6 sm:leading-7 mb-8 max-w-3xl">
-          One row per lab: its primary general-purpose model. “Flagship” never means “best” -
+          One row per lab: its primary general-purpose model, with the lab&apos;s newest release
+          linked beneath it when a different model shipped more recently. “Flagship” never means “best” -
           it means the lab&apos;s main model. Every label requires fresh, live evidence (see{" "}
           <Link href="/methodology" className="text-accent-ink hover:underline underline-offset-2">methodology</Link>).
           Chronological view: <Link href="/timeline" className="text-accent-ink hover:underline underline-offset-2">release timeline</Link>.
