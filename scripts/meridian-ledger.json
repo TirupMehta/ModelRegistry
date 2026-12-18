@@ -132,6 +132,16 @@
       "tests": 9,
       "inputs": "9f98358995bb"
     },
+    "mistral-5-flash": {
+      "score": 537,
+      "tests": 9,
+      "inputs": "d6052ddf501c"
+    },
+    "mistral-5-nano": {
+      "score": 508,
+      "tests": 9,
+      "inputs": "389d768392d1"
+    },
     "mistral-large-4": {
       "score": 427,
       "tests": 10,

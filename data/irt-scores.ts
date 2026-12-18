@@ -25,7 +25,7 @@ export interface IrtMethod {
 export const IRT_METHOD: IrtMethod = {
   "version": "1.0.0",
   "name": "ModelRegistry IRT",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-18",
   "scale": {
     "mean": 50,
     "sd": 15
@@ -45,12 +45,12 @@ export const IRT_METHOD: IrtMethod = {
 }
 
 export const IRT_COUNTS = {
-  "observations": 340,
+  "observations": 356,
   "duplicatesRemoved": 0,
-  "fittedObservations": 323,
+  "fittedObservations": 339,
   "cohorts": 24,
   "keptCohorts": 11,
-  "scoredModels": 39
+  "scoredModels": 41
 }
 
 export const IRT_COHORTS: IrtCohort[] = [
@@ -59,7 +59,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "automationBench",
     "domain": "agentic",
     "toolMode": "none",
-    "models": 39,
+    "models": 41,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -68,7 +68,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "critPt",
     "domain": "reasoning",
     "toolMode": "tools",
-    "models": 38,
+    "models": 40,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -77,7 +77,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "frontierCode",
     "domain": "coding",
     "toolMode": "none",
-    "models": 38,
+    "models": 40,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -86,7 +86,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "gdpPdf",
     "domain": "knowledge",
     "toolMode": "none",
-    "models": 39,
+    "models": 41,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -104,7 +104,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "hleDiamond",
     "domain": "reasoning",
     "toolMode": "none",
-    "models": 39,
+    "models": 41,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -113,7 +113,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "omniscience",
     "domain": "knowledge",
     "toolMode": "none",
-    "models": 39,
+    "models": 41,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -257,7 +257,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "terminalBench41",
     "domain": "agentic",
     "toolMode": "none",
-    "models": 37,
+    "models": 39,
     "status": "kept",
     "ceilingShare": 0
   },
@@ -266,7 +266,7 @@ export const IRT_COHORTS: IrtCohort[] = [
     "benchmarkId": "terminalBenchScience",
     "domain": "agentic",
     "toolMode": "none",
-    "models": 38,
+    "models": 40,
     "status": "kept",
     "ceilingShare": 0
   }
@@ -277,7 +277,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "slug": "claude-fable-5-2",
     "theta": 0.6079,
     "index": 59.1,
-    "se": 0.576,
+    "se": 0.5754,
     "ci90": [
       44.9,
       73.3
@@ -297,11 +297,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gpt-6-3-astra",
-    "theta": 0.5666,
+    "theta": 0.5691,
     "index": 58.5,
-    "se": 0.5744,
+    "se": 0.5739,
     "ci90": [
-      44.3,
+      44.4,
       72.7
     ],
     "observations": 8,
@@ -319,12 +319,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gpt-6-2-astra",
-    "theta": 0.5459,
+    "theta": 0.5484,
     "index": 58.2,
-    "se": 0.5737,
+    "se": 0.5732,
     "ci90": [
-      44,
-      72.3
+      44.1,
+      72.4
     ],
     "observations": 8,
     "domains": [
@@ -343,7 +343,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "slug": "gemini-4-carbon",
     "theta": 0.4929,
     "index": 57.4,
-    "se": 0.5722,
+    "se": 0.5717,
     "ci90": [
       43.3,
       71.5
@@ -363,12 +363,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gemini-4-neon",
-    "theta": 0.4822,
-    "index": 57.2,
-    "se": 0.572,
+    "theta": 0.4849,
+    "index": 57.3,
+    "se": 0.5715,
     "ci90": [
-      43.1,
-      71.3
+      43.2,
+      71.4
     ],
     "observations": 8,
     "domains": [
@@ -385,9 +385,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "claude-opus-5-5",
-    "theta": 0.4385,
+    "theta": 0.4411,
     "index": 56.6,
-    "se": 0.5711,
+    "se": 0.5707,
     "ci90": [
       42.5,
       70.7
@@ -407,9 +407,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gpt-6-astra",
-    "theta": 0.4251,
+    "theta": 0.4277,
     "index": 56.4,
-    "se": 0.5846,
+    "se": 0.5841,
     "ci90": [
       42,
       70.8
@@ -429,12 +429,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gpt-6-2-sol",
-    "theta": 0.4112,
+    "theta": 0.4137,
     "index": 56.2,
-    "se": 0.5707,
+    "se": 0.5703,
     "ci90": [
       42.1,
-      70.2
+      70.3
     ],
     "observations": 8,
     "domains": [
@@ -451,12 +451,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gpt-6-1-sol",
-    "theta": 0.375,
-    "index": 55.6,
-    "se": 0.5841,
+    "theta": 0.3776,
+    "index": 55.7,
+    "se": 0.5836,
     "ci90": [
-      41.2,
-      70
+      41.3,
+      70.1
     ],
     "observations": 7,
     "domains": [
@@ -473,12 +473,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gemini-4-hydrogen",
-    "theta": 0.3575,
+    "theta": 0.36,
     "index": 55.4,
-    "se": 0.5703,
+    "se": 0.5698,
     "ci90": [
       41.3,
-      69.4
+      69.5
     ],
     "observations": 8,
     "domains": [
@@ -495,11 +495,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "claude-sonnet-5-5",
-    "theta": 0.3202,
+    "theta": 0.3226,
     "index": 54.8,
-    "se": 0.5544,
+    "se": 0.554,
     "ci90": [
-      41.1,
+      41.2,
       68.5
     ],
     "observations": 9,
@@ -517,12 +517,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gpt-6-1-terra",
-    "theta": 0.2841,
+    "theta": 0.2865,
     "index": 54.3,
-    "se": 0.5704,
+    "se": 0.5699,
     "ci90": [
       40.2,
-      68.3
+      68.4
     ],
     "observations": 8,
     "domains": [
@@ -539,9 +539,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gemini-4-argon",
-    "theta": 0.2621,
-    "index": 53.9,
-    "se": 0.5585,
+    "theta": 0.2649,
+    "index": 54,
+    "se": 0.5581,
     "ci90": [
       40.2,
       67.7
@@ -563,7 +563,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "slug": "kimi-k3-1-pro",
     "theta": 0.1314,
     "index": 52,
-    "se": 0.5731,
+    "se": 0.5728,
     "ci90": [
       37.8,
       66.1
@@ -583,9 +583,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "minimax-m4",
-    "theta": 0.1274,
+    "theta": 0.1299,
     "index": 51.9,
-    "se": 0.5732,
+    "se": 0.5728,
     "ci90": [
       37.8,
       66.1
@@ -605,11 +605,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "muse-wonder",
-    "theta": 0.0867,
+    "theta": 0.0891,
     "index": 51.3,
-    "se": 0.5745,
+    "se": 0.5742,
     "ci90": [
-      37.1,
+      37.2,
       65.5
     ],
     "observations": 8,
@@ -627,12 +627,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "qwen4-max",
-    "theta": 0.0635,
+    "theta": 0.0662,
     "index": 51,
-    "se": 0.5754,
+    "se": 0.575,
     "ci90": [
       36.8,
-      65.1
+      65.2
     ],
     "observations": 8,
     "domains": [
@@ -649,12 +649,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "glm-5-4",
-    "theta": 0.0207,
+    "theta": 0.0233,
     "index": 50.3,
-    "se": 0.5771,
+    "se": 0.5768,
     "ci90": [
       36.1,
-      64.5
+      64.6
     ],
     "observations": 8,
     "domains": [
@@ -670,12 +670,34 @@ export const IRT_SCORES: IrtModelScore[] = [
     "savingsVsTop": 0.866
   },
   {
-    "slug": "muse-ember-1-1",
-    "theta": -0.0136,
-    "index": 49.8,
-    "se": 0.5788,
+    "slug": "mistral-5-flash",
+    "theta": 0.0074,
+    "index": 50.1,
+    "se": 0.5776,
     "ci90": [
-      35.5,
+      35.9,
+      64.4
+    ],
+    "observations": 8,
+    "domains": [
+      "agentic",
+      "coding",
+      "knowledge",
+      "reasoning"
+    ],
+    "confidenceStatus": "Supported",
+    "providerOnly": false,
+    "blendedCostUsd": 0.3075,
+    "isParetoOptimal": true,
+    "savingsVsTop": 0.981
+  },
+  {
+    "slug": "muse-ember-1-1",
+    "theta": -0.0113,
+    "index": 49.8,
+    "se": 0.5785,
+    "ci90": [
+      35.6,
       64.1
     ],
     "observations": 8,
@@ -695,10 +717,10 @@ export const IRT_SCORES: IrtModelScore[] = [
     "slug": "tencent-hy4",
     "theta": -0.1109,
     "index": 48.3,
-    "se": 0.5842,
+    "se": 0.5841,
     "ci90": [
       33.9,
-      62.8
+      62.7
     ],
     "observations": 8,
     "domains": [
@@ -715,11 +737,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "gemini-3-8-flash",
-    "theta": -0.1167,
-    "index": 48.2,
-    "se": 0.5846,
+    "theta": -0.1139,
+    "index": 48.3,
+    "se": 0.5843,
     "ci90": [
-      33.8,
+      33.9,
       62.7
     ],
     "observations": 8,
@@ -737,12 +759,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "amazon-ergo-1-0",
-    "theta": -0.1177,
-    "index": 48.2,
-    "se": 0.5675,
+    "theta": -0.1154,
+    "index": 48.3,
+    "se": 0.5673,
     "ci90": [
-      34.2,
-      62.2
+      34.3,
+      62.3
     ],
     "observations": 9,
     "domains": [
@@ -759,11 +781,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "muse-ember",
-    "theta": -0.1288,
+    "theta": -0.1264,
     "index": 48.1,
-    "se": 0.5853,
+    "se": 0.5851,
     "ci90": [
-      33.6,
+      33.7,
       62.5
     ],
     "observations": 8,
@@ -780,13 +802,35 @@ export const IRT_SCORES: IrtModelScore[] = [
     "savingsVsTop": 0.988
   },
   {
-    "slug": "claude-haiku-5-5",
-    "theta": -0.1473,
-    "index": 47.8,
-    "se": 0.5693,
+    "slug": "mistral-5-nano",
+    "theta": -0.1372,
+    "index": 47.9,
+    "se": 0.5859,
     "ci90": [
-      33.7,
-      61.8
+      33.5,
+      62.4
+    ],
+    "observations": 8,
+    "domains": [
+      "agentic",
+      "coding",
+      "knowledge",
+      "reasoning"
+    ],
+    "confidenceStatus": "Supported",
+    "providerOnly": false,
+    "blendedCostUsd": 0.1538,
+    "isParetoOptimal": false,
+    "savingsVsTop": 0.99
+  },
+  {
+    "slug": "claude-haiku-5-5",
+    "theta": -0.1447,
+    "index": 47.8,
+    "se": 0.5691,
+    "ci90": [
+      33.8,
+      61.9
     ],
     "observations": 9,
     "domains": [
@@ -803,12 +847,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "grok-4-7",
-    "theta": -0.1719,
-    "index": 47.4,
-    "se": 0.5722,
+    "theta": -0.1695,
+    "index": 47.5,
+    "se": 0.572,
     "ci90": [
       33.3,
-      61.5
+      61.6
     ],
     "observations": 9,
     "domains": [
@@ -825,9 +869,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "minimax-m3-1-flash",
-    "theta": -0.2208,
+    "theta": -0.2182,
     "index": 46.7,
-    "se": 0.5752,
+    "se": 0.5751,
     "ci90": [
       32.5,
       60.9
@@ -847,11 +891,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "deepseek-v4-1-flash-1017",
-    "theta": -0.2297,
+    "theta": -0.2272,
     "index": 46.6,
-    "se": 0.5596,
+    "se": 0.5595,
     "ci90": [
-      32.7,
+      32.8,
       60.4
     ],
     "observations": 10,
@@ -869,12 +913,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "qwen-3-8-2-4t-a95b",
-    "theta": -0.2609,
+    "theta": -0.258,
     "index": 46.1,
-    "se": 0.6788,
+    "se": 0.6785,
     "ci90": [
-      29.3,
-      62.8
+      29.4,
+      62.9
     ],
     "observations": 5,
     "domains": [
@@ -890,9 +934,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "glm-5-3",
-    "theta": -0.2807,
+    "theta": -0.2783,
     "index": 45.8,
-    "se": 0.5966,
+    "se": 0.5965,
     "ci90": [
       31.1,
       60.5
@@ -912,9 +956,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "mimo-v2-6-pro",
-    "theta": -0.2812,
+    "theta": -0.2789,
     "index": 45.8,
-    "se": 0.5793,
+    "se": 0.5792,
     "ci90": [
       31.5,
       60.1
@@ -934,9 +978,9 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "muse-spark-open",
-    "theta": -0.2825,
+    "theta": -0.2796,
     "index": 45.8,
-    "se": 0.5798,
+    "se": 0.5797,
     "ci90": [
       31.5,
       60.1
@@ -956,12 +1000,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "glm-5-3-flash",
-    "theta": -0.35,
+    "theta": -0.3475,
     "index": 44.8,
-    "se": 0.6027,
+    "se": 0.6026,
     "ci90": [
       29.9,
-      59.6
+      59.7
     ],
     "observations": 8,
     "domains": [
@@ -978,12 +1022,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "mistral-large-4",
-    "theta": -0.3817,
+    "theta": -0.3792,
     "index": 44.3,
     "se": 0.5703,
     "ci90": [
       30.2,
-      58.3
+      58.4
     ],
     "observations": 10,
     "domains": [
@@ -1000,7 +1044,7 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "mimo-v2-6-flash",
-    "theta": -0.3945,
+    "theta": -0.3921,
     "index": 44.1,
     "se": 0.588,
     "ci90": [
@@ -1022,7 +1066,7 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "deepseek-v4-pro-0813",
-    "theta": -0.4146,
+    "theta": -0.4118,
     "index": 43.8,
     "se": 0.6088,
     "ci90": [
@@ -1044,12 +1088,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "beam-1",
-    "theta": -0.4453,
-    "index": 43.3,
+    "theta": -0.4427,
+    "index": 43.4,
     "se": 0.5927,
     "ci90": [
       28.7,
-      57.9
+      58
     ],
     "observations": 9,
     "domains": [
@@ -1066,12 +1110,12 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "qwen4-35b-a3b",
-    "theta": -0.4767,
-    "index": 42.8,
+    "theta": -0.4744,
+    "index": 42.9,
     "se": 0.6151,
     "ci90": [
       27.7,
-      58
+      58.1
     ],
     "observations": 8,
     "domains": [
@@ -1088,11 +1132,11 @@ export const IRT_SCORES: IrtModelScore[] = [
   },
   {
     "slug": "nemotron-3-5-super-vl",
-    "theta": -0.6631,
+    "theta": -0.6604,
     "index": 40.1,
     "se": 0.6137,
     "ci90": [
-      24.9,
+      25,
       55.2
     ],
     "observations": 9,
@@ -1112,7 +1156,7 @@ export const IRT_SCORES: IrtModelScore[] = [
     "slug": "nemotron-3-ultra",
     "theta": -0.6982,
     "index": 39.5,
-    "se": 0.6404,
+    "se": 0.6409,
     "ci90": [
       23.7,
       55.3

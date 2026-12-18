@@ -24,6 +24,8 @@ export const openRouterModelIds: Record<string, string> = {
   "qwen-3-8-omni-flash": "qwen/qwen3.8-omni-flash",
   "mistral-medium-3-5": "mistralai/mistral-medium-3-5",
   "mistral-large-4": "mistralai/mistral-large-4-0",
+  "mistral-5-flash": "mistralai/mistral-5-flash",
+  "mistral-5-nano": "mistralai/mistral-5-nano",
   "tencent-hy3": "tencent/hy3",
   "tencent-hy4-preview": "tencent/hy4-preview",
   "minimax-m3": "minimax/minimax-m3",

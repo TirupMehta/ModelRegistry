@@ -439,6 +439,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "automationBench",
+    "label": "AutomationBench",
+    "domain": "agentic",
+    "rawScore": 71.4,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "automationBench",
+    "label": "AutomationBench",
+    "domain": "agentic",
+    "rawScore": 70.2,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
     "modelSlug": "mistral-large-4",
     "benchmarkId": "automationBench",
     "label": "AutomationBench",
@@ -985,6 +1013,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "critPt",
+    "label": "CritPt v2 (Hard)",
+    "domain": "reasoning",
+    "rawScore": 53.5,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "tools",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "critPt",
+    "label": "CritPt v2 (Hard)",
+    "domain": "reasoning",
+    "rawScore": 40,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "tools",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
     "modelSlug": "mistral-large-4",
     "benchmarkId": "critPt",
     "label": "CritPt v2 (Hard)",
@@ -1517,6 +1573,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "frontierCode",
+    "label": "FrontierCode 2.0",
+    "domain": "coding",
+    "rawScore": 24.9,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "frontierCode",
+    "label": "FrontierCode 2.0",
+    "domain": "coding",
+    "rawScore": 28.2,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
     "modelSlug": "mistral-large-4",
     "benchmarkId": "frontierCode",
     "label": "FrontierCode 2.0",
@@ -2047,6 +2131,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
+  },
+  {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "gdpPdf",
+    "label": "GDP.pdf",
+    "domain": "knowledge",
+    "rawScore": 27,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "gdpPdf",
+    "label": "GDP.pdf",
+    "domain": "knowledge",
+    "rawScore": 23.6,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
     "modelSlug": "mistral-large-4",
@@ -2623,6 +2735,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "hleDiamond",
+    "label": "HLE-Diamond",
+    "domain": "reasoning",
+    "rawScore": 32.7,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "hleDiamond",
+    "label": "HLE-Diamond",
+    "domain": "reasoning",
+    "rawScore": 24.6,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
     "modelSlug": "mistral-large-4",
     "benchmarkId": "hleDiamond",
     "label": "HLE-Diamond",
@@ -3167,6 +3307,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
+  },
+  {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "omniscience",
+    "label": "AA-Omniscience v1.1",
+    "domain": "knowledge",
+    "rawScore": 8,
+    "floorScore": -100,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "omniscience",
+    "label": "AA-Omniscience v1.1",
+    "domain": "knowledge",
+    "rawScore": 6,
+    "floorScore": -100,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
     "modelSlug": "mistral-large-4",
@@ -4121,6 +4289,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "terminalBench41",
+    "label": "Terminal-Bench 4.1",
+    "domain": "agentic",
+    "rawScore": 44.4,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "terminalBench41",
+    "label": "Terminal-Bench 4.1",
+    "domain": "agentic",
+    "rawScore": 32.8,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
     "modelSlug": "mistral-large-4",
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
@@ -4665,6 +4861,34 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
+  },
+  {
+    "modelSlug": "mistral-5-flash",
+    "benchmarkId": "terminalBenchScience",
+    "label": "Terminal-Bench-Science 0.1",
+    "domain": "agentic",
+    "rawScore": 22.9,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
+  },
+  {
+    "modelSlug": "mistral-5-nano",
+    "benchmarkId": "terminalBenchScience",
+    "label": "Terminal-Bench-Science 0.1",
+    "domain": "agentic",
+    "rawScore": 18.1,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
     "modelSlug": "mistral-large-4",

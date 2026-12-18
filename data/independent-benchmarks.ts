@@ -225,6 +225,7 @@ const G_TERRA = `${AA}gpt-6-1-terra-vs-gemini-4-argon`
 const G_MUSE = `${AA}muse-ember-vs-muse-wonder`
 const G_GLM = `${AA}glm-5-3-vs-minimax-m3-1-flash`
 const G_MISTRAL = `${AA}mistral-large-4-vs-nemotron-3-5-super-vl`
+const G_MISTRAL5 = `${AA}mistral-5-0-flash-vs-mistral-5-0-nano`
 const G_DSPRO = `${AA}deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b`
 const G_SPARK = `${AA}muse-spark-open-vs-claude-opus-5-5`
 const G_HY4 = `${AA}tencent-hy4-vs-claude-opus-5-5`
@@ -561,6 +562,24 @@ export const independentRecords: IndependentRecord[] = [
     evaluatedAs: "Qwen3.8 2.4T A95B",
     sourceUrl: G_FLASH,
     values: { aaBriefcase: 1428, automationBench: 57.2, terminalBench41: 11.1, omniscience: 8, gdpPdf: 15.6, hleDiamond: 20.1 },
+  },
+  {
+    modelId: "mistral-5-flash",
+    evaluatedAs: "Mistral 5 Flash (Max)",
+    sourceUrl: G_MISTRAL5,
+    retrievedAt: "2026-12-18",
+    values: { intelligenceIndex: 40, aaBriefcase: 1674, automationBench: 71.4, terminalBench41: 44.4, frontierCode: 24.9, omniscience: 8, gdpPdf: 27.0, hleDiamond: 32.7, critPt: 53.5, terminalBenchScience: 22.9 },
+    costPerTask: 0.83,
+    minutesPerTask: 7.4,
+  },
+  {
+    modelId: "mistral-5-nano",
+    evaluatedAs: "Mistral 5 Nano (Max)",
+    sourceUrl: G_MISTRAL5,
+    retrievedAt: "2026-12-18",
+    values: { intelligenceIndex: 36, aaBriefcase: 1591, automationBench: 70.2, terminalBench41: 32.8, frontierCode: 28.2, omniscience: 6, gdpPdf: 23.6, hleDiamond: 24.6, critPt: 40.0, terminalBenchScience: 18.1 },
+    costPerTask: 0.48,
+    minutesPerTask: 5.3,
   },
 ]
 
