@@ -15,22 +15,22 @@
     "claude-fable-5-2": {
       "score": 646,
       "tests": 9,
-      "inputs": "e1cbe27aea44"
+      "inputs": "66bb5286a21c"
     },
     "claude-haiku-5-5": {
-      "score": 471,
+      "score": 470,
       "tests": 10,
-      "inputs": "994216ebd197"
+      "inputs": "26fafee940b5"
     },
     "claude-opus-5-5": {
       "score": 611,
       "tests": 10,
-      "inputs": "a40da2b6484b"
+      "inputs": "62bab150895d"
     },
     "claude-sonnet-5-5": {
       "score": 587,
       "tests": 10,
-      "inputs": "7dec96fedeba"
+      "inputs": "614681c35e05"
     },
     "deepseek-v4-1-flash-1017": {
       "score": 479,
@@ -38,9 +38,9 @@
       "inputs": "86d35371082a"
     },
     "deepseek-v4-pro-0813": {
-      "score": 410,
+      "score": 409,
       "tests": 10,
-      "inputs": "d35d1e1270ee"
+      "inputs": "675eb1924e67"
     },
     "gemini-3-8-flash": {
       "score": 472,
@@ -65,7 +65,7 @@
     "gemini-4-neon": {
       "score": 626,
       "tests": 9,
-      "inputs": "5e8fef6a7c97"
+      "inputs": "014988c9a546"
     },
     "glm-5-3": {
       "score": 464,
@@ -75,7 +75,7 @@
     "glm-5-3-flash": {
       "score": 441,
       "tests": 9,
-      "inputs": "874f295af019"
+      "inputs": "d69c1bc36179"
     },
     "glm-5-4": {
       "score": 534,
@@ -83,9 +83,9 @@
       "inputs": "f6198c1b0cda"
     },
     "gpt-6-1-terra": {
-      "score": 558,
+      "score": 557,
       "tests": 9,
-      "inputs": "8373411d04e7"
+      "inputs": "bdcd7c700f2c"
     },
     "gpt-6-2-astra": {
       "score": 630,
@@ -100,7 +100,7 @@
     "gpt-6-3-astra": {
       "score": 640,
       "tests": 9,
-      "inputs": "a1cba8751a09"
+      "inputs": "0852b9dc6326"
     },
     "grok-4-7": {
       "score": 493,
@@ -113,14 +113,14 @@
       "inputs": "07efe4e057aa"
     },
     "mimo-v2-6-flash": {
-      "score": 429,
+      "score": 428,
       "tests": 10,
-      "inputs": "eeb43d486729"
+      "inputs": "eabcfc5f513f"
     },
     "mimo-v2-6-pro": {
       "score": 466,
       "tests": 10,
-      "inputs": "f5741e50a01e"
+      "inputs": "33eddbea608f"
     },
     "minimax-m3-1-flash": {
       "score": 473,
@@ -130,7 +130,7 @@
     "minimax-m4": {
       "score": 555,
       "tests": 9,
-      "inputs": "9f98358995bb"
+      "inputs": "c30c15433d7a"
     },
     "mistral-5-flash": {
       "score": 537,
@@ -145,7 +145,7 @@
     "mistral-large-4": {
       "score": 427,
       "tests": 10,
-      "inputs": "f0f723dcd7f5"
+      "inputs": "3c2cb52d9fca"
     },
     "muse-ember": {
       "score": 504,
@@ -155,12 +155,12 @@
     "muse-ember-1-1": {
       "score": 533,
       "tests": 9,
-      "inputs": "5934286a9d41"
+      "inputs": "9f900596260b"
     },
     "muse-spark-open": {
       "score": 406,
       "tests": 9,
-      "inputs": "d420cad8c64c"
+      "inputs": "5904f8431aba"
     },
     "muse-wonder": {
       "score": 556,
@@ -175,7 +175,7 @@
     "nemotron-3-ultra": {
       "score": 241,
       "tests": 10,
-      "inputs": "18ae14f2fe5f"
+      "inputs": "9d3e6ec0633f"
     },
     "qwen4-35b-a3b": {
       "score": 415,
@@ -185,12 +185,12 @@
     "qwen4-max": {
       "score": 549,
       "tests": 9,
-      "inputs": "971b41a00db4"
+      "inputs": "ed41b129ec9a"
     },
     "tencent-hy4": {
       "score": 496,
       "tests": 9,
-      "inputs": "f458f2fa46bc"
+      "inputs": "31d235d887e3"
     }
   }
 }
