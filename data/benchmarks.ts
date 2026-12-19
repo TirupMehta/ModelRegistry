@@ -229,6 +229,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "automationBench",
+    "label": "AutomationBench",
+    "domain": "agentic",
+    "rawScore": 85.2,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
+  },
+  {
     "modelSlug": "glm-5-3",
     "benchmarkId": "automationBench",
     "label": "AutomationBench",
@@ -803,6 +817,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "critPt",
+    "label": "CritPt v2 (Hard)",
+    "domain": "reasoning",
+    "rawScore": 63,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "tools",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
+  },
+  {
     "modelSlug": "glm-5-3",
     "benchmarkId": "critPt",
     "label": "CritPt v2 (Hard)",
@@ -1363,6 +1391,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "frontierCode",
+    "label": "FrontierCode 2.0",
+    "domain": "coding",
+    "rawScore": 40.2,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
+  },
+  {
     "modelSlug": "glm-5-3",
     "benchmarkId": "frontierCode",
     "label": "FrontierCode 2.0",
@@ -1921,6 +1963,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
+  },
+  {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "gdpPdf",
+    "label": "GDP.pdf",
+    "domain": "knowledge",
+    "rawScore": 37.4,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
     "modelSlug": "glm-5-3",
@@ -2525,6 +2581,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "hleDiamond",
+    "label": "HLE-Diamond",
+    "domain": "reasoning",
+    "rawScore": 64.7,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
+  },
+  {
     "modelSlug": "glm-5-3",
     "benchmarkId": "hleDiamond",
     "label": "HLE-Diamond",
@@ -3097,6 +3167,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
+  },
+  {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "omniscience",
+    "label": "AA-Omniscience v1.1",
+    "domain": "knowledge",
+    "rawScore": 48,
+    "floorScore": -100,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
     "modelSlug": "glm-5-3",
@@ -3883,6 +3967,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/"
   },
   {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "terminalBench@terminal-bench-4.1-cheating-adjusted",
+    "label": "Terminal-Bench (Terminal-Bench 4.1, cheating-adjusted)",
+    "domain": "agentic",
+    "rawScore": 60,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier2_provider",
+    "evaluatorName": "Google DeepMind",
+    "evaluatedAt": "2026-12-18",
+    "sourceUrl": "https://deepmind.google/models/model-cards/gemini-helium/"
+  },
+  {
     "modelSlug": "gpt-6-3-astra",
     "benchmarkId": "terminalBench@terminal-bench-4.1-lab-reported",
     "label": "Terminal-Bench (Terminal-Bench 4.1, lab-reported)",
@@ -4105,6 +4203,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
+  },
+  {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "terminalBench41",
+    "label": "Terminal-Bench 4.1",
+    "domain": "agentic",
+    "rawScore": 61.6,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
     "modelSlug": "glm-5-3",
@@ -4651,6 +4763,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-11",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
+  },
+  {
+    "modelSlug": "gemini-helium",
+    "benchmarkId": "terminalBenchScience",
+    "label": "Terminal-Bench-Science 0.1",
+    "domain": "agentic",
+    "rawScore": 59,
+    "floorScore": 0,
+    "ceilingScore": 100,
+    "toolMode": "none",
+    "sourceTier": "tier1_independent",
+    "evaluatorName": "Artificial Analysis",
+    "evaluatedAt": "2026-12-19",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
     "modelSlug": "glm-5-3",

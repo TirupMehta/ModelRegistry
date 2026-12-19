@@ -11,6 +11,7 @@ export const openRouterModelIds: Record<string, string> = {
   "gpt-6-1-sol": "openai/gpt-6.1-sol",
   "gpt-6-luna": "openai/gpt-6-luna",
   "gemini-4-argon": "google/gemini-4-argon",
+  "gemini-helium": "google/gemini-helium",
   "gemini-3-8-flash": "google/gemini-3.8-flash",
   "grok-4-6": "x-ai/grok-4.6",
   "grok-4-7": "x-ai/grok-4.7",

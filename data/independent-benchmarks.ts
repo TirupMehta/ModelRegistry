@@ -232,6 +232,7 @@ const G_HY4 = `${AA}tencent-hy4-vs-claude-opus-5-5`
 const G_CARBON = "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
 const G_HYDROGEN = "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
 const G_NEON = "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
+const G_HELIUM = "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
 const G_QWEN4MAX = "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
 const G_M4 = "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
 const G_EMBER11 = "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
@@ -351,6 +352,19 @@ export const independentRecords: IndependentRecord[] = [
     values: { intelligenceIndex: 62, aaBriefcase: 1695, automationBench: 79.3, terminalBench41: 65.2, frontierCode: 44.4, omniscience: 55, gdpPdf: 28.0, hleDiamond: 71.3, critPt: 60.5, terminalBenchScience: 70.0 },
     costPerTask: 6.44,
     minutesPerTask: 22.7,
+  },
+  {
+    // Read on Intelligence Index v5.1, the suite version the evaluator published
+    // from Dec 18, 2026 (the comparison table carries no CritPt row and prints
+    // GDP.pdf as v1.1, so those two readings come from the evaluator's
+    // Gemini Helium model page, which lists the xhigh evaluation).
+    modelId: "gemini-helium",
+    evaluatedAs: "Gemini Helium (Xhigh)",
+    sourceUrl: G_HELIUM,
+    retrievedAt: "2026-12-19",
+    values: { intelligenceIndex: 55, aaBriefcase: 1753, automationBench: 85.2, terminalBench41: 61.6, frontierCode: 40.2, omniscience: 48, gdpPdf: 37.4, hleDiamond: 64.7, critPt: 63.0, terminalBenchScience: 59.0 },
+    costPerTask: 3.8,
+    minutesPerTask: 10.8,
   },
   {
     // One column, no reasoning variants: the evaluator lists the model once, at

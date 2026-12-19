@@ -67,6 +67,11 @@
       "tests": 9,
       "inputs": "5e8fef6a7c97"
     },
+    "gemini-helium": {
+      "score": 639,
+      "tests": 9,
+      "inputs": "6ee519da77b1"
+    },
     "glm-5-3": {
       "score": 464,
       "tests": 10,
