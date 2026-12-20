@@ -5,20 +5,31 @@
 export const ROW_KEYS = new Map([
   ["intelligence index", "intelligenceIndex"],
   ["aa-briefcase v1.1", "aaBriefcase"],
+  ["automationbench-aa v1.5", "automationBench"],
   ["automationbench-aa", "automationBench"],
   ["terminal-bench 4.1", "terminalBench41"],
   ["frontiercode-aa 2.0", "frontierCode"],
   ["frontiercode 2.0", "frontierCode"],
   ["aa-omniscience v1.1", "omniscience"],
+  ["gdp.pdf v1.1", "gdpPdf"],
   ["gdp.pdf", "gdpPdf"],
   ["hle-diamond", "hleDiamond"],
-  ["critpt v2 (hard subset)", "critPt"],
+  ["frontierphysics", "frontierPhysics"],
   ["terminal-bench-science 0.1", "terminalBenchScience"],
   ["cost per task", "costPerTask"],
   ["cost per task usd", "costPerTask"],
   ["time per task minutes", "minutesPerTask"],
   ["time per task", "minutesPerTask"],
 ])
+
+/**
+ * The suite version a page was rendered for, e.g. "Intelligence Index v5.1".
+ * Pages repeat the label; null means the page does not state one.
+ */
+export function parseSuite(html) {
+  const match = html.match(/Intelligence Index v(\d+(?:\.\d+)+)/i)
+  return match ? `Intelligence Index v${match[1]}` : null
+}
 
 export const norm = (text) => text.toLowerCase().replace(/[^a-z0-9.]+/g, "")
 

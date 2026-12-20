@@ -70,9 +70,9 @@ const QUESTION_FOR: Record<string, { question: string; use: string }> = {
     question: "Best AI model for expert-level questions",
     use: "expert-written reasoning and knowledge questions",
   },
-  critPt: {
+  frontierPhysics: {
     question: "Best AI model for research-level physics",
-    use: "research-level physics problems solved with code",
+    use: "physics research tasks that require reviewing the literature, planning and running simulations or analyses, and submitting structured results with a manuscript",
   },
   terminalBenchScience: {
     question: "Best AI model for scientific workflows",
@@ -105,7 +105,7 @@ const QUESTION_ORDER = [
   "hleDiamond",
   "automationBench",
   "omniscience",
-  "critPt",
+  "frontierPhysics",
   "terminalBenchScience",
   "aaBriefcase",
   "gdpPdf",
@@ -273,7 +273,7 @@ const BEST_SLUGS: Record<string, { slug: string; title: string }> = {
   "independent::frontierCode": { slug: "coding", title: "Best AI model for coding" },
   "independent::terminalBench41": { slug: "agents", title: "Best AI model for AI agents and terminal work" },
   "independent::hleDiamond": { slug: "reasoning", title: "Best AI model for hard reasoning questions" },
-  "independent::critPt": { slug: "physics", title: "Best AI model for physics" },
+  "independent::frontierPhysics": { slug: "physics", title: "Best AI model for research-level physics" },
   "independent::terminalBenchScience": { slug: "science", title: "Best AI model for scientific computing" },
   "independent::automationBench": { slug: "automation", title: "Best AI model for business automation" },
   "independent::omniscience": { slug: "factual-accuracy", title: "Most factually reliable AI model" },

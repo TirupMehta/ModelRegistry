@@ -81,6 +81,9 @@ export default function Footer() {
               <h2 className="mb-1 text-caption font-medium text-fg-muted">Explore</h2>
               <Link href="/flagships" className={linkClass}>Flagships</Link>
               <Link href="/best" className={linkClass}>Best by task</Link>
+              <Link href="/best/voice" className={linkClass}>Best voice model</Link>
+              <Link href="/best/video" className={linkClass}>Best video model</Link>
+              <Link href="/best/decisions" className={linkClass}>Best decision model</Link>
               <Link href="/score" className={linkClass}>Overall ranking</Link>
               <Link href="/irt" className={linkClass}>IRT board</Link>
               <Link href="/compare" className={linkClass}>Comparisons</Link>

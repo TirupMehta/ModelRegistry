@@ -3,8 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 import { type ModelItem } from "@/data/models"
-import { independentRecords } from "@/data/independent-benchmarks"
-import { formatPrice, formatDate, priceSymbol } from "@/lib/utils"
+import { formatPriceLong, formatDate, priceSymbol } from "@/lib/utils"
+import { buildModelSnippets, type SnippetTab } from "@/lib/snippets"
 import { ShareCardModal } from "@/components/share-card-modal"
 import { reportIssueUrl } from "@/components/verification-section"
 import { ProviderAvailability } from "@/components/provider-availability"
@@ -31,6 +31,12 @@ interface ModelPageViewProps {
   siblings: ModelItem[]
   folio: string
   folioId: string
+  // Independent Terminal-Bench 4.1 reading, passed from the server so this
+  // client component never bundles the benchmark store to read one number.
+  independentTerminalBench?: number
+  // Provider API ids verified from provider docs (data/api-ids.ts), passed from
+  // the server so the snippet builder never guesses a model string.
+  verifiedApiIds?: string[]
   // YYYY-MM-DD the current rate ends, when the laboratory states one and the
   // window is still open. Resolved on the server so hydration never disagrees.
   promoEndsAt?: string | null
@@ -84,12 +90,13 @@ function BenchRow({ label, value, independent }: { label: string; value?: string
   )
 }
 
-export default function ModelPageView({ model, siblings, folio, folioId, promoEndsAt, children, footer }: ModelPageViewProps) {
-  const independentTerminalBench = independentRecords.find((record) => record.modelId === model.id)?.values.terminalBench41
+export default function ModelPageView({ model, siblings, folio, folioId, promoEndsAt, independentTerminalBench, verifiedApiIds = [], children, footer }: ModelPageViewProps) {
   const [copiedLink, setCopiedLink] = useState(false)
   const [copiedCode, setCopiedCode] = useState(false)
   const [isShareStudioOpen, setIsShareStudioOpen] = useState(false)
-  const [activeSnippetTab, setActiveSnippetTab] = useState<"curl" | "python" | "local">("curl")
+  const [activeSnippetTab, setActiveSnippetTab] = useState<SnippetTab>("curl")
+  const snippets = buildModelSnippets(model, verifiedApiIds)
+  const activeSnippet = snippets.find((snippet) => snippet.id === activeSnippetTab) ?? snippets[0]
 
 
   const handleCopyLink = () => {
@@ -104,70 +111,9 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
     setTimeout(() => setCopiedLink(false), 2000)
   }
 
-  const switchSnippetTab = (tab: "curl" | "python" | "local") => {
+  const switchSnippetTab = (tab: SnippetTab) => {
     selectFeedback()
     setActiveSnippetTab(tab)
-  }
-
-  const curlCommand = `curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
-
-  // Snippets never invent identifiers. The only verified local handle is
-  // links.weights when it points at an exact repo (org/name). Org pages,
-  // bare domains, or missing links yield a template with a placeholder the
-  // user must fill in - never a guessed repo or Ollama tag.
-  const weightsUrl = model.links?.weights
-  const weightRepo = weightsUrl?.match(/^https:\/\/huggingface\.co\/([^/\s]+\/[^/\s]+)\/?$/)?.[1] ?? null
-
-  // True when the visible snippet runs as-is against a verified handle.
-  const isSnippetVerified =
-    activeSnippetTab === "curl" ||
-    (!model.openWeights && activeSnippetTab === "local") ||
-    (model.openWeights && weightRepo !== null)
-
-  // Generate clean developer code snippets
-  const getPythonSnippet = () => {
-    if (model.openWeights) {
-      if (weightRepo) {
-        return `# Run ${model.name} locally - weights: ${weightsUrl}
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-repo = "${weightRepo}"
-tok = AutoTokenizer.from_pretrained(repo)
-model = AutoModelForCausalLM.from_pretrained(repo, device_map="auto")
-print(tok.decode(model.generate(**tok("Explain quantum error correction:", return_tensors="pt"), max_new_tokens=256)[0])))`
-      }
-      return `# Template - replace <weights-repo> with the repository from WEIGHTS / REPOSITORY below${
-        weightsUrl ? `\n# Start here: ${weightsUrl}` : ""
-      }
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-repo = "<weights-repo>"
-tok = AutoTokenizer.from_pretrained(repo)
-model = AutoModelForCausalLM.from_pretrained(repo, device_map="auto")`
-    }
-    return `# Template - set base_url and api key per your provider
-from openai import OpenAI
-
-client = OpenAI()
-response = client.chat.completions.create(
-    model="${model.id}",
-    messages=[{"role": "user", "content": "Explain quantum error correction:"}],
-)
-print(response.choices[0].message.content)`
-  }
-
-  const getLocalRunSnippet = () => {
-    if (model.openWeights) {
-      if (weightRepo) {
-        return `# Serve with vLLM from the verified repository
-vllm serve ${weightRepo} --tensor-parallel-size 4`
-      }
-      return `# Template - no exact weights repo on file for ${model.id}${
-        weightsUrl ? `\n# Start here: ${weightsUrl}` : "\n# See WEIGHTS / REPOSITORY below when published"
-      }\n# Then: vllm serve <weights-repo> --tensor-parallel-size 4`
-    }
-    return `# Query ModelRegistry live terminal datasheet
-curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
   }
 
   const handleCopyCode = (code: string) => {
@@ -181,15 +127,7 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
     setTimeout(() => setCopiedCode(false), 2000)
   }
 
-  const copyActiveSnippet = () => {
-    const code =
-      activeSnippetTab === "curl"
-        ? curlCommand
-        : activeSnippetTab === "python"
-        ? getPythonSnippet()
-        : getLocalRunSnippet()
-    handleCopyCode(code)
-  }
+  const copyActiveSnippet = () => handleCopyCode(activeSnippet.code)
 
   return (
     <div className="min-h-screen bg-[var(--bg)] dark:bg-[var(--bg)] text-[var(--fg)] dark:text-[var(--fg)] transition-colors duration-150">
@@ -295,7 +233,7 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
                 label: "Lab price",
                 // Input and output each get a line; "$2.00 / $10.00" broke after the slash in a narrow tile.
                 value: model.pricingUnit ? (
-                  formatPrice(model)
+                  formatPriceLong(model)
                 ) : (
                   <>
                     <span className="block whitespace-nowrap">
@@ -449,36 +387,19 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
               </div>
 
               <div className="flex items-center gap-1 text-caption font-sans overflow-x-auto max-w-full [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                <button
-                  onClick={() => switchSnippetTab("curl")}
-                  className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
-                    activeSnippetTab === "curl"
-                      ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
-                      : "text-fg-muted hover:text-fg-strong"
-                  }`}
-                >
-                  cURL
-                </button>
-                <button
-                  onClick={() => switchSnippetTab("python")}
-                  className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
-                    activeSnippetTab === "python"
-                      ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
-                      : "text-fg-muted hover:text-fg-strong"
-                  }`}
-                >
-                  Python
-                </button>
-                <button
-                  onClick={() => switchSnippetTab("local")}
-                  className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
-                    activeSnippetTab === "local"
-                      ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
-                      : "text-fg-muted hover:text-fg-strong"
-                  }`}
-                >
-                  {model.openWeights ? "Ollama / vLLM" : "Terminal CLI"}
-                </button>
+                {snippets.map((snippet) => (
+                  <button
+                    key={snippet.id}
+                    onClick={() => switchSnippetTab(snippet.id)}
+                    className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
+                      activeSnippetTab === snippet.id
+                        ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
+                        : "text-fg-muted hover:text-fg-strong"
+                    }`}
+                  >
+                    {snippet.label}
+                  </button>
+                ))}
                 <button
                   onClick={copyActiveSnippet}
                   className="ml-auto hidden h-7 shrink-0 cursor-pointer items-center gap-1 pl-2 text-small font-sans text-fg-muted hover:text-black sm:inline-flex dark:hover:text-white"
@@ -490,17 +411,13 @@ curl -s https://modelregistry.tirup.in/api/cli?model=${model.id}`
             </div>
 
             <pre className="p-4 sm:p-5 bg-[var(--tile)] text-body font-mono overflow-x-auto text-fg leading-6 sm:leading-7 tracking-wide">
-              <code className={activeSnippetTab === "curl" ? "whitespace-pre-wrap break-all" : "whitespace-pre"}>
-                {activeSnippetTab === "curl"
-                  ? curlCommand
-                  : activeSnippetTab === "python"
-                  ? getPythonSnippet()
-                  : getLocalRunSnippet()}
+              <code className={activeSnippet.id === "curl" ? "whitespace-pre-wrap break-all" : "whitespace-pre"}>
+                {activeSnippet.code}
               </code>
             </pre>
-            {!isSnippetVerified && (
+            {!activeSnippet.verified && activeSnippet.note && (
               <p className="px-3.5 sm:px-5 py-2 text-caption font-sans tracking-wide text-fg-muted rule-t">
-                Template - adapt repo, model name, and endpoint to your provider before running.
+                {activeSnippet.note}
               </p>
             )}
           </div>

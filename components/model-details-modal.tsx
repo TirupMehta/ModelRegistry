@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import type { ModelListItem } from "@/lib/model-list"
-import { formatPrice, formatDate } from "@/lib/utils"
+import { formatPriceLong, formatDate } from "@/lib/utils"
 import {
   X,
   ExternalLink,
@@ -244,7 +244,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
             </div>
             <div className="tabular-nums text-small sm:text-body font-semibold text-fg-strong leading-tight">
               <span>
-                {formatPrice(model)}
+                {formatPriceLong(model)}
               </span>
               {model.openWeights && (
                 <span className="block text-caption font-sans text-fg-muted font-normal mt-0.5">

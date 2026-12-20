@@ -47,7 +47,11 @@ export default function QuickAnswers() {
         From independent test results.{" "}
         <Link href="/best" className="text-accent-ink underline-offset-4 hover:underline">
           Leaders for every task
-        </Link>
+        </Link>{" "}
+        and specialist boards for{" "}
+        <Link href="/best/voice" className="text-accent-ink underline-offset-4 hover:underline">voice</Link>,{" "}
+        <Link href="/best/video" className="text-accent-ink underline-offset-4 hover:underline">video</Link> and{" "}
+        <Link href="/best/decisions" className="text-accent-ink underline-offset-4 hover:underline">decision models</Link>.
       </p>
     </div>
   )

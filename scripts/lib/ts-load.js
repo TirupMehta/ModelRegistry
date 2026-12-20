@@ -12,6 +12,12 @@ const ts = require("typescript")
 
 const ROOT = path.resolve(__dirname, "..", "..")
 const cache = new Map()
+// Pure utility packages the libs may import; everything else non-relative stays
+// out of scope so a Next/React import still fails loudly in a test loader.
+const PURE_PACKAGES = {
+  clsx: require("clsx"),
+  "tailwind-merge": require("tailwind-merge"),
+}
 
 function resolve(from, spec) {
   const base = spec.startsWith("@/") ? path.join(ROOT, spec.slice(2)) : path.resolve(path.dirname(from), spec)
@@ -30,6 +36,7 @@ function loadFile(file) {
   cache.set(key, module_)
   const localRequire = (spec) => {
     if (spec.startsWith("@/") || spec.startsWith(".")) return loadFile(resolve(key, spec))
+    if (Object.hasOwn(PURE_PACKAGES, spec)) return PURE_PACKAGES[spec]
     throw new Error(`ts-load: ${path.relative(ROOT, key)} imports "${spec}", which a pure data or library module must not`)
   }
   vm.runInNewContext(

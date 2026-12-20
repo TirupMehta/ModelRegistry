@@ -147,7 +147,7 @@ Mirrors GET ${"https://modelregistry.tirup.in"}/api/v1/changes. Then use get_mod
   {
     name: "read_page_markdown",
     description:
-      "Read a ModelRegistry page as Markdown: '/' (guide), '/docs' (API reference), '/about', '/methodology', '/cli', or any page path such as '/models/<id>'.",
+      "Read a ModelRegistry page as Markdown: '/' (guide), '/docs' (API reference), '/about', '/methodology', '/cli', '/best/<task-or-specialist-slug)' such as '/best/coding' or '/best/voice', or any page path such as '/models/<id>'.",
     inputSchema: {
       type: "object",
       properties: {
@@ -614,6 +614,9 @@ const FIXED_RESOURCES: Array<{ uri: string; path: string; name: string; descript
   { uri: "modelregistry://contact", path: "/contact", name: "Contact", description: "Email modelregistry@tirup.in, the issue tracker and the security policy for corrections, privacy requests and enquiries." },
   { uri: "modelregistry://privacy", path: "/privacy", name: "Privacy", description: "What the site stores (very little) and how to opt out." },
   { uri: "modelregistry://terms", path: "/terms", name: "Terms", description: "Rules for using the site, API and dataset, including the rate limit and MIT licence." },
+  { uri: "modelregistry://best/voice", path: "/best/voice", name: "Voice models", description: "Speech-to-speech models ranked by the independent Speech-to-Speech Index." },
+  { uri: "modelregistry://best/video", path: "/best/video", name: "Video models", description: "Text-to-video models ranked by the independent Video Arena Elo." },
+  { uri: "modelregistry://best/decisions", path: "/best/decisions", name: "Decision models", description: "Decision models ranked by the independent Decision Index." },
 ]
 
 export const RESOURCE_LIST = [

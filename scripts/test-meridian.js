@@ -340,7 +340,7 @@ check("the fixture rates the reference models", base.rows.length >= 20, `${base.
   const withAccess = (boards) => boards.map((board) => ({ ...board, access: accessOf(board.id) }))
   const privateKeys = INDEPENDENT_BENCHMARKS.filter((info) => info.access === "private").map((info) => info.key).sort()
   const publicKeys = INDEPENDENT_BENCHMARKS.filter((info) => info.access === "public").map((info) => info.key).sort()
-  check("heldout: the evaluator's five private tests are classified private", JSON.stringify(privateKeys) === JSON.stringify(["aaBriefcase", "automationBench", "critPt", "frontierCode", "omniscience"]), privateKeys.join(","))
+  check("heldout: the evaluator's five private tests are classified private", JSON.stringify(privateKeys) === JSON.stringify(["aaBriefcase", "automationBench", "frontierCode", "frontierPhysics", "omniscience"]), privateKeys.join(","))
   check("heldout: the evaluator's four public tests are classified public", JSON.stringify(publicKeys) === JSON.stringify(["gdpPdf", "hleDiamond", "terminalBench41", "terminalBenchScience"]), publicKeys.join(","))
   check("heldout: the human-vote test and the composite are not classified", accessOf("independent::arenaText") === null && INDEPENDENT_BENCHMARKS.find((i) => i.key === "intelligenceIndex").access === null)
   check("heldout: the classification cites its source page and date", TEST_ACCESS_SOURCE.url.startsWith("https://artificialanalysis.ai/") && TEST_ACCESS_SOURCE.checkedAt.length === 10 && !Number.isNaN(Date.parse(TEST_ACCESS_SOURCE.checkedAt)))

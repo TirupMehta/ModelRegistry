@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
-import { independentRecords } from "@/data/independent-benchmarks"
+import { independentRecords, type SpecialistBoardId } from "@/data/independent-benchmarks"
 import { buildIndependentStanding } from "@/lib/independent"
+import { buildSpecialistBoard, specialistLeadValue } from "@/lib/specialist"
 import { IRT_SCORES } from "@/data/irt-scores"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 
@@ -52,6 +53,18 @@ export function pageCard(path: string): PageCard | null {
       return base("Alerts", "Model alerts waitlist", "Join the waitlist for model-change alerts.", String(models), "Models tracked", [`${labs} labs`, `Revised ${rev}`])
     case "/best":
       return base("Best by task", "Best AI model by task", "The highest independent score on each named test among current models.", String(independentRecords.length), "Models tested", ["Independent results", `Revised ${rev}`])
+    case "/best/voice":
+    case "/best/video":
+    case "/best/decisions": {
+      const boardId: Record<string, SpecialistBoardId> = {
+        "/best/voice": "speech-to-speech",
+        "/best/video": "text-to-video",
+        "/best/decisions": "decision-index",
+      }
+      const board = buildSpecialistBoard(boardId[path])
+      const leader = board.entries[0]
+      return base(board.kicker, board.title, board.lead, specialistLeadValue(board), leader ? leader.model.name : "No entries", [`${board.entries.length} current models`, "Independent results", `Revised ${rev}`])
+    }
     case "/changelog":
       return base("Changelog", "Record history", "Dated additions, corrections and re-sourcing across every model record.", String(changelogCount()), "Dated entries", [`${models} models`, `Revised ${rev}`])
     case "/cli":

@@ -15,11 +15,6 @@ export function safeJsonLd(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, "\\u003c")
 }
 
-/**
- * Unit-aware pricing label. Token-priced models render the classic
- * "$X in / $Y out" (per 1M tokens); visual models with a pricingUnit
- * (e.g. "per second") collapse equal rates to "$X per second".
- */
 /** Currency symbol for a model's published price. Prices are never converted between currencies. */
 export function priceSymbol(model: Pick<ModelItem, 'pricingCurrency'>): string {
   if (model.pricingCurrency === 'INR') return '₹'
@@ -32,6 +27,11 @@ export function isUsdPriced(model: Pick<ModelItem, 'pricingCurrency'>): boolean 
   return !model.pricingCurrency
 }
 
+/**
+ * Unit-aware pricing label. Token-priced models render the classic
+ * "$X in / $Y out" (per 1M tokens); visual models with a pricingUnit
+ * (e.g. "per second") collapse equal rates to "$X per second".
+ */
 export function formatPrice(model: Pick<ModelItem, 'pricing' | 'pricingUnit' | 'pricingCurrency' | 'openWeights'>): string {
   const { input, output } = model.pricing
   const s = priceSymbol(model)
@@ -41,6 +41,49 @@ export function formatPrice(model: Pick<ModelItem, 'pricing' | 'pricingUnit' | '
   }
   const base = `${s}${input} in / ${s}${output} out`
   return model.openWeights ? `${base} (Open)` : base
+}
+
+/** Trim float noise without changing a price's precision. */
+function rate(value: number): string {
+  if (value === 0) return "0"
+  return value >= 0.01 ? String(Number(value.toFixed(4))) : String(Number(value.toPrecision(3)))
+}
+
+/**
+ * Per-second audio and session rates under one cent are hard to read ($0.000833
+ * per second). When the equal input/output rate reaches one cent per minute, use
+ * the minute as the displayed unit and keep the per-second figure in the long
+ * label; video per-second rates and transcription pairs stay as published.
+ */
+function showsPerMinute(model: Pick<ModelItem, 'pricing' | 'pricingUnit'>): boolean {
+  if (model.pricingUnit !== 'per second') return false
+  const { input, output } = model.pricing
+  return input === output && input > 0 && input < 0.01 && input * 60 >= 0.01
+}
+
+/** Caption for a compact price cell: "Input / 1M", "Per minute" or "Per second". */
+export function priceUnitCaption(model: Pick<ModelItem, 'pricing' | 'pricingUnit'>): string {
+  if (!model.pricingUnit) return 'Input / 1M'
+  if (showsPerMinute(model)) return 'Per minute'
+  return model.pricingUnit.replace(/^per /, 'Per ')
+}
+
+/** Compact value for a narrow stat cell; the full label stays in formatPriceLong. */
+export function formatPriceCompact(model: Pick<ModelItem, 'pricing' | 'pricingUnit' | 'pricingCurrency'>): string {
+  const s = priceSymbol(model)
+  if (!model.pricingUnit) return model.pricing.input === 0 ? 'Free' : `${s}${rate(model.pricing.input)}`
+  if (showsPerMinute(model)) return `${s}${(model.pricing.input * 60).toFixed(2)}`
+  return `${s}${rate(model.pricing.input)}`
+}
+
+/** One-line price label that keeps the native unit and adds a readable minute rate. */
+export function formatPriceLong(model: Pick<ModelItem, 'pricing' | 'pricingUnit' | 'pricingCurrency' | 'openWeights'>): string {
+  if (!model.pricingUnit) return formatPrice(model)
+  if (showsPerMinute(model)) {
+    const s = priceSymbol(model)
+    return `${s}${(model.pricing.input * 60).toFixed(2)} per minute (${s}${rate(model.pricing.input)} per second)`
+  }
+  return formatPrice(model)
 }
 
 const BENCHMARK_LABELS: Record<string, string> = {

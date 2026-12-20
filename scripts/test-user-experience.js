@@ -38,10 +38,11 @@ const sources = [...walk("app"), ...walk("components")].filter((f) => /\.tsx$/.t
 
 console.log("JavaScript on first load")
 const clientFiles = sources.filter((f) => /^\s*["']use client["']/.test(read(f)))
-/** True when a file imports a runtime value (not only types) from the dataset. */
-function importsDatasetValue(src) {
+/** True when a file imports a runtime value (not only types) from a heavy data module. */
+function importsDataValue(src, modulePath) {
+  const escaped = modulePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
   // The clause may not contain a quote or semicolon, so it cannot run on from an earlier import.
-  for (const match of src.matchAll(/import\s+([^"';]*?)\s+from\s+["']@\/data\/models["']/g)) {
+  for (const match of src.matchAll(new RegExp(`import\\s+([^"';]*?)\\s+from\\s+["']${escaped}["']`, "g"))) {
     const clause = match[1].trim()
     if (clause.startsWith("type ")) continue
     const named = clause.match(/\{([^}]*)\}/)
@@ -51,8 +52,22 @@ function importsDatasetValue(src) {
   }
   return false
 }
-const offenders = clientFiles.filter((f) => importsDatasetValue(read(f)))
-check("no client component imports the dataset as a value", offenders.length === 0, offenders.join(", "))
+const HEAVY_DATA_MODULES = [
+  "@/data/models",
+  "@/data/independent-benchmarks",
+  "@/data/benchmarks",
+  "@/data/irt-scores",
+  "@/data/epoch-eci",
+  "@/data/meridian-calibration",
+]
+const offenders = []
+for (const file of clientFiles) {
+  const src = read(file)
+  for (const modulePath of HEAVY_DATA_MODULES) {
+    if (importsDataValue(src, modulePath)) offenders.push(`${file} -> ${modulePath}`)
+  }
+}
+check("no client component imports a heavy dataset module as a value", offenders.length === 0, offenders.join(", "))
 const registrySrc = read("lib/registry.ts")
 check("registry helpers take the dataset as an argument and never import it", !/import\s+(?!type\b)[^;\n]*@\/data\/models/.test(registrySrc))
 const listSrc = read("lib/model-list.ts")

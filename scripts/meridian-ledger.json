@@ -1,201 +1,181 @@
 {
-  "version": "4.0.0",
-  "suite": "Intelligence Index v5.0.2",
+  "version": "5.0.0",
+  "suite": "Intelligence Index v5.1",
   "scores": {
     "amazon-ergo-1-0": {
-      "score": 514,
+      "score": 478,
       "tests": 9,
-      "inputs": "c15fed0e44e7"
+      "inputs": "6fa56828a27d"
     },
     "beam-1": {
-      "score": 334,
+      "score": 315,
       "tests": 10,
-      "inputs": "a7e0dc83e9e7"
+      "inputs": "eb520849612b"
     },
     "claude-fable-5-2": {
-      "score": 646,
+      "score": 649,
       "tests": 9,
-      "inputs": "e1cbe27aea44"
+      "inputs": "65ad60f890b8"
     },
     "claude-haiku-5-5": {
-      "score": 471,
+      "score": 483,
       "tests": 10,
-      "inputs": "994216ebd197"
+      "inputs": "d1fd1bdc408e"
     },
     "claude-opus-5-5": {
-      "score": 611,
+      "score": 602,
       "tests": 10,
-      "inputs": "a40da2b6484b"
+      "inputs": "0bc452d2e952"
     },
     "claude-sonnet-5-5": {
-      "score": 587,
+      "score": 591,
       "tests": 10,
-      "inputs": "7dec96fedeba"
-    },
-    "deepseek-v4-1-flash-1017": {
-      "score": 479,
-      "tests": 9,
-      "inputs": "86d35371082a"
+      "inputs": "014d40e42028"
     },
     "deepseek-v4-pro-0813": {
-      "score": 410,
-      "tests": 10,
-      "inputs": "d35d1e1270ee"
-    },
-    "gemini-3-8-flash": {
-      "score": 472,
-      "tests": 10,
-      "inputs": "7381c437f1e6"
+      "score": 415,
+      "tests": 8,
+      "inputs": "fb0468ecd667"
     },
     "gemini-4-argon": {
       "score": 571,
-      "tests": 10,
-      "inputs": "55a440c26936"
+      "tests": 8,
+      "inputs": "4725a169b574"
     },
     "gemini-4-carbon": {
-      "score": 621,
+      "score": 605,
       "tests": 10,
-      "inputs": "03a1152067f4"
+      "inputs": "bea129a7ccec"
     },
     "gemini-4-hydrogen": {
-      "score": 593,
+      "score": 584,
       "tests": 9,
-      "inputs": "a56fda333844"
+      "inputs": "722054c56eb8"
     },
     "gemini-4-neon": {
-      "score": 626,
+      "score": 633,
       "tests": 9,
-      "inputs": "5e8fef6a7c97"
+      "inputs": "0b078b36fc6d"
     },
     "gemini-helium": {
-      "score": 639,
+      "score": 609,
       "tests": 9,
-      "inputs": "6ee519da77b1"
-    },
-    "glm-5-3": {
-      "score": 464,
-      "tests": 10,
-      "inputs": "5483b0ac953c"
+      "inputs": "9a97d4580a06"
     },
     "glm-5-3-flash": {
-      "score": 441,
+      "score": 429,
       "tests": 9,
-      "inputs": "874f295af019"
+      "inputs": "1b6d90205fe2"
     },
     "glm-5-4": {
-      "score": 534,
+      "score": 516,
       "tests": 9,
-      "inputs": "f6198c1b0cda"
+      "inputs": "ffd7195c435e"
     },
     "gpt-6-1-terra": {
-      "score": 558,
+      "score": 551,
       "tests": 9,
-      "inputs": "8373411d04e7"
-    },
-    "gpt-6-2-astra": {
-      "score": 630,
-      "tests": 9,
-      "inputs": "1b77469e1b7e"
+      "inputs": "bc3fb53a9b7e"
     },
     "gpt-6-2-sol": {
-      "score": 600,
+      "score": 595,
       "tests": 9,
-      "inputs": "229b69077782"
+      "inputs": "8bb93c23ac77"
     },
     "gpt-6-3-astra": {
-      "score": 640,
+      "score": 644,
       "tests": 9,
-      "inputs": "a1cba8751a09"
+      "inputs": "e9e7017b6177"
     },
     "grok-4-7": {
-      "score": 493,
+      "score": 514,
       "tests": 10,
-      "inputs": "a2dce9146c63"
+      "inputs": "ce0af34856d5"
     },
     "kimi-k3-1-pro": {
-      "score": 564,
+      "score": 565,
       "tests": 10,
-      "inputs": "07efe4e057aa"
+      "inputs": "f95b51f1277a"
     },
     "mimo-v2-6-flash": {
-      "score": 429,
-      "tests": 10,
-      "inputs": "eeb43d486729"
+      "score": 433,
+      "tests": 8,
+      "inputs": "4ae602e40013"
     },
     "mimo-v2-6-pro": {
-      "score": 466,
+      "score": 459,
       "tests": 10,
-      "inputs": "f5741e50a01e"
+      "inputs": "286f9467d370"
     },
     "minimax-m3-1-flash": {
-      "score": 473,
-      "tests": 9,
-      "inputs": "3d399aa6d413"
+      "score": 454,
+      "tests": 7,
+      "inputs": "159cfdb1aa35"
     },
     "minimax-m4": {
-      "score": 555,
-      "tests": 9,
-      "inputs": "9f98358995bb"
-    },
-    "mistral-5-flash": {
-      "score": 537,
-      "tests": 9,
-      "inputs": "d6052ddf501c"
-    },
-    "mistral-5-nano": {
-      "score": 508,
-      "tests": 9,
-      "inputs": "389d768392d1"
-    },
-    "mistral-large-4": {
-      "score": 427,
-      "tests": 10,
-      "inputs": "f0f723dcd7f5"
-    },
-    "muse-ember": {
-      "score": 504,
-      "tests": 9,
-      "inputs": "26952b7cd679"
-    },
-    "muse-ember-1-1": {
       "score": 533,
       "tests": 9,
-      "inputs": "5934286a9d41"
+      "inputs": "f954fb3c1227"
+    },
+    "mistral-5-flash": {
+      "score": 532,
+      "tests": 9,
+      "inputs": "ff2916548f31"
+    },
+    "mistral-5-nano": {
+      "score": 511,
+      "tests": 9,
+      "inputs": "65564faf4a06"
+    },
+    "mistral-large-4": {
+      "score": 424,
+      "tests": 10,
+      "inputs": "0ea2c2604263"
+    },
+    "muse-ember-1-1": {
+      "score": 519,
+      "tests": 9,
+      "inputs": "38b7f4cc0d31"
     },
     "muse-spark-open": {
-      "score": 406,
-      "tests": 9,
-      "inputs": "d420cad8c64c"
+      "score": 381,
+      "tests": 8,
+      "inputs": "7b2132d4cb9a"
     },
     "muse-wonder": {
-      "score": 556,
+      "score": 549,
       "tests": 10,
-      "inputs": "ea3a8626abf1"
+      "inputs": "9c9ac7b48c8f"
     },
     "nemotron-3-5-super-vl": {
-      "score": 269,
+      "score": 262,
       "tests": 10,
-      "inputs": "c0e36b7676c4"
+      "inputs": "6375b12ec4c1"
     },
     "nemotron-3-ultra": {
-      "score": 241,
-      "tests": 10,
-      "inputs": "18ae14f2fe5f"
+      "score": 240,
+      "tests": 9,
+      "inputs": "a9bd01e330e5"
     },
     "qwen4-35b-a3b": {
-      "score": 415,
+      "score": 419,
       "tests": 9,
-      "inputs": "72f2f4bb8205"
+      "inputs": "e475724786f7"
     },
     "qwen4-max": {
-      "score": 549,
+      "score": 526,
       "tests": 9,
-      "inputs": "971b41a00db4"
+      "inputs": "df0b7c8b3fb6"
     },
     "tencent-hy4": {
       "score": 496,
       "tests": 9,
-      "inputs": "f458f2fa46bc"
+      "inputs": "4bf18f5246e3"
+    },
+    "tencent-hy4-flash": {
+      "score": 413,
+      "tests": 9,
+      "inputs": "5542a9dd8704"
     }
   }
 }

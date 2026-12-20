@@ -7,7 +7,7 @@ import ModelDetailsModal from "@/components/model-details-modal"
 import type { ModelListItem } from "@/lib/model-list"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
-import { formatDate, isUsdPriced, priceSymbol } from "@/lib/utils"
+import { formatDate, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
 import { folioFor, newestReleaseMonth } from "@/lib/registry"
 import { selectFeedback, tapFeedback, successFeedback } from "@/lib/feedback"
 import { ArrowUpRight, Copy, Check, X, Search, SearchX } from "lucide-react"
@@ -42,12 +42,6 @@ function summarize(raw: string, max = 84): string {
   if (text.length <= max) return text
   const cut = text.slice(0, max)
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 60)).trimEnd()}…`
-}
-
-/** List price per 1M tokens: two decimals, more only when the price is under a dime. */
-function usd(n: number): string {
-  if (n === 0) return "Free"
-  return n < 0.1 ? `$${n}` : `$${n.toFixed(2)}`
 }
 
 /**
@@ -476,10 +470,13 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                       <div className="tile mt-3 grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.06] py-2">
                         <div className="px-2.5 min-w-0">
                           <p className="text-caption font-sans font-medium text-fg-muted">
-                            Input / 1M
+                            {model.pricingUnit ? priceUnitCaption(model) : "Input / 1M"}
                           </p>
-                          <p className="text-small font-sans font-semibold tabular-nums text-fg-strong mt-0.5 truncate">
-                            {model.pricing.input === 0 ? "Free" : `${priceSymbol(model)}${model.pricing.input}`}
+                          <p
+                            className="text-small font-sans font-semibold tabular-nums text-fg-strong mt-0.5 truncate"
+                            title={formatPriceLong(model)}
+                          >
+                            {formatPriceCompact(model)}
                           </p>
                         </div>
                         <div className="px-2.5 min-w-0">
@@ -512,7 +509,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                         </span>
                         <span className="shrink-0 text-small text-fg-muted">{model.companyName}</span>
                         <span className="ml-auto shrink-0 text-small tabular-nums text-fg">
-                          {model.pricingUnit ? model.pricingUnit : isUsdPriced(model) ? `${usd(model.pricing.input)} / ${usd(model.pricing.output)}` : `${priceSymbol(model)}${model.pricing.input} / ${priceSymbol(model)}${model.pricing.output}`}
+                          {formatPriceLong(model)}
                         </span>
                         <time dateTime={model.releaseDate} className="w-28 shrink-0 text-right text-small tabular-nums text-fg-muted">
                           {formatDate(model.releaseDate)}

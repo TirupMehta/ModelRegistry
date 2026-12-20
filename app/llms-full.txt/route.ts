@@ -1,6 +1,6 @@
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
-import { formatPrice } from "@/lib/utils"
+import { formatPriceLong } from "@/lib/utils"
 import { datasetRevision } from "@/data/revision"
 import { STANDING_VERSION } from "@/lib/standing"
 import { buildIndependentStanding } from "@/lib/independent"
@@ -99,7 +99,7 @@ Canonical registry: [${siteUrl}](${siteUrl}) · Repository: [github.com/TirupMeh
     text += `- **Context window:** ${model.contextWindow}\n`
     text += `- **Architecture:** ${model.parameters}\n`
     text += `- **License:** ${model.license} (open weights: ${model.openWeights ? "yes" : "no"})\n`
-    text += `- **Pricing:** ${formatPrice(model)}${model.pricingUnit ? "" : " per 1M tokens"}${promoNote}\n`
+    text += `- **Pricing:** ${formatPriceLong(model)}${model.pricingUnit ? "" : " per 1M tokens"}${promoNote}\n`
     text += `- **Primary flagship:** ${model.isCompanyFlagship ? "yes" : "no"}\n`
     text += `- **Latest checkpoint:** ${model.isLatestCheckpoint ? "yes" : "no"}\n`
     text += `- **Highlight:** ${model.highlight}\n`

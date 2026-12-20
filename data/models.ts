@@ -4045,7 +4045,7 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 1.5, output: 4.5 },
-    highlight: "Released Nov 16, 2026 in Hangzhou as the flagship of the Qwen4 series: 2.4 trillion total parameters with 71B active per token, an extra 328B of N-gram embedding parameters, Gated DeltaNet layers paired with Qwen Sparse Attention, native image and video input, and a 1M-token context. Alibaba lists $1.50/$4.50 per 1M tokens in Singapore and $1.413/$4.24 in Beijing, with implicit cache hits at $0.075, and reports Work360 at 52.69 against Qwen3.8-Max's 47.74 at 58% lower cost per task. Artificial Analysis, running it on its own suite, records 43 on the Intelligence Index at $3.27 and 20.2 minutes per index task.",
+    highlight: "Released Nov 16, 2026 in Hangzhou as the flagship of the Qwen4 series: 2.4 trillion total parameters with 71B active per token, an extra 328B of N-gram embedding parameters, Gated DeltaNet layers paired with Qwen Sparse Attention, native image and video input, and a 1M-token context. Alibaba lists $1.50/$4.50 per 1M tokens in Singapore and $1.413/$4.24 in Beijing, with implicit cache hits at $0.075, and reports Work360 at 52.69 against Qwen3.8-Max's 47.74 at 58% lower cost per task. Artificial Analysis, running it on its own suite, records 39 on the Intelligence Index v5.1 at $3.72 and 23.8 minutes per index task.",
     modalities: ["Text", "Vision", "Video"],
     benchmarks: {},
     links: {
@@ -4215,6 +4215,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-11-19",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 39 (was 43 on v5.0.2) at $3.72 and 23.8 minutes per task; the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2",
+        ],
+      },
       {
         date: "2026-12-02",
         summary: "Independent results refreshed to Intelligence Index v5.0.2: time per index task reads 20.2 minutes (was 30.8) at $3.27, and the index score stays 43.",
@@ -13529,7 +13536,7 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 4.0, output: 20.0 },
-    highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 60 on Artificial Analysis Intelligence Index v5.0.2, with state-of-the-art cybersecurity; $4/$20 per 1M tokens from Dec 1, 2026 (cached input $0.20; the introductory $2/$10 ended Nov 30, 2026).",
+    highlight: "Now generally available (Nov 10, 2026) to developers, enterprises, scientists, and consumers; Google DeepMind's strongest model - 55 on Artificial Analysis Intelligence Index v5.1, with state-of-the-art cybersecurity; $4/$20 per 1M tokens from Dec 1, 2026 (cached input $0.20; the introductory $2/$10 ended Nov 30, 2026).",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
       terminalBench: "66.2% (Terminal-Bench 4.1, AA)",
@@ -13679,6 +13686,13 @@ export const modelsData: ModelItem[] = [
     verificationStatus: "verified",
     changeLog: [
       {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 55 (was 60 on v5.0.2); the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon",
+        ],
+      },
+      {
         date: "2026-12-02",
         summary: "Independent results refreshed to Intelligence Index v5.0.2: Terminal-Bench 4.1 reads 66.2% (was 65.2% on 4.0) and the index stays 60. The lab benchmark field now cites the 4.1 independent reading.",
         sources: [
@@ -13770,7 +13784,7 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 1.5, output: 7.5 },
-    highlight: "Released Nov 12, 2026 and available the same day in the Gemini API, Google AI Studio, the Gemini app, Google Search, Google Antigravity, Gemini for business and Google Sheets; Gemini 4 Hydrogen is Google DeepMind's fast execution tier, adapted from Gemini 4 Carbon, with a unified 1M-token context and flat pricing of $1.50/$7.50 per 1M tokens, scoring 51 on the Artificial Analysis Intelligence Index at its default high thinking level and 54 at xhigh against Gemini 4 Argon's 50.",
+    highlight: "Released Nov 12, 2026 and available the same day in the Gemini API, Google AI Studio, the Gemini app, Google Search, Google Antigravity, Gemini for business and Google Sheets; Gemini 4 Hydrogen is Google DeepMind's fast execution tier, adapted from Gemini 4 Carbon, with a unified 1M-token context and flat pricing of $1.50/$7.50 per 1M tokens, scoring 50 on the Artificial Analysis Intelligence Index v5.1 at xhigh.",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
       terminalBench: "57.0% (Terminal-Bench 4.1, cheating-adjusted)",
@@ -14012,6 +14026,13 @@ export const modelsData: ModelItem[] = [
     verificationStatus: "verified",
     changeLog: [
       {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 50 at xhigh (was 54 on v5.0.2); the highlight now cites the v5.1 reading. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen",
+        ],
+      },
+      {
         date: "2026-12-02",
         summary: "Independent results refreshed to Intelligence Index v5.0.2: Terminal-Bench 4.1 reads 55.1% (was 53.5% on 4.0) and the index stays 54.",
         sources: [
@@ -14057,7 +14078,7 @@ export const modelsData: ModelItem[] = [
     openWeights: false,
     license: "Proprietary API",
     pricing: { input: 3.0, output: 15.0 },
-    highlight: "Released Nov 18, 2026 and available the same day in the Gemini API, Google AI Studio, Gemini for business, Google Antigravity and the Gemini app; Gemini 4 Neon is Google DeepMind's balanced middle tier, adapted from Gemini 4 Carbon, with a unified 1M-token context, flat pricing of $3/$15 per 1M tokens (cached input $0.15), four thinking levels and a March 2026 knowledge cutoff. It scores 62 on the Artificial Analysis Intelligence Index v5.0.2 at xhigh, ranks #1 on the Artificial Analysis Coding Agent Index at 58.6, and Google reports a 32% lower cost per task than Carbon at the default high level; Carbon keeps the flagship label for the hardest long-horizon work.",
+    highlight: "Released Nov 18, 2026 and available the same day in the Gemini API, Google AI Studio, Gemini for business, Google Antigravity and the Gemini app; Gemini 4 Neon is Google DeepMind's balanced middle tier, adapted from Gemini 4 Carbon, with a unified 1M-token context, flat pricing of $3/$15 per 1M tokens (cached input $0.15), four thinking levels and a March 2026 knowledge cutoff. It scores 59 on the Artificial Analysis Intelligence Index v5.1 at xhigh, ranks #1 on the Artificial Analysis Coding Agent Index at 58.6, and Google reports a 32% lower cost per task than Carbon at the default high level; Carbon keeps the flagship label for the hardest long-horizon work.",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {
       terminalBench: "65.2% (Terminal-Bench 4.1, cheating-adjusted)",
@@ -14252,7 +14273,7 @@ export const modelsData: ModelItem[] = [
           accessedAt: "2026-11-19",
           sourceType: "model-card",
           live: true,
-          note: "Neon does not take the flagship label despite scoring 62 against Carbon's 60 on Intelligence Index v5.0.2: Google continues to sell Carbon as its most capable reasoning model and positions Neon as the balanced middle tier.",
+          note: "Neon does not take the flagship label: Google continues to sell Carbon as its most capable reasoning model and positions Neon as the balanced middle tier.",
         },
         {
           url: "https://ai.google.dev/gemini-api/docs/pricing",
@@ -14287,6 +14308,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-12-03",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 59 at xhigh (was 61 on v5.0.2); the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon",
+        ],
+      },
       {
         date: "2026-12-02",
         summary: "No longer the lab's newest release: Gemini 4 Live shipped on December 2, 2026 and takes the latest-checkpoint flag. Neon keeps its balanced-tier role and its price.",
@@ -15638,7 +15666,7 @@ export const modelsData: ModelItem[] = [
     license: "Z.ai API",
     pricing: { input: 1.4, output: 4.4 },
     highlight:
-      "Released Nov 23, 2026; Z.ai's first flagship on its Loop Transformer architecture, which runs 28 shared layers of the GLM-5 base model twice to add reasoning depth without adding parameters. Z.ai describes the 750B-scale model as reaching intelligence comparable to 2T-3T-parameter models, with a 1M-token context and 128K maximum output, taking text, image, video and file input and returning text at $1.40/$4.40 per 1M tokens (cached input $0.26). Artificial Analysis scores it 42 on its Intelligence Index, at $5.08 and 14.1 minutes per task.",
+      "Released Nov 23, 2026; Z.ai's first flagship on its Loop Transformer architecture, which runs 28 shared layers of the GLM-5 base model twice to add reasoning depth without adding parameters. Z.ai describes the 750B-scale model as reaching intelligence comparable to 2T-3T-parameter models, with a 1M-token context and 128K maximum output, taking text, image, video and file input and returning text at $1.40/$4.40 per 1M tokens (cached input $0.26). Artificial Analysis scores it 37 on its Intelligence Index v5.1, at $6.62 and 14.8 minutes per task.",
     modalities: ["Text", "Vision", "Video", "Code"],
     benchmarks: {},
     links: {
@@ -15776,6 +15804,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-12-06",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 37 (was 42 on v5.0.2) at $6.62 and 14.8 minutes per task; the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4",
+        ],
+      },
       {
         date: "2026-12-06",
         summary: "Initial registry entry: 1M context, 128K output, 750B looped base, multimodal input, $1.40/$4.40 pricing and flagship status read from Z.ai's guide, pricing page and technical blog; independent results read from Artificial Analysis. Z.ai's blog is dated 2026-11-23 while Artificial Analysis and Mistral Cloud report API availability on 2026-12-02; the record keeps the lab's own publication date. GLM 5.3 is marked superseded and GLM 5.3 Flash loses the latest-checkpoint label.",
@@ -16163,7 +16198,7 @@ export const modelsData: ModelItem[] = [
     license: "Apache 2.0",
     pricing: { input: 0.06, output: 0.36 },
     highlight:
-      "Released Dec 2026; the first open-weights model in the Qwen4 series, using the same hybrid linear-plus-sparse attention architecture as Qwen4-Max. It carries 35B total parameters with 3B active per token, an extra 20B of n-gram embeddings and 2B of multi-token-prediction weights, native text, image and video input, and a 1,048,576-token context at $0.06/$0.36 per 1M tokens with $0.003 cache reads. Weights are on Hugging Face under Apache 2.0; Artificial Analysis scores it 25 on its Intelligence Index at $0.55 and 15.2 minutes per task.",
+      "Released Dec 2026; the first open-weights model in the Qwen4 series, using the same hybrid linear-plus-sparse attention architecture as Qwen4-Max. It carries 35B total parameters with 3B active per token, an extra 20B of n-gram embeddings and 2B of multi-token-prediction weights, native text, image and video input, and a 1,048,576-token context at $0.06/$0.36 per 1M tokens with $0.003 cache reads. Weights are on Hugging Face under Apache 2.0; Artificial Analysis scores it 24 on its Intelligence Index v5.1 at $0.71 and 46.4 minutes per task.",
     modalities: ["Text", "Vision", "Video", "Code"],
     benchmarks: {},
     links: {
@@ -16301,6 +16336,13 @@ export const modelsData: ModelItem[] = [
     verificationStatus: "verified",
     changeLog: [
       {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 24 (was 25 on v5.0.2) at $0.71 and 46.4 minutes per task; the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b",
+        ],
+      },
+      {
         date: "2026-12-06",
         summary: "Initial registry entry: architecture, parameter split, 1M context, modalities and Apache 2.0 weights read from Qwen's Hugging Face card; input/output limits and $0.06/$0.36 pricing read from the Qwen Cloud model page; independent results read from Artificial Analysis. The card states only December 2026, so the release day is taken from Artificial Analysis. Qwen4-Max keeps the flagship label but loses the latest-checkpoint label to this newer release.",
         sources: [
@@ -16332,7 +16374,7 @@ export const modelsData: ModelItem[] = [
     license: "Undisclosed (weights to be released)",
     pricing: { input: 0.8, output: 3.1 },
     highlight:
-      "Released Dec 4, 2026; MiniMax's 2.74T-parameter natively multimodal MoE flagship, with 66B active per token and a 1M-token context, at $0.80/$3.10 per 1M tokens and $0.05 cached input. MiniMax calls it the most intelligent model it has trained and says the weights will be open-sourced within weeks; until then it is served through the MiniMax API and OpenRouter. Independent evaluation puts M4 at 47 on the Artificial Analysis Intelligence Index, 56.1% on Terminal-Bench 4.1 and 43.7% on HLE-Diamond at $1.74 and 19.6 minutes per task.",
+      "Released Dec 4, 2026; MiniMax's 2.74T-parameter natively multimodal MoE flagship, with 66B active per token and a 1M-token context, at $0.80/$3.10 per 1M tokens and $0.05 cached input. MiniMax calls it the most intelligent model it has trained and says the weights will be open-sourced within weeks; until then it is served through the MiniMax API and OpenRouter. Independent evaluation puts M4 at 43 on the Artificial Analysis Intelligence Index v5.1, 56.1% on Terminal-Bench 4.1 and 43.7% on HLE-Diamond at $1.91 and 37.2 minutes per task.",
     modalities: ["Text", "Vision", "Video", "Code"],
     benchmarks: {},
     links: {
@@ -16541,6 +16583,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-12-08",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 43 (was 47 on v5.0.2) at $1.91 and 37.2 minutes per task; the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4",
+        ],
+      },
       {
         date: "2026-12-04",
         summary: "Initial registry entry: 2.74T total / 66B active parameters, 1M-token context, text/image/video input and $0.80/$3.10 pricing read from MiniMax's launch post, API docs and pricing page; the GitHub repository says the weights are not yet published and will follow. Independent results read from Artificial Analysis. Takes the flagship and latest-checkpoint flags from MiniMax M3.1 Flash, which stays the low-cost agent tier.",
@@ -17241,7 +17290,7 @@ export const modelsData: ModelItem[] = [
     license: "Mistral 5 Ecosystem Open Weight License",
     pricing: { input: 0.21, output: 0.6 },
     highlight:
-      "Released Dec 17, 2026 in preview; the larger of Mistral's two Mistral 5 (NemoChonk) open-weight models, a 422B-total / 24B-active MoE jointly pre-trained with NVIDIA through the Nemotron Coalition and post-trained by Mistral, with a 1M-token context, up to 256K output tokens, and text and image input. Mistral API preview pricing is $0.21 per 1M input tokens ($0.025 cached) and $0.60 per 1M output tokens under the Mistral 5 Ecosystem Open Weight License; weights are on Hugging Face. Artificial Analysis scores it 40 on its Intelligence Index at max reasoning, and Mistral reports it solves 77% of 200 held-out merged PRs from its own monorepo.",
+      "Released Dec 17, 2026 in preview; the larger of Mistral's two Mistral 5 (NemoChonk) open-weight models, a 422B-total / 24B-active MoE jointly pre-trained with NVIDIA through the Nemotron Coalition and post-trained by Mistral, with a 1M-token context, up to 256K output tokens, and text and image input. Mistral API preview pricing is $0.21 per 1M input tokens ($0.025 cached) and $0.60 per 1M output tokens under the Mistral 5 Ecosystem Open Weight License; weights are on Hugging Face. Artificial Analysis scores it 37 on its Intelligence Index v5.1 at max reasoning, and Mistral reports it solves 77% of 200 held-out merged PRs from its own monorepo.",
     modalities: ["Text", "Vision", "Code"],
     benchmarks: {},
     links: {
@@ -17423,6 +17472,13 @@ export const modelsData: ModelItem[] = [
     verificationStatus: "verified",
     changeLog: [
       {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 37 (was 40 on v5.0.2) at max reasoning; the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        ],
+      },
+      {
         date: "2026-12-17",
         summary: "Initial registry entry: release date, 422B/24B-active MoE architecture, 1M context, 256K maximum output, text and image input, $0.21/$0.60 preview pricing ($0.025 cached input) and the Mistral 5 Ecosystem Open Weight License read from Mistral's launch post, model docs and Hugging Face card. Jointly pre-trained with NVIDIA through the Nemotron Coalition. Takes the latest-checkpoint flag from Voxtral Transcribe 3; Mistral Large 4 remains the flagship while Mistral 5 is in preview. The independent Artificial Analysis row records all ten suite tests at max reasoning.",
         sources: [
@@ -17453,7 +17509,7 @@ export const modelsData: ModelItem[] = [
     license: "Mistral 5 Ecosystem Open Weight License",
     pricing: { input: 0.105, output: 0.3 },
     highlight:
-      "Released Dec 17, 2026 in preview alongside Mistral 5 Flash; the smaller Mistral 5 (NemoChonk) open-weight model, a 95B-total / 7B-active MoE jointly pre-trained with NVIDIA through the Nemotron Coalition and post-trained by Mistral, with a 1M-token context, up to 256K output tokens, and text and image input. Mistral says it runs on a single NVIDIA Hopper GPU. Mistral API preview pricing is $0.105 per 1M input tokens ($0.0125 cached) and $0.30 per 1M output tokens under the Mistral 5 Ecosystem Open Weight License; weights are on Hugging Face. Artificial Analysis scores it 36 on its Intelligence Index at max reasoning.",
+      "Released Dec 17, 2026 in preview alongside Mistral 5 Flash; the smaller Mistral 5 (NemoChonk) open-weight model, a 95B-total / 7B-active MoE jointly pre-trained with NVIDIA through the Nemotron Coalition and post-trained by Mistral, with a 1M-token context, up to 256K output tokens, and text and image input. Mistral says it runs on a single NVIDIA Hopper GPU. Mistral API preview pricing is $0.105 per 1M input tokens ($0.0125 cached) and $0.30 per 1M output tokens under the Mistral 5 Ecosystem Open Weight License; weights are on Hugging Face. Artificial Analysis scores it 33 on its Intelligence Index v5.1 at max reasoning.",
     modalities: ["Text", "Vision", "Code"],
     benchmarks: {},
     links: {
@@ -17634,6 +17690,13 @@ export const modelsData: ModelItem[] = [
     lastVerifiedAt: "2026-12-18",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2026-12-20",
+        summary: "Independent results refreshed to Artificial Analysis Intelligence Index v5.1: the index reads 33 (was 36 on v5.0.2) at max reasoning; the highlight now cites v5.1. The evaluator changed its test suite, so v5.1 scores are not comparable with v5.0.2.",
+        sources: [
+          "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        ],
+      },
       {
         date: "2026-12-17",
         summary: "Initial registry entry: release date, 95B/7B-active MoE architecture, 1M context, 256K maximum output, text and image input, single-Hopper-GPU deployment, $0.105/$0.30 preview pricing ($0.0125 cached input) and the Mistral 5 Ecosystem Open Weight License read from Mistral's launch post, model docs and Hugging Face card. Jointly pre-trained with NVIDIA through the Nemotron Coalition. Ships the same day as Mistral 5 Flash, which takes the latest-checkpoint flag; Mistral Large 4 remains the flagship. The independent Artificial Analysis row records all ten suite tests at max reasoning.",

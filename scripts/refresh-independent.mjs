@@ -28,7 +28,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
-import { matchesLabel, parseComparison, parseModelVariants } from "./lib/aa-table.mjs"
+import { matchesLabel, parseComparison, parseModelVariants, parseSuite } from "./lib/aa-table.mjs"
 
 const require = createRequire(import.meta.url)
 const ts = require("typescript")
@@ -95,11 +95,28 @@ function recordChange(record, key, next, isMeta) {
 }
 
 for (const [url, records] of pages) {
-  let parsed
+  let html
   try {
-    parsed = parseComparison(await fetchPage(url))
+    html = await fetchPage(url)
   } catch (error) {
     for (const r of records) unread.push(`${r.modelId}: page not readable (${error.message})`)
+    continue
+  }
+  // A new evaluator suite is a new ruler, not a routine value change. Stop
+  // before producing a wall of diffs: the registry must move its suite label,
+  // recalibrate Meridian (new version + ledger) and migrate every row on purpose.
+  const pageSuite = parseSuite(html)
+  if (pageSuite && pageSuite !== INDEPENDENT_EVALUATOR.suite) {
+    console.error(`Evaluator suite changed: the page reports "${pageSuite}" but the registry is on "${INDEPENDENT_EVALUATOR.suite}".`)
+    console.error("Migrate the suite deliberately: update INDEPENDENT_EVALUATOR.suite and the scored tests, refresh the rows,")
+    console.error("bump MERIDIAN_VERSION, run scripts/calibrate-meridian.js --write, then test-meridian --write-ledger and re-sign the snapshot.")
+    process.exit(2)
+  }
+  let parsed
+  try {
+    parsed = parseComparison(html)
+  } catch (error) {
+    for (const r of records) unread.push(`${r.modelId}: page not parseable (${error.message})`)
     continue
   }
   if (!parsed || parsed.columns.length === 0) {

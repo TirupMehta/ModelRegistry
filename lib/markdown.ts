@@ -6,7 +6,7 @@ import path from "node:path"
 import snapshotManifestJson from "@/public/verify/manifest.json"
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/site"
 import { REPO_URL } from "@/lib/github"
-import { formatPrice, isUsdPriced, priceSymbol } from "@/lib/utils"
+import { formatPriceLong, isUsdPriced, priceSymbol } from "@/lib/utils"
 import { activePromo } from "@/lib/promo"
 import { CONTESTED_SPREAD, MIN_TESTS_FOR_STANDING, STANDING_VERSION } from "@/lib/standing"
 import { buildIndependentStanding } from "@/lib/independent"
@@ -15,6 +15,7 @@ import { buildAgreement } from "@/lib/agreement"
 import { LEADERBOARD_VERSION, MIN_COHORT_SIZE, leaderboardStats } from "@/lib/leaderboards"
 import { splitLineup } from "@/lib/currency"
 import { bestPageTitle, bestSlug, buildBestAnswers } from "@/lib/best"
+import { buildSpecialistBoards, specialistBoardBySlug, specialistCell, specialistLeadValue } from "@/lib/specialist"
 import { costStory, labClaimStory } from "@/lib/insights"
 import { buildComparison, compareHref, publishedComparisons, resolveComparison } from "@/lib/seo"
 import { IRT_COHORTS, IRT_COUNTS, IRT_METHOD, IRT_SCORES } from "@/data/irt-scores"
@@ -65,7 +66,7 @@ function table(headers: string[], rows: string[][]): string {
 }
 
 function pricingLabel(m: (typeof modelsData)[number]): string {
-  return formatPrice(m)
+  return formatPriceLong(m)
 }
 
 const DATASET_FACTS = (() => {
@@ -160,6 +161,7 @@ All of the above are free, unauthenticated, and read-only. Send
 - Flagships: ${SITE_URL}/flagships
 - Laboratories: ${SITE_URL}/companies
 - Best model by task: ${SITE_URL}/best
+- Specialist boards: ${SITE_URL}/best/voice (voice), ${SITE_URL}/best/video (text-to-video), ${SITE_URL}/best/decisions (decision models)
 - Pricing comparison: ${SITE_URL}/pricing
 - Context windows: ${SITE_URL}/context
 - Open weights and licenses: ${SITE_URL}/licenses
@@ -661,7 +663,7 @@ ${model.highlight}
 | Context window | ${model.contextWindow} |
 | Max output | ${model.maxOutputTokens} |
 | Parameters | ${model.parameters} |
-| Pricing | ${formatPrice(model)} |
+| Pricing | ${formatPriceLong(model)} |
 | License | ${model.license} |
 | Modalities | ${model.modalities.join(", ")} |
 | Sources | ${model.sources.length} primary source${model.sources.length === 1 ? "" : "s"} (last checked ${model.lastVerifiedAt}) |
@@ -1246,6 +1248,17 @@ ${answer.caveat}`
 
 ${sections}
 
+## Specialist boards
+
+${buildSpecialistBoards()
+    .map((board) => {
+      const leader = board.entries[0]
+      return `- [${board.shortTitle}](${SITE_URL}${board.path}): ${board.title}. ${
+        leader ? `${leader.model.name} leads at ${specialistLeadValue(board)} among ${board.entries.length} current models.` : "No published reading yet."
+      }`
+    })
+    .join("\n")}
+
 ## What is the best AI model overall?
 
 The highest overall score is the first answer above, but no model leads every test and the highest scorer is rarely the best value. Use the task closest to your work.
@@ -1285,6 +1298,48 @@ ${answer.caveat}
 Dataset revision ${datasetRevision.datasetVersion}, revised ${REVISED_LABEL}.
 
 ${resourceLinks(`/best/${slug}`)}
+`
+  return { status: 200, body }
+}
+
+function specialistBoardDocument(slug: string): MarkdownDocument | null {
+  const board = specialistBoardBySlug(slug)
+  if (!board) return null
+  const leader = board.entries[0]
+  const answer = leader
+    ? `${leader.model.name} leads with ${specialistLeadValue(board)} on ${board.measure} among ${board.entries.length} current models with a published reading in this registry.`
+    : `No current model has a published reading on ${board.measure} yet.`
+  const headers = ["Place", "Model", "Laboratory", ...board.columns.map((column) => column.label)]
+  const rows = board.entries.map((entry) => [
+    String(entry.fieldRank),
+    `[${entry.model.name}](${SITE_URL}/models/${entry.model.id})`,
+    entry.model.companyName,
+    ...board.columns.map((column) => specialistCell(entry, column)),
+  ])
+  const notes = board.entries
+    .map((entry) => `- ${entry.model.name}: ${entry.sourceNote} As printed: ${entry.displayValue}.`)
+    .join("\n")
+  const body = `# ${board.title}
+
+${answer}
+
+${board.lead}
+
+## Ranking
+
+${table(headers, rows)}
+
+Place counts only the models tracked here. ${board.caveat}
+
+Source: [${board.sourceName}](${board.sourceUrl}), read ${board.retrievedAt}. Values are copied as the evaluator prints them; ModelRegistry does not reproduce the benchmark.
+
+Evaluator notes:
+
+${notes}
+
+Dataset revision ${datasetRevision.datasetVersion}, revised ${REVISED_LABEL}.
+
+${resourceLinks(board.path)}
 `
   return { status: 200, body }
 }
@@ -1951,7 +2006,8 @@ export function renderMarkdown(pathname: string): MarkdownDocument {
 
   const bestMatch = /^\/best\/([^/]+)$/.exec(path)
   if (bestMatch) {
-    const doc = bestTaskDocument(decodeURIComponent(bestMatch[1]))
+    const slug = decodeURIComponent(bestMatch[1])
+    const doc = specialistBoardDocument(slug) ?? bestTaskDocument(slug)
     return withLlmsDirective(doc ?? notFoundDocument(path, "No best-by-task page has that slug."))
   }
 

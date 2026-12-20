@@ -6,79 +6,79 @@
  * Adding a model never changes these numbers. They change only when the
  * evaluator publishes a new test or suite, or when a new calibration epoch is
  * declared on purpose (which bumps MERIDIAN_VERSION and rewrites the ledger).
- * Reference field: 31 current models reporting at least 7 tests on 2026-12-02.
+ * Reference field: 35 current models reporting at least 7 tests on 2026-12-20.
  */
 import type { Calibration } from "@/lib/meridian"
 
 export const meridianCalibration: Calibration = {
-  version: "4.0.0",
-  suite: "Intelligence Index v5.0.2",
-  calibratedAt: "2026-12-02",
+  version: "5.0.0",
+  suite: "Intelligence Index v5.1",
+  calibratedAt: "2026-12-20",
   tests: {
     "independent::terminalBench41": {
       transform: "logit",
-      location: -0.430948,
-      scale: 1.109042,
-      n: 32
+      location: -0.182587,
+      scale: 0.971386,
+      n: 36
     },
     "independent::hleDiamond": {
       transform: "logit",
-      location: -0.902963,
-      scale: 1.008021,
-      n: 32
-    },
-    "independent::automationBench": {
-      transform: "logit",
-      location: 0.676721,
-      scale: 0.464771,
-      n: 32
+      location: -0.794102,
+      scale: 1.065833,
+      n: 36
     },
     "independent::aaBriefcase": {
       transform: "identity",
-      location: 1514,
-      scale: 176.4294,
-      n: 32
+      location: 1567.5,
+      scale: 161.6034,
+      n: 36
     },
     "independent::omniscience": {
       transform: "identity",
-      location: 24,
-      scale: 29.652,
-      n: 32
-    },
-    "independent::gdpPdf": {
-      transform: "logit",
-      location: -1.330974,
-      scale: 0.4965,
-      n: 32
+      location: 16.5,
+      scale: 21.4977,
+      n: 36
     },
     "independent::frontierCode": {
       transform: "logit",
-      location: -0.994623,
-      scale: 0.811442,
-      n: 31
-    },
-    "independent::critPt": {
-      transform: "logit",
-      location: -0.447312,
-      scale: 0.811569,
-      n: 31
+      location: -0.934562,
+      scale: 0.722397,
+      n: 35
     },
     "independent::terminalBenchScience": {
       transform: "logit",
-      location: -1.417843,
-      scale: 2.298082,
+      location: -1.213966,
+      scale: 2.339442,
+      n: 35
+    },
+    "independent::automationBench": {
+      transform: "logit",
+      location: 0.721785,
+      scale: 0.700532,
+      n: 35
+    },
+    "independent::gdpPdf": {
+      transform: "logit",
+      location: -0.430529,
+      scale: 0.280756,
       n: 31
+    },
+    "independent::frontierPhysics": {
+      transform: "logit",
+      location: -2.944439,
+      scale: 1.507345,
+      n: 29
     },
     "independent::arenaText": {
       transform: "identity",
-      location: 1472,
-      scale: 50.4084,
-      n: 17
+      location: 1464,
+      scale: 56.3388,
+      n: 15
     }
   },
   composite: {
-    mean: -0.054294,
-    sd: 0.840653
+    mean: -0.118842,
+    sd: 0.864752
   },
-  noise: 0.558689
+  noise: 0.60229
 }

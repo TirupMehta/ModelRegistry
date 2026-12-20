@@ -11,6 +11,7 @@ import { EPOCH_EVALUATOR } from "@/data/epoch-eci"
 import { buildAgreement } from "@/lib/agreement"
 import { splitLineup } from "@/lib/currency"
 import { leaderboardStats, LEADERBOARD_VERSION, MIN_COHORT_SIZE } from "@/lib/leaderboards"
+import { specialistStanding } from "@/lib/specialist"
 import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
@@ -170,6 +171,7 @@ export async function GET() {
       score: row.score,
       leading: row.leading,
     })),
+    specialist: specialistStanding(modelsData),
     superseded: lineup.superseded.map(({ model, successor }) => ({
       model: model.name,
       id: model.id,

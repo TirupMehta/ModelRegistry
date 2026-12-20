@@ -3,9 +3,12 @@ import { Metadata } from "next"
 import Link from "next/link"
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
+import { providerApiIds } from "@/data/api-ids"
 import { resolveAlias } from "@/lib/canonical"
 import { activePromo } from "@/lib/promo"
 import { resolveCompanyFallback } from "@/lib/model-fallback"
+import { independentFor } from "@/lib/independent"
+import { specialistBoardForModel } from "@/lib/specialist"
 import { modelSiblings, modelFolio } from "@/lib/registry"
 import { articleShareFields } from "@/lib/share"
 import { ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from "@/lib/entities"
@@ -171,6 +174,9 @@ export default async function ModelPage({ params }: Props) {
   const siblings = modelSiblings(model, 3, modelsData)
   const { folio, folioId } = modelFolio(model.id, modelsData)
   const promoEndsAt = activePromo(model, new Date().toISOString().slice(0, 10))?.endsAt ?? null
+  const independentTerminalBench = independentFor(model.id)?.values.terminalBench41
+  const verifiedApiIds = providerApiIds.filter((entry) => entry.modelId === model.id).map((entry) => entry.id)
+  const specialistBoard = specialistBoardForModel(model.id)
 
   return (
     <>
@@ -192,8 +198,15 @@ export default async function ModelPage({ params }: Props) {
           flagship: model.isCompanyFlagship,
         }}
       />
-      <ModelPageView model={model} siblings={siblings} folio={folio} folioId={folioId} promoEndsAt={promoEndsAt} footer={<ModelProvenance model={model} />}>
+      <ModelPageView model={model} siblings={siblings} folio={folio} folioId={folioId} promoEndsAt={promoEndsAt} independentTerminalBench={independentTerminalBench} verifiedApiIds={verifiedApiIds} footer={<ModelProvenance model={model} />}>
         <ModelOpenWeights model={model} />
+        {specialistBoard && (
+          <p className="mb-8 text-body">
+            <Link href={specialistBoard.path} className="text-accent-ink underline-offset-4 hover:underline">
+              {model.name} on the independent {specialistBoard.label} board
+            </Link>
+          </p>
+        )}
         <ModelApiIds model={model} />
         <ModelPositions model={model} />
         <ModelFaq model={model} />

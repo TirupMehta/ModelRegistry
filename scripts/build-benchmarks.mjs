@@ -43,7 +43,7 @@ const DOMAIN_BY_INDEPENDENT_KEY = {
   automationBench: "agentic",
   frontierCode: "coding",
   hleDiamond: "reasoning",
-  critPt: "reasoning",
+  frontierPhysics: "reasoning",
   omniscience: "knowledge",
   gdpPdf: "knowledge",
   aaBriefcase: "instruction_following",
@@ -61,7 +61,7 @@ const DOMAIN_BY_LAB_KEY = {
 
 /** Only where the evaluator's own description states tool use. */
 const TOOL_MODE_BY_INDEPENDENT_KEY = {
-  critPt: "tools",
+  frontierPhysics: "tools",
 }
 
 const FLOOR_CEILING_BY_UNIT = {

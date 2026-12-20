@@ -6,6 +6,7 @@ import { safeJsonLd } from "@/lib/utils"
 import { SITE, breadcrumbList, faqPage } from "@/lib/seo"
 import { bestSlug, buildBestAnswers } from "@/lib/best"
 import { INDEPENDENT_EVALUATOR, buildIndependentBoards } from "@/lib/independent"
+import { buildSpecialistBoards, specialistLeadValue } from "@/lib/specialist"
 import { modelsData } from "@/data/models"
 import ModelPicker, { type PickerModel, type PickerTest } from "@/components/model-picker"
 import RankingsSwitcher from "@/components/rankings-switcher"
@@ -41,7 +42,7 @@ const SHORT_LABEL: Record<string, string> = {
   hleDiamond: "Expert questions",
   automationBench: "Business automation",
   omniscience: "Reliability",
-  critPt: "Physics",
+  frontierPhysics: "Physics",
   terminalBenchScience: "Science workflows",
   aaBriefcase: "Long deliverables",
   gdpPdf: "Long documents",
@@ -60,7 +61,7 @@ export default function BestPage() {
     hleDiamond: "Hard expert questions",
     automationBench: "Automating business workflows",
     omniscience: "Factual reliability",
-    critPt: "Research-level physics",
+    frontierPhysics: "Research-level physics",
     terminalBenchScience: "Scientific workflows",
     aaBriefcase: "Long business deliverables",
     gdpPdf: "Long professional documents",
@@ -239,6 +240,40 @@ export default function BestPage() {
             </article>
           ))}
         </div>
+
+        <section id="specialist-boards" className="mt-12 scroll-mt-24">
+          <h2 className="mb-2 font-display text-heading font-semibold tracking-tight text-fg-strong">
+            Specialist boards: voice, video and decision models
+          </h2>
+          <p className="mb-4 max-w-2xl text-body leading-6 text-fg">
+            Models that do not answer in prose have their own evaluator boards. Each ranks current models on one
+            published score, copied as printed with the evaluator&apos;s own place and metrics.
+          </p>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {buildSpecialistBoards().map((board) => {
+              const leader = board.entries[0]
+              return (
+                <li key={board.id}>
+                  <Link
+                    href={board.path}
+                    className="tile-link flex h-full flex-col justify-between gap-3 px-4 py-3.5 text-body"
+                  >
+                    <span>
+                      <span className="block text-small text-fg-muted">{board.kicker}</span>
+                      <span className="mt-1 block text-title font-semibold tracking-tight text-fg-strong">
+                        {board.shortTitle}
+                      </span>
+                    </span>
+                    <span className="flex items-baseline justify-between gap-2 text-small text-fg-muted">
+                      <span className="min-w-0 truncate">{leader ? leader.model.name : "No reading yet"}</span>
+                      <span className="shrink-0 tabular-nums text-fg-strong">{specialistLeadValue(board)}</span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
 
         <section className="mt-12">
           <h2 className="text-title font-display font-semibold tracking-tight text-fg-strong mb-2">

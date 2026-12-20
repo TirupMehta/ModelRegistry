@@ -4,6 +4,7 @@ import { companies } from "@/data/companies";
 import { datasetRevision } from "@/data/revision";
 import { compareSlug, publishedComparisons } from "@/lib/seo";
 import { bestSlug, buildBestAnswers } from "@/lib/best";
+import { buildSpecialistBoards } from "@/lib/specialist";
 import { buildAlternatives, hasAlternatives } from "@/lib/alternatives";
 import { SITE_URL } from "@/lib/site";
 
@@ -225,6 +226,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
+  // 5b. Specialist boards (voice, video, decision models): one evaluator board
+  //     per non-text model family, with the same freshness as the task pages.
+  const specialistRoutes: MetadataRoute.Sitemap = buildSpecialistBoards().map(
+    (board) => ({
+      url: `${baseUrl}${board.path}`,
+      lastModified: revisedAt,
+      changeFrequency: "daily",
+      priority: 0.85,
+    }),
+  );
+
   // 6. Alternatives pages ("X alternatives"): advertised for flagship models
   //    with at least three real options. The rest of the route stays indexable
   //    but unlisted - one page per model answers a real query, so it is not
@@ -257,6 +269,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...proseRoutes,
     ...insightRoutes,
     ...bestRoutes,
+    ...specialistRoutes,
     ...labRoutes,
     ...modelRoutes,
     ...alternativeRoutes,

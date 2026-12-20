@@ -41,7 +41,7 @@ import { MeridianInputError } from "./meridian"
  * page says so.
  */
 
-export const INDEPENDENT_VERSION = "1.1.0"
+export const INDEPENDENT_VERSION = "1.2.0"
 
 const Z95 = 1.96
 

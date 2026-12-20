@@ -32,22 +32,22 @@ export interface LeaderboardSectionMethodology {
 export const leaderboardMethodology: Record<string, LeaderboardSectionMethodology> = {
   reasoning: {
     basis:
-      "Highest scores on the Artificial Analysis Intelligence Index v5.0.2 among current models, run by the evaluator on the same tasks for every model. Not a universal 'best model' title.",
-    evaluatedAt: "2026-12-12",
+      "Highest scores on the Artificial Analysis Intelligence Index v5.1 among current models, run by the evaluator on the same tasks for every model. Scores on v5.1 are not comparable with v5.0.2 because the evaluator changed its test suite. Not a universal 'best model' title.",
+    evaluatedAt: "2026-12-20",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'highest published score in this comparison'. Never 'best reasoning model'.",
   },
   coding: {
     basis:
       "Highest scores on FrontierCode 2.0 among current models: real open-source repository tasks graded on whether a maintainer would merge the change, run independently by Artificial Analysis. Many are statistically tied; see the best-by-task page.",
-    evaluatedAt: "2026-12-12",
+    evaluatedAt: "2026-12-20",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'highest published score in this comparison'. Never 'best coding model'.",
   },
   value: {
     basis:
-      "Models on the cost frontier: no other current model scores higher on the independent Intelligence Index for less cost per task. Cost counts the reasoning tokens a model spends.",
-    evaluatedAt: "2026-12-02",
+      "Models on the cost frontier: no other current model scores higher on the independent Intelligence Index v5.1 for less cost per task. Cost counts the reasoning tokens a model spends.",
+    evaluatedAt: "2026-12-20",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'on the cost frontier'. Never 'best value model'.",
   },

@@ -3,7 +3,7 @@ import Link from "next/link"
 import Header from "@/components/header"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
-import { isUsdPriced, priceSymbol, safeJsonLd, formatDate } from "@/lib/utils"
+import { formatPriceLong, isUsdPriced, safeJsonLd, formatDate } from "@/lib/utils"
 import { activePromo } from "@/lib/promo"
 import { ArrowUpRight } from "lucide-react"
 import { Disclosure, PageHeader } from "@/components/ui"
@@ -162,7 +162,7 @@ export default function PricingPage() {
                       )}
                     </span>
                     <span className="ml-auto shrink-0 text-body tabular-nums text-fg">
-                      {usd(m.pricing.input, priceSymbol(m))} in / {usd(m.pricing.output, priceSymbol(m))} out {m.pricingUnit ?? "per 1M tokens"}
+                      {formatPriceLong(m)}
                     </span>
                   </li>
                 )

@@ -38,7 +38,7 @@ const TEXT_TESTS = [
   "omniscience",
   "gdpPdf",
   "hleDiamond",
-  "critPt",
+  "frontierPhysics",
   "terminalBenchScience",
 ]
 const REQUIRED_TEXT = ["name", "version", "releaseDate", "contextWindow", "maxOutputTokens", "parameters", "license", "highlight", "categoryLabel", "statusBadge"]

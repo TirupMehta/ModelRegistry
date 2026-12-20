@@ -6,7 +6,7 @@ import type { ModelListItem } from "@/lib/model-list"
 import { companies } from "@/data/companies"
 import ModelFilterControls from "@/components/model-filter-controls"
 import { DEFAULT_MODEL_FILTERS, filterModels, type ModelFilters } from "@/lib/model-filters"
-import { priceSymbol } from "@/lib/utils"
+import { formatPriceLong } from "@/lib/utils"
 
 export default function FlagshipsClient({ models }: { models: ModelListItem[] }) {
   const [filters, setFilters] = useState<ModelFilters>(DEFAULT_MODEL_FILTERS)
@@ -31,7 +31,7 @@ export default function FlagshipsClient({ models }: { models: ModelListItem[] })
           </Link>
           <div className="flex items-baseline justify-end gap-3 text-small font-sans tabular-nums">
             <span className="font-medium text-fg">
-              {priceSymbol(model)}{model.pricing.input}/{priceSymbol(model)}{model.pricing.output}
+              {formatPriceLong(model)}
             </span>
             {model.primarySourceUrl && <a href={model.primarySourceUrl} target="_blank" rel="noopener noreferrer" className="text-caption text-accent-ink hover:underline underline-offset-2">Source</a>}
           </div>

@@ -6,7 +6,7 @@ import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
 import { modelFolio } from "@/lib/registry"
-import { benchPretty, formatPrice, priceSymbol } from "@/lib/utils"
+import { benchPretty, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
 import { pageCard } from "@/lib/share"
 import { buildIndependentStanding } from "@/lib/independent"
 import type { ModelItem } from "@/data/models"
@@ -234,7 +234,7 @@ export async function GET(req: NextRequest) {
         const company = companies[m.companyId]
         const lines = [
           `${compactContext(m)} context`,
-          m.openWeights ? "Open weights" : formatPrice(m),
+          m.openWeights ? "Open weights" : formatPriceLong(m),
           row ? `ModelRegistry Score ${row.standing} ±${Math.round((row.band[1] - row.band[0]) / 2)}` : "No cross-test score",
         ]
         return (
@@ -319,7 +319,7 @@ export async function GET(req: NextRequest) {
         return ctxShort
       })()
       const ctxClean = !ctxShort.includes("(") && ctxShort.length <= 10
-      const priceFull = model.openWeights ? "Open weights" : formatPrice(model)
+      const priceFull = model.openWeights ? "Open weights" : formatPriceLong(model)
       const benchValue = benchPick ? String(benchPick[1]) : ""
       const benchParen = benchValue.match(/^(.*?)\s*\(([^)]+)\)\s*$/)
       const benchScore = benchParen ? benchParen[1].trim() : benchValue
@@ -335,8 +335,8 @@ export async function GET(req: NextRequest) {
         sigBig = ctxCompact
         sigSmall = "context"
       } else {
-        sigBig = `${priceSymbol(model)}${model.pricing.input}`
-        sigSmall = "API input"
+        sigBig = formatPriceCompact(model)
+        sigSmall = model.pricingUnit ? priceUnitCaption(model) : "API input"
       }
 
       const specLines = [

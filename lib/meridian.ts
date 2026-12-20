@@ -34,7 +34,7 @@
  * and never scored as a guess.
  */
 
-export const MERIDIAN_VERSION = "4.0.0"
+export const MERIDIAN_VERSION = "5.0.0"
 
 /** Past this many standard deviations an individual test's z grows logarithmically. */
 export const SOFT_LIMIT = 2.5

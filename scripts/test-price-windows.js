@@ -176,6 +176,54 @@ check(
     .every((s) => isDate(s.promoEndsAt)),
 )
 
+// Source-freshness queue: the same dated facts, turned into a worklist.
+console.log("\nSource-freshness queue")
+const { load: loadModule } = require("./lib/ts-load")
+const { buildFreshnessQueue } = loadModule("lib/freshness.ts")
+const fixtureModels = [
+  {
+    id: "a",
+    name: "Model A",
+    lastVerifiedAt: "2026-11-01",
+    sources: [{ sourceType: "pricing", url: "https://example.com/a" }],
+    fieldSources: { pricing: [{ promoEndsAt: "2026-12-31" }] },
+  },
+  {
+    id: "b",
+    name: "Model B",
+    lastVerifiedAt: "2026-12-01",
+    sources: [{ sourceType: "announcement", url: "https://example.com/b" }],
+    fieldSources: { releaseDate: [{ url: "https://example.com/b" }] },
+  },
+  { id: "c", name: "Model C", lastVerifiedAt: "2026-12-05", sources: [], fieldSources: {} },
+]
+const queue = buildFreshnessQueue(fixtureModels, { today: "2026-12-07", reviewWindowDays: 30, dueSoonDays: 30 })
+check(
+  "freshness flags a promo window closing inside 30 days",
+  queue.promos.length === 1 && queue.promos[0].endsAt === "2026-12-31" && queue.promos[0].daysLeft === 24 && queue.promos[0].dueSoon === true,
+)
+check(
+  "freshness flags records older than the review window",
+  queue.stale.length === 1 && queue.stale[0].modelId === "a" && queue.stale[0].daysSince === 36,
+)
+check("freshness reports the oldest source review", queue.oldestReview?.modelId === "a" && queue.oldestReview?.lastVerifiedAt === "2026-11-01")
+check(
+  "freshness flags records missing a citation block",
+  queue.citationGaps.length === 1 && queue.citationGaps[0].modelId === "c" && queue.citationGaps[0].missing.includes("sources"),
+)
+const liveQueue = buildFreshnessQueue(modelsData, { today: todayIso, reviewWindowDays: 30, dueSoonDays: 30 })
+const oldestInData = modelsData.reduce((min, m) => (m.lastVerifiedAt < min ? m.lastVerifiedAt : min), modelsData[0].lastVerifiedAt)
+check(
+  "live queue reports the oldest review date and only open windows",
+  liveQueue.oldestReview?.lastVerifiedAt === oldestInData &&
+    liveQueue.promos.every((promo) => promo.endsAt >= todayIso && promo.daysLeft >= 0),
+)
+check(
+  "freshness script is wired into package.json",
+  fs.readFileSync(path.join(ROOT, "package.json"), "utf8").includes('"freshness": "node scripts/freshness.mjs"') &&
+    fs.existsSync(path.join(ROOT, "scripts/freshness.mjs")),
+)
+
 if (upcoming.length) {
   console.log("\n  Windows closing within 30 days (schedule the re-read):")
   for (const line of upcoming) console.log(`    - ${line}`)

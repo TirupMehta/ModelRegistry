@@ -157,11 +157,12 @@ export function isComparable(model: ModelItem): boolean {
  * inside one output class, so a reader never lands on a page that compares an
  * image generator with a reasoning model.
  */
-export type OutputClass = "text" | "image" | "video" | "speech" | "transcription"
+export type OutputClass = "text" | "image" | "video" | "speech" | "transcription" | "decision"
 
 export function outputClass(model: ModelItem): OutputClass {
   const haystack = `${model.categoryLabel} ${model.name}`.toLowerCase()
   if (/transcrib|speech[- ]to[- ]text/.test(haystack)) return "transcription"
+  if (/decision model|decision[- ]index/.test(haystack)) return "decision"
   if (/speech|voice|\blive\b/.test(haystack)) return "speech"
   if (/video/.test(haystack)) return "video"
   if (/image|imagen|banana/.test(haystack)) return "image"
@@ -174,6 +175,7 @@ export const OUTPUT_CLASS_LABEL: Record<OutputClass, string> = {
   video: "Video models",
   speech: "Voice models",
   transcription: "Transcription models",
+  decision: "Decision models",
 }
 
 /** Canonical, order-independent slug so /compare/a-vs-b == /compare/b-vs-a. */

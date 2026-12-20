@@ -42,6 +42,13 @@ export default function ModalitiesPage() {
           <Link href="/methodology" className="text-accent-ink hover:underline underline-offset-2">model pages</Link>{" "}
           and linked sources for details.
         </p>
+        <p className="mb-8 max-w-3xl text-small leading-6 text-fg-muted">
+          Ranked boards for models that do not answer in prose:{" "}
+          <Link href="/best/voice" className="text-accent-ink underline-offset-4 hover:underline">best voice model</Link>,{" "}
+          <Link href="/best/video" className="text-accent-ink underline-offset-4 hover:underline">best text-to-video model</Link>{" "}
+          and{" "}
+          <Link href="/best/decisions" className="text-accent-ink underline-offset-4 hover:underline">best decision model</Link>.
+        </p>
         <div className="border border-black/10 dark:border-white/[0.08] rounded-xl overflow-x-auto">
           <table className="w-full text-body min-w-[560px]">
             <thead>

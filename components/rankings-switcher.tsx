@@ -3,6 +3,9 @@ import Link from "next/link"
 const VIEWS = [
   { href: "/best", label: "Best by task" },
   { href: "/score", label: "Overall ranking" },
+  { href: "/best/voice", label: "Voice models" },
+  { href: "/best/video", label: "Video models" },
+  { href: "/best/decisions", label: "Decision models" },
 ] as const
 
 /**

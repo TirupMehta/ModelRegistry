@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react"
 import type { ModelCore } from "@/lib/model-list"
 import { companies } from "@/data/companies"
-import { benchPretty, formatPrice, priceSymbol } from "@/lib/utils"
+import { benchPretty, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
 import { Download, Copy, Share2, Check, X, Sparkles, Code2, ZoomIn } from "lucide-react"
 import { capture } from "@/lib/analytics"
 
@@ -156,7 +156,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
         .find(Boolean) ?? benchEntries[0]
     const ctxShort = model.contextWindow.replace(" tokens", "")
     const ctxClean = !ctxShort.includes("(") && ctxShort.length <= 10
-    const priceFull = model.openWeights ? "Open weights" : formatPrice(model)
+    const priceFull = model.openWeights ? "Open weights" : formatPriceLong(model)
     let sigBig: string
     let sigSmall: string
     let sigKind: "bench" | "context" | "price" = "bench"
@@ -176,8 +176,8 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
       sigSmall = "context"
       sigKind = "context"
     } else {
-      sigBig = `${priceSymbol(model)}${model.pricing.input}`
-      sigSmall = "API input"
+      sigBig = formatPriceCompact(model)
+      sigSmall = model.pricingUnit ? priceUnitCaption(model) : "API input"
       sigKind = "price"
     }
 

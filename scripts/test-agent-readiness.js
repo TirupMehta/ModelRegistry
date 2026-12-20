@@ -207,6 +207,15 @@ checkTrue("md-docs-md-same-body", renderMarkdown("/docs.md").body === docs.body)
 checkTrue("md-docs-llms-near-top", docs.body.slice(0, 400).includes("/llms.txt"))
 check("md-best-task-status", renderMarkdown("/best/coding").status, 200)
 checkTrue("md-best-task-content", renderMarkdown("/best/coding").body.includes("coding"))
+checkTrue("md-best-index-lists-specialist-boards", renderMarkdown("/best").body.includes("Specialist boards"))
+for (const slug of ["voice", "video", "decisions"]) {
+  const doc = renderMarkdown(`/best/${slug}`)
+  check(`md-best-${slug}-status`, doc.status, 200)
+  checkTrue(
+    `md-best-${slug}-content`,
+    doc.body.includes("## Ranking") && doc.body.includes("Source:") && doc.body.includes("Evaluator notes:"),
+  )
+}
 check("md-insights-status", renderMarkdown("/insights").status, 200)
 check("md-insights-cost-status", renderMarkdown("/insights/cost-of-intelligence").status, 200)
 check("md-insights-claims-status", renderMarkdown("/insights/lab-claims-vs-independent").status, 200)

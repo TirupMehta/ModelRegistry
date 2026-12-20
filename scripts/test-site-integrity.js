@@ -49,7 +49,9 @@ const datasetRegistry = {
 }
 const { leaderboardSpotlights } = loadTsModule("../data/leaderboard.ts")
 const { resolveCompanyFallback } = loadTsModule("../lib/model-fallback.ts")
-const { formatPrice, safeJsonLd } = loadTsModule("../lib/utils.ts")
+const { formatPrice, formatPriceCompact, formatPriceLong, priceUnitCaption, safeJsonLd } = loadTsModule("../lib/utils.ts")
+const { buildModelSnippets } = loadTsModule("../lib/snippets.ts")
+const { providerApiIds } = loadTsModule("../data/api-ids.ts")
 
 const failures = []
 function check(label, actual, expected) {
@@ -126,12 +128,66 @@ check(
   formatPrice({ pricing: { input: 0.2, output: 0.4 }, pricingUnit: "per second" }),
   "$0.2 in / $0.4 per second"
 )
+check(
+  "price-long-per-minute",
+  formatPriceLong({ pricing: { input: 0.000833, output: 0.000833 }, pricingUnit: "per second" }),
+  "$0.05 per minute ($0.000833 per second)"
+)
+check("price-caption-per-minute", priceUnitCaption({ pricing: { input: 0.000833, output: 0.000833 }, pricingUnit: "per second" }), "Per minute")
+check("price-compact-per-minute", formatPriceCompact({ pricing: { input: 0.000833, output: 0.000833 }, pricingUnit: "per second" }), "$0.05")
+check(
+  "price-long-video-per-second",
+  formatPriceLong({ pricing: { input: 0.08, output: 0.08 }, pricingUnit: "per second" }),
+  "$0.08 per second"
+)
+check("price-caption-per-second", priceUnitCaption({ pricing: { input: 0.08, output: 0.08 }, pricingUnit: "per second" }), "Per second")
+check("price-compact-per-second", formatPriceCompact({ pricing: { input: 0.08, output: 0.08 }, pricingUnit: "per second" }), "$0.08")
+check("price-compact-zero", formatPriceCompact({ pricing: { input: 0, output: 0.3 } }), "Free")
+check("price-long-inr", formatPriceLong({ pricing: { input: 10, output: 25 }, pricingCurrency: "INR" }), "₹10 in / ₹25 out")
+check("price-long-zero-output", formatPriceLong({ pricing: { input: 0.1, output: 0 }, pricingUnit: undefined }), "$0.1 in / $0 out")
 
 // 7. safeJsonLd must neutralize script breakouts without changing other output.
 check("jsonld-escapes-script", safeJsonLd({ a: "</script><script>" }), '{"a":"\\u003c/script>\\u003cscript>"}')
 check("jsonld-passthrough", safeJsonLd({ a: "plain & <b>?</b>" }).includes("\\u003c"), true)
 
-// 8. /docs must document every category present in the dataset (drift guard).
+// 8. Quickstart snippets never present a registry slug as a provider model id,
+// and non-chat models never get a fabricated chat call.
+const verifiedByModel = new Map()
+for (const entry of providerApiIds) {
+  verifiedByModel.set(entry.modelId, [...(verifiedByModel.get(entry.modelId) ?? []), entry.id])
+}
+const snippetFailures = []
+for (const model of modelsData) {
+  const verified = verifiedByModel.get(model.id) ?? []
+  const snippets = buildModelSnippets(model, verified)
+  const python = snippets.find((s) => s.id === "python")
+  if (python) {
+    const isChat = !model.pricingUnit && !["audio", "image", "video"].includes(model.category) && model.categoryLabel !== "Decision Model"
+    if (!isChat && /(chat\.completions|responses\.create|messages\.create|generate_content)/.test(python.code)) {
+      snippetFailures.push(`${model.id}: non-chat model received a chat call`)
+    }
+    for (const match of python.code.matchAll(/model="([^"]+)"/g)) {
+      const id = match[1]
+      if (id === "<provider-model-id>") continue
+      if (!verified.includes(id)) snippetFailures.push(`${model.id}: unverified model id ${id}`)
+    }
+    if (!model.openWeights && python.verified && !verified.length) snippetFailures.push(`${model.id}: snippet marked verified without a verified id`)
+    if (model.openWeights && python.verified && /snapshot_download/.test(python.code) && !/repo_id="[^"<]+\/[^"<]+"/.test(python.code)) snippetFailures.push(`${model.id}: verified weights snippet without a repository`)
+    if (!python.verified && !python.note) snippetFailures.push(`${model.id}: unverified snippet has no template notice`)
+    if (/AutoModelForCausalLM/.test(python.code)) snippetFailures.push(`${model.id}: claims a text-only loading class for an open-weight model`)
+  }
+  for (const snippet of snippets) {
+    if (!snippet.verified && !snippet.note) snippetFailures.push(`${model.id}/${snippet.id}: unverified snippet has no note`)
+  }
+}
+check("quickstart-snippets-use-verified-ids-or-placeholders", snippetFailures, [])
+check("snippet: decision model gets an API note, not a chat call", (() => {
+  const m = modelsData.find((model) => model.id === "gemini-decision-2")
+  const p = m && buildModelSnippets(m, verifiedByModel.get(m.id) ?? []).find((s) => s.id === "python")
+  return Boolean(p) && p.label === "API note" && !/chat|responses|generate_content/.test(p.code.replace(/not text chat/, ""))
+})(), true)
+
+// 9. /docs must document every category present in the dataset (drift guard).
 const docsSource = fs.readFileSync(path.resolve(__dirname, "../app/docs/page.tsx"), "utf8")
 const categories = Array.from(new Set(modelsData.map((m) => m.category)))
 const missing = categories.filter((c) => !docsSource.includes(c))
