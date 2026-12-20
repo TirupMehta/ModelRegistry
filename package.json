@@ -33,12 +33,10 @@
   },
   "dependencies": {
     "@neon/config": "^1.9.6",
-    "@neon/env": "^1.6.6",
     "@neondatabase/serverless": "^1.2.0",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^0.454.0",
-    "motion": "^13.5.0",
     "next": "^15.5.26",
     "posthog-node": "^6.0.6",
     "react": "^19.0.0",
