@@ -944,6 +944,7 @@ async function main() {
   // validator every poll is a full download from an account with a small
   // monthly budget, so a 304 with no body is the contract.
   for (const [path, minBytes] of [
+    ["/api/v1/standing", 50_000],
     ["/api/v1/snapshot", 100_000],
     ["/llms.txt", 10_000],
     ["/llms-full.txt", 50_000],

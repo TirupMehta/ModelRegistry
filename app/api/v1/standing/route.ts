@@ -30,7 +30,7 @@ export const dynamic = "force-dynamic"
  * weighting, the refusal rule or the audit changes. Dataset revision changes when the data changes. A consumer
  * can pin both and know exactly which standing it received.
  */
-export async function GET() {
+export async function GET(request: Request) {
   const standing = buildIndependentStanding(modelsData)
   const lineup = splitLineup(modelsData)
   const { tests } = leaderboardStats(modelsData, { currentOnly: true })
@@ -184,13 +184,19 @@ export async function GET() {
   }
 
   const etag = `"${createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16)}"`
-
-  return NextResponse.json(body, {
-    headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "Access-Control-Allow-Origin": "*",
-      ETag: etag,
-      "Last-Modified": new Date(`${datasetRevision.revisedAt}T00:00:00Z`).toUTCString(),
-    },
+  const headers = new Headers({
+    "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+    "Access-Control-Allow-Origin": "*",
+    ETag: etag,
+    "Last-Modified": new Date(`${datasetRevision.revisedAt}T00:00:00Z`).toUTCString(),
   })
+  const ifNoneMatch = (request.headers.get("if-none-match") ?? "")
+    .split(",")
+    .map((token) => token.trim())
+    .filter(Boolean)
+  if (ifNoneMatch.some((token) => token === etag || token === "*")) {
+    return new Response(null, { status: 304, headers })
+  }
+
+  return NextResponse.json(body, { headers })
 }

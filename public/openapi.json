@@ -287,12 +287,20 @@
         "operationId": "getStanding",
         "tags": ["agents"],
         "summary": "ModelRegistry Score: cross-test score of current models",
-        "description": "Published summary of the per-test leaderboards: per-model ModelRegistry Score (a fixed-reference scale where 500 is the reference average and 100 points is one reference standard deviation, with no ceiling) across at least two tests, its 95% band and per-test points, tier, spread between tests, agreement label, auditability, its held-out gap (private-test minus public-test results in score points with a 95% half-width, null when either side has fewer than 2 tests), the cohorts behind it, a `secondEvaluator` block comparing the score with Epoch AI's Epoch Capabilities Index (a cross-check only, never an input: rank correlation and pair agreement over the shared models), a `specialist` block with the evaluator's voice, text-to-video and decision-model boards (additive, not inputs to the score), and the full calibration constants so every score can be recomputed. Computed from independent results only (Artificial Analysis, same tasks and harness for every model); laboratory-reported scores are excluded. Only current (not superseded, not retired) models are ranked. Rows in the same tier are not separated by the evidence; `place` is sort order only.",
+        "description": "Published summary of the per-test leaderboards: per-model ModelRegistry Score (a fixed-reference scale where 500 is the reference average and 100 points is one reference standard deviation, with no ceiling) across at least two tests, its 95% band and per-test points, tier, spread between tests, agreement label, auditability, its held-out gap (private-test minus public-test results in score points with a 95% half-width, null when either side has fewer than 2 tests), the cohorts behind it, a `secondEvaluator` block comparing the score with Epoch AI's Epoch Capabilities Index (a cross-check only, never an input: rank correlation and pair agreement over the shared models), a `specialist` block with the evaluator's voice, text-to-video and decision-model boards (additive, not inputs to the score), and the full calibration constants so every score can be recomputed. Computed from independent results only (Artificial Analysis, same tasks and harness for every model); laboratory-reported scores are excluded. Only current (not superseded, not retired) models are ranked. Rows in the same tier are not separated by the evidence; `place` is sort order only. Supports conditional requests: send the ETag back as If-None-Match to receive 304 when nothing changed.",
+        "parameters": [
+          { "$ref": "#/components/parameters/IfNoneMatch" }
+        ],
         "responses": {
           "200": {
             "description": "Standing, cohorts and single-test positions.",
+            "headers": {
+              "ETag": { "$ref": "#/components/headers/ETag" },
+              "Last-Modified": { "$ref": "#/components/headers/LastModified" }
+            },
             "content": { "application/json": { "schema": { "type": "object" } } }
           },
+          "304": { "$ref": "#/components/responses/NotModified" },
           "405": { "$ref": "#/components/responses/MethodNotAllowed" },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
         }

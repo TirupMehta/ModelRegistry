@@ -58,7 +58,7 @@ export default function SpecialistBoardPage({ board }: { board: SpecialistBoard 
     { q: board.question, a: answer },
     {
       q: `How is the ${board.shortTitle.toLowerCase()} ranking decided?`,
-      a: `${board.measure}, read from the ${board.sourceName} on ${board.retrievedAt}. Only current models tracked by this registry with a printed reading appear. ${board.caveat}`,
+      a: `Ranked by ${board.measure}. The values were read from the ${board.sourceName} on ${board.retrievedAt}. Only current models tracked by this registry with a printed reading appear. ${board.caveat}`,
     },
   ]
 
