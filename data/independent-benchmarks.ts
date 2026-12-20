@@ -635,6 +635,8 @@ const AA_STT = "https://artificialanalysis.ai/speech-to-text"
 const AA_DECISION_MS = "https://artificialanalysis.ai/decision-models/microsoft-decision-1-1"
 const AA_DECISION_MS1 = "https://artificialanalysis.ai/decision-models/microsoft-decision-1"
 const AA_DECISION_JEV = "https://artificialanalysis.ai/decision-models/jev-1-14"
+const AA_DECISION_GD2 = "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+const AA_DECISION_NV = "https://artificialanalysis.ai/decision-models/nemotron-3-5-decision"
 const mediaExtras: Record<string, { label: string; value: string; note: string; sourceUrl: string }[]> = {
   "nano-banana-pro": [
     { label: "AA text-to-image arena", value: "Elo 1120 ±10, rank 11 to 18", note: "Printed as Nano Banana Pro (Gemini 3 Pro Image), 15,710 samples, AA-Image-T2I v2.1.", sourceUrl: AA_T2I },
@@ -657,6 +659,21 @@ const mediaExtras: Record<string, { label: string; value: string; note: string; 
   "gemini-4-live": [
     { label: "AA speech-to-speech index", value: "83.4; arena Elo 945; speech reasoning 98.3%; task success 90.7%", note: "Printed as Gemini 4 Live (High): conversational dynamics 94.5%, agentic performance 75.0%, time to first audio 0.39s and $4.15 per hour of input audio on the Big Bench Audio subset.", sourceUrl: AA_S2S },
   ],
+  "gemini-live-duplex-1": [
+    { label: "AA speech-to-speech index", value: "91; speech reasoning 98.3%; conversational dynamics 95.2%; arena Elo 1106; task success 94.7%; 0.58 s to first audio; $8.12 per hour of input audio", note: "Printed as Gemini Live Duplex 1 (Medium); 91 is the highest index printed on the board at read time.", sourceUrl: AA_S2S },
+  ],
+  "gemini-live-1": [
+    { label: "AA speech-to-speech index", value: "90; speech reasoning 96.9%; conversational dynamics 96.2%; arena Elo 1022; task success 95.8%; 0.55 s to first audio; $3.59 per hour of input audio", note: "Printed as Gemini Live 1 (High).", sourceUrl: AA_S2S },
+  ],
+  "gpt-live-1-2": [
+    { label: "AA speech-to-speech index", value: "88; speech reasoning 97.4%; conversational dynamics 93.8%; arena Elo 995; task success 91.3%; 1.40 s to first audio; $7.50 per hour of input audio", note: "Printed as GPT-Live-1.2 (Astra, high).", sourceUrl: AA_S2S },
+  ],
+  "muse-realtime-voice": [
+    { label: "AA speech-to-speech index", value: "87; speech reasoning 98.4%; conversational dynamics 94.3%; arena Elo 1052; task success 82.7%; 0.88 s to first audio; $1.41 per hour of input audio", note: "Printed as Muse Realtime Voice.", sourceUrl: AA_S2S },
+  ],
+  "muse-video-2": [
+    { label: "AA text-to-video arena", value: "Elo 1260 ±13, rank 1 of 44; 6,090 samples; $4.80 per minute", note: "Printed as Muse Video 2 (720p) on AA-Video-T2V v2.1 (95% interval 1247 to 1273; Dec 2026).", sourceUrl: AA_T2V },
+  ],
   "chatgpt-images-2-6": [
     { label: "AA text-to-image arena", value: "Sunburst Elo 1261 ±14, rank 1; Flare Elo 1227 ±12, rank 3 (2 to 4)", note: "Printed as GPT Image 2.6 Sunburst (max) and GPT Image 2.6 Flare (max).", sourceUrl: AA_T2I },
   ],
@@ -676,7 +693,7 @@ const mediaExtras: Record<string, { label: string; value: string; note: string; 
     { label: "AA speech-to-text (non-streaming)", value: "Voxtral Small Transcribe 3: AA-WER 2.09%, speed factor 67.7, $4.00 per 1,000 minutes; Voxtral Mini Transcribe 3: AA-WER 2.22%, speed factor 76.5, $3.50 per 1,000 minutes", note: "Printed as Voxtral Small Transcribe 3 and Voxtral Mini Transcribe 3.", sourceUrl: AA_STT },
   ],
   // A decision model returns probabilities for fixed options, so the language-model tests do not apply.
-  // Artificial Analysis scores it on its own Decision Index (25 decision models), which is not part of Meridian.
+  // Artificial Analysis scores it on its own Decision Index (35 decision models as of Dec 20, 2026), which is not part of Meridian.
   "microsoft-decision-1-1": [
     { label: "AA Decision Index", value: "68, rank 11 of 25 decision models; 123 ms and $140 per 1M tasks; Microsoft-Decision-1 scored 62", note: "Printed as Microsoft-Decision-1.1.", sourceUrl: AA_DECISION_MS },
   ],
@@ -685,6 +702,12 @@ const mediaExtras: Record<string, { label: string; value: string; note: string; 
   ],
   "jev-1-14": [
     { label: "AA Decision Index", value: "66, rank 14 of 25 decision models; 92 ms and $156 per 1M tasks", note: "Printed as Jev 1.14.", sourceUrl: AA_DECISION_JEV },
+  ],
+  "gemini-decision-2": [
+    { label: "AA Decision Index", value: "79, rank 3 of 35 decision models (Google says tied for the top spot); 123 ms and $341 per 1M tasks", note: "Printed as Gemini Decision 2.", sourceUrl: AA_DECISION_GD2 },
+  ],
+  "nemotron-3-5-decision": [
+    { label: "AA Decision Index", value: "66, rank 23 of 35 decision models; 98 ms and $0 per 1M tasks (DeepInfra; $0.00 per 1M input tokens)", note: "Printed as Nemotron 3.5 Decision.", sourceUrl: AA_DECISION_NV },
   ],
 }
 for (const [modelId, extras] of Object.entries(mediaExtras)) {

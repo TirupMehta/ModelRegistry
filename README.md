@@ -23,17 +23,17 @@ Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
 | Laboratory | Primary Flagship | Latest Checkpoint | Context | Access | Pricing |
 |:---|:---|:---|:---|:---|:---|
 | [**Anthropic**](https://www.anthropic.com) | [Claude Fable 5.2](https://modelregistry.tirup.in/models/claude-fable-5-2) | - | 1M | Proprietary | $8 in / $40 out |
-| [**OpenAI**](https://openai.com) | [GPT-6.3 Astra](https://modelregistry.tirup.in/models/gpt-6-3-astra) | - | 1M | Proprietary | $8 in / $40 out |
+| [**OpenAI**](https://openai.com) | [GPT-6.3 Astra](https://modelregistry.tirup.in/models/gpt-6-3-astra) | [GPT-Live-1.2](https://modelregistry.tirup.in/models/gpt-live-1-2) | 1M | Proprietary | $8 in / $40 out |
 | [**Google DeepMind**](https://deepmind.google) | [Gemini 4 Carbon](https://modelregistry.tirup.in/models/gemini-4-carbon) | [Gemini Helium](https://modelregistry.tirup.in/models/gemini-helium) | 1M | Proprietary | $4 in / $20 out |
 | [**xAI**](https://x.ai) | [Grok 4.7](https://modelregistry.tirup.in/models/grok-4-7) | [Grok Voice 3.0](https://modelregistry.tirup.in/models/grok-voice-3) | 500k | Proprietary | $2 in / $6 out |
 | [**DeepSeek**](https://www.deepseek.com) | [DeepSeek V4.1 Flash 1214](https://modelregistry.tirup.in/models/deepseek-v4-1-flash-1214) | - | 1M | Open (MIT) | $0.3 in / $1.2 out *(Open)* |
-| [**Meta AI**](https://ai.meta.com) | [Muse Wonder](https://modelregistry.tirup.in/models/muse-wonder) | [Muse Ember 1.1](https://modelregistry.tirup.in/models/muse-ember-1-1) | 1M | Proprietary | $4 in / $20 out |
+| [**Meta AI**](https://ai.meta.com) | [Muse Wonder](https://modelregistry.tirup.in/models/muse-wonder) | [Muse Realtime Voice](https://modelregistry.tirup.in/models/muse-realtime-voice) | 1M | Proprietary | $4 in / $20 out |
 | [**Alibaba Cloud (Qwen)**](https://qwenlm.github.io) | [Qwen4-Max](https://modelregistry.tirup.in/models/qwen4-max) | [Qwen4-35B-A3B](https://modelregistry.tirup.in/models/qwen4-35b-a3b) | 1M | Proprietary | $1.5 in / $4.5 out |
 | [**Mistral AI**](https://mistral.ai) | [Mistral Large 4](https://modelregistry.tirup.in/models/mistral-large-4) | [Mistral 5 Flash](https://modelregistry.tirup.in/models/mistral-5-flash) | 1M | Open (Mistral Ecosystem Open Weight) | $0.7 in / $2.1 out *(Open)* |
 | [**Tencent Hunyuan**](https://hunyuan.tencent.com) | [Hy4](https://modelregistry.tirup.in/models/tencent-hy4) | [Hy4 flash](https://modelregistry.tirup.in/models/tencent-hy4-flash) | 1M | Proprietary | $0.83 in / $2.5 out |
 | [**Z.ai**](https://z.ai) | [GLM-5.4](https://modelregistry.tirup.in/models/glm-5-4) | - | 1M | Proprietary | $1.4 in / $4.4 out |
 | [**MiniMax**](https://www.minimax.io) | [MiniMax M4](https://modelregistry.tirup.in/models/minimax-m4) | - | 1M | Proprietary | $0.8 in / $3.1 out |
-| [**NVIDIA**](https://www.nvidia.com) | [Nemotron 3 Ultra 550B](https://modelregistry.tirup.in/models/nemotron-3-ultra) | [Nemotron 3.5 Super VL](https://modelregistry.tirup.in/models/nemotron-3-5-super-vl) | 1M | Open (OpenMDW 1.1) | $0.6 in / $2.4 out *(Open)* |
+| [**NVIDIA**](https://www.nvidia.com) | [Nemotron 3 Ultra 550B](https://modelregistry.tirup.in/models/nemotron-3-ultra) | [Nemotron 3.5 Decision](https://modelregistry.tirup.in/models/nemotron-3-5-decision) | 1M | Open (OpenMDW 1.1) | $0.6 in / $2.4 out *(Open)* |
 | [**Xiaomi MiMo**](https://www.mi.com) | [MiMo-V2.6 Pro](https://modelregistry.tirup.in/models/mimo-v2-6-pro) | [MiMo-V2.6 Flash](https://modelregistry.tirup.in/models/mimo-v2-6-flash) | 1M | Open (MIT) | $0.435 in / $0.87 out *(Open)* |
 | [**Moonshot AI**](https://www.moonshot.ai) | [Kimi K3.1 Pro](https://modelregistry.tirup.in/models/kimi-k3-1-pro) | - | 1M | Open (Custom open-weight license, commercial thresholds) | $2 in / $10 out *(Open)* |
 | [**Kuaishou Kling**](https://klingai.com) | [Kling 3.0](https://modelregistry.tirup.in/models/kling-3-0) | - | - | Proprietary | $0.084 per second |
