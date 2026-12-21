@@ -15,3 +15,9 @@ GITHUB_TOKEN=
 # PostHog server-side events (waitlist signups).
 NEXT_PUBLIC_POSTHOG_KEY=
 NEXT_PUBLIC_POSTHOG_HOST=
+
+# Optional: /analytics reads aggregate counts from PostHog with a personal API
+# key (Query Read) and the project id. Server-only secrets; never prefix with
+# NEXT_PUBLIC_.
+POSTHOG_PERSONAL_API_KEY=
+POSTHOG_PROJECT_ID=

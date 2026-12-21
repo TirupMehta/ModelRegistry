@@ -286,6 +286,15 @@ NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 
 In the PostHog project settings, enable **Discard client IP data** to match the site's privacy policy. The key is a public project key, not a personal API key.
 
+The public **`/analytics`** page shows aggregate visitors, page views, the most viewed pages, referrers and explicit product events. It reads PostHog from the server through `/api/analytics` (CDN-cached for 30 minutes) with a personal API key that has **Query Read** permission plus the project id. Both are server-only secrets and are never sent to the browser:
+
+```bash
+POSTHOG_PERSONAL_API_KEY=phx_...
+POSTHOG_PROJECT_ID=12345
+```
+
+Without them the page renders a composed offline state and shows no figures. The browser project token above cannot read events, so it is not enough on its own. API responses contain counts, route templates, referrer names and event names only: no visitor ids, query strings, emails or raw PostHog error bodies.
+
 ### Deployment (Cloudflare Workers)
 
 The site runs on Cloudflare Workers through the OpenNext adapter. `wrangler.jsonc` and `open-next.config.ts` are committed, so the build never has to run the adapter's interactive migration.
@@ -310,6 +319,9 @@ Build a Windows checkout only with a hoisted install: the adapter bundles throug
 | `GITHUB_WEBHOOK_SECRET` | secret | `/api/github-refresh` (fails closed without it) |
 | `NEXT_PUBLIC_POSTHOG_KEY` | secret, build time | analytics; omit to disable |
 | `NEXT_PUBLIC_POSTHOG_HOST` | plaintext, build time | PostHog region host |
+| `POSTHOG_PERSONAL_API_KEY` | secret, runtime | `/analytics` reader (Query Read personal API key) |
+| `POSTHOG_PROJECT_ID` | secret, runtime | `/analytics` reader (PostHog project id) |
+| `POSTHOG_API_HOST` | plaintext, optional | override PostHog app host for `/analytics` |
 | `NEXT_PUBLIC_SITE_URL` | plaintext, build time | canonical URLs, feeds, OG images |
 | `WAITLIST_RATE_LIMIT_MAX` / `WAITLIST_RATE_LIMIT_WINDOW_SECONDS` | plaintext | optional rate-limit tuning |
 

@@ -28,7 +28,7 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "test": "node scripts/validate-registry.js && node scripts/test-completeness.js && node scripts/test-meridian.js && node scripts/test-fallback.js && node scripts/test-site-integrity.js && node scripts/test-specialist.js && node scripts/test-user-experience.js && node scripts/test-analytics.js && node scripts/test-provenance.js && node scripts/test-public-trust.js && node scripts/test-share.js && node scripts/test-currency.js && node scripts/test-price-windows.js && node scripts/test-design-tokens.js && node scripts/test-agent-readiness.js && node scripts/test-cli.js && node scripts/test-canonical-schema.js && node scripts/test-snapshot.js && node scripts/test-irt.js",
+    "test": "node scripts/validate-registry.js && node scripts/test-completeness.js && node scripts/test-meridian.js && node scripts/test-fallback.js && node scripts/test-site-integrity.js && node scripts/test-specialist.js && node scripts/test-user-experience.js && node scripts/test-analytics.js && node scripts/test-analytics-page.js && node scripts/test-provenance.js && node scripts/test-public-trust.js && node scripts/test-share.js && node scripts/test-currency.js && node scripts/test-price-windows.js && node scripts/test-design-tokens.js && node scripts/test-agent-readiness.js && node scripts/test-cli.js && node scripts/test-canonical-schema.js && node scripts/test-snapshot.js && node scripts/test-irt.js",
     "test:routes": "node scripts/test-routes.js"
   },
   "dependencies": {

@@ -109,6 +109,7 @@ export default function Footer() {
               <Link href="/trust" className={linkClass}>Trust &amp; scope</Link>
               <Link href="/verify" className={linkClass}>Verify snapshot</Link>
               <Link href="/about" className={linkClass}>About</Link>
+              <Link href="/analytics" className={linkClass}>Site analytics</Link>
               <Link href="/contact" className={linkClass}>Contact</Link>
               <Link href="/privacy" className={linkClass}>Privacy</Link>
               <Link href="/terms" className={linkClass}>Terms</Link>

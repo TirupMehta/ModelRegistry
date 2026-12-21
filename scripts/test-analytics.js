@@ -144,13 +144,90 @@ const unstatedEvents = Object.entries(EVENT_DESCRIPTIONS).filter(
 check("the privacy page names every analytics event", unstatedEvents.length === 0, unstatedEvents.map(([event]) => event).join(", "))
 check("the Markdown policy lists the share card event", read("lib/markdown.ts").includes("downloaded share card"))
 
+console.log("Public analytics dashboard")
+const analyticsPage = read("app/analytics/page.tsx")
+const dashboard = read("components/analytics/analytics-dashboard.tsx")
+const chart = read("components/analytics/traffic-chart.tsx")
+const analyticsApi = read("app/api/analytics/route.ts")
+const queryLib = read("lib/posthog-query.ts")
+const analyticsTypes = read("lib/analytics-types.ts")
+const clientAnalyticsFiles = [
+  "app/analytics/page.tsx",
+  "components/analytics/analytics-dashboard.tsx",
+  "components/analytics/traffic-chart.tsx",
+  "components/analytics/range-switcher.tsx",
+  "components/analytics/count-up.tsx",
+]
+check(
+  "the analytics page mounts the dashboard island with shared metadata",
+  analyticsPage.includes("<AnalyticsDashboard") &&
+    analyticsPage.includes("withShare(") &&
+    analyticsPage.includes('canonical: `${SITE}/analytics`'),
+)
+check(
+  "the dashboard opens on the default range and reads its own aggregate endpoint",
+  dashboard.includes("useState<AnalyticsRange>(DEFAULT_ANALYTICS_RANGE)") &&
+    dashboard.includes("fetch(`/api/analytics?range=${range}`"),
+)
+check(
+  "both the page and the API default to the last seven days",
+  analyticsTypes.includes('DEFAULT_ANALYTICS_RANGE: AnalyticsRange = "7d"') &&
+    analyticsApi.includes("?? DEFAULT_ANALYTICS_RANGE"),
+)
+check(
+  "no client analytics file imports the reader or names a server secret",
+  clientAnalyticsFiles.every((file) => {
+    const src = read(file)
+    return !/posthog-query|posthog-node|POSTHOG_PERSONAL_API_KEY|POSTHOG_PROJECT_ID/.test(src)
+  }),
+)
+check(
+  "the reader uses a server-only personal key and project id",
+  queryLib.includes('readEnv("POSTHOG_PERSONAL_API_KEY")') &&
+    queryLib.includes('readEnv("POSTHOG_PROJECT_ID")') &&
+    !queryLib.includes("NEXT_PUBLIC_POSTHOG_KEY"),
+)
+check(
+  "only the published ranges reach the query builder",
+  analyticsApi.includes("isAnalyticsRange(range)") &&
+    analyticsTypes.includes('["7d", "30d", "90d"]') &&
+    read("app/api/analytics/route.ts").includes("if (!isAnalyticsRange(range))"),
+)
+check(
+  "the aggregate endpoint caches at the edge and never caches errors",
+  analyticsApi.includes("s-maxage=${ANALYTICS_CACHE_SECONDS}") &&
+    analyticsApi.includes('"no-store"'),
+)
+check(
+  "route labels are collapsed templates derived from the shared cleaner",
+  queryLib.includes("routeTemplate(path)") && chart.includes("formatCount(shown.pageviews)"),
+)
+check("the analytics page has its own share card", read("lib/share.ts").includes('case "/analytics"'))
+
 console.log("Documentation")
 const env = read(".env.example")
 check(".env.example documents the project key and host", env.includes("NEXT_PUBLIC_POSTHOG_KEY") && env.includes("NEXT_PUBLIC_POSTHOG_HOST"))
+check(
+  ".env.example documents the dashboard reader keys as server-only",
+  env.includes("POSTHOG_PERSONAL_API_KEY=") &&
+    env.includes("POSTHOG_PROJECT_ID=") &&
+    env.includes("Never prefix them with NEXT_PUBLIC_"),
+)
+check(
+  "the reader key never appears in the public production env file",
+  !read(".env.production").includes("POSTHOG_PERSONAL_API_KEY") &&
+    !read("wrangler.jsonc").includes("POSTHOG_PERSONAL_API_KEY"),
+)
 check("the privacy page names PostHog and the regional host", read("app/privacy/page.tsx").includes("PostHog") && read("app/privacy/page.tsx").includes("EU region"))
 check("the Markdown privacy policy matches", read("lib/markdown.ts").includes("**Analytics**: PostHog records") && read("lib/markdown.ts").includes("PostHog records page views"))
 check("the Markdown policy matches the /ingest forward", read("lib/markdown.ts").includes("The browser talks to /ingest on this domain"))
 check("the README explains setup", read("README.md").includes("NEXT_PUBLIC_POSTHOG_KEY=phc_") && read("README.md").includes("Discard client IP data"))
+check(
+  "the README explains the /analytics reader",
+  read("README.md").includes("POSTHOG_PERSONAL_API_KEY=phx_") &&
+    read("README.md").includes("POSTHOG_PROJECT_ID=") &&
+    read("README.md").includes("Query Read"),
+)
 
 if (failures > 0) {
   console.error(`\n❌ Analytics guards failed: ${failures}.`)

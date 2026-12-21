@@ -504,3 +504,194 @@ summary {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
+
+/*
+ * /analytics dashboard.
+ * The chart sits in the site's own card surface, the readout floats over it
+ * in the same theme, and the detail below is a rule-led ledger on paper.
+ */
+.analytics-range {
+  background-color: var(--tile);
+}
+.analytics-range-thumb {
+  background-color: var(--surface-raised);
+  border-color: var(--rule);
+}
+.dark .analytics-range-thumb {
+  background-color: var(--surface-hover);
+}
+.analytics-range-option {
+  color: var(--text-muted);
+}
+.analytics-range-option[aria-checked="true"] {
+  color: var(--text-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .analytics-range-option:hover {
+    color: var(--text-primary);
+  }
+}
+/* The chart panel is the site's own card surface. Panel tokens alias the
+   main-theme variables, so figures, chart and states follow light and dark
+   with no dark-only block. */
+.analytics-panel {
+  --panel-bg: var(--surface-raised);
+  --panel-fg: var(--text-primary);
+  --panel-muted: var(--text-muted);
+  --panel-rule: var(--rule);
+  --panel-rule-strong: var(--border-color);
+  --panel-accent-rgb: var(--accent-rgb);
+  --panel-good: rgb(var(--good-rgb));
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.08),
+    0 1px 2px -1px rgb(0 0 0 / 0.08);
+}
+.dark .analytics-panel {
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.5),
+    0 1px 2px -1px rgb(0 0 0 / 0.5);
+}
+
+/* Readout over the chart panel: the site's own card surface, border and text
+   colours, so the slip follows the main theme in light and dark alike. */
+.analytics-tip {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 16px 36px -16px rgba(0, 0, 0, 0.45);
+}
+.dark .analytics-tip {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 16px 36px -16px rgba(0, 0, 0, 0.8);
+}
+.analytics-tip-arrow {
+  position: absolute;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background-color: var(--surface-raised);
+  pointer-events: none;
+}
+.analytics-tip-arrow-down {
+  bottom: -5px;
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+.analytics-tip-arrow-up {
+  top: -5px;
+  border-left: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+}
+
+@keyframes analytics-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes analytics-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes analytics-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(var(--bar-scale, 1));
+  }
+}
+@keyframes analytics-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes analytics-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.analytics-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: analytics-draw 1000ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.analytics-line-delay {
+  animation-delay: 110ms;
+}
+.analytics-area {
+  animation: analytics-fade-in 800ms cubic-bezier(0.32, 0.72, 0, 1) 150ms both;
+}
+.analytics-end-dot {
+  animation: analytics-fade-in 240ms ease-out 900ms both;
+}
+.analytics-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: analytics-bar-in 720ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.analytics-enter {
+  animation: analytics-rise 460ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.analytics-skeleton {
+  animation: analytics-skeleton-pulse 1700ms ease-in-out infinite;
+}
+
+/* Soft ring leaving the active page-view marker on each day change. */
+@keyframes analytics-ripple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+.analytics-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: analytics-ripple 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-line,
+  .analytics-area,
+  .analytics-end-dot,
+  .analytics-bar,
+  .analytics-enter,
+  .analytics-skeleton {
+    animation: none;
+  }
+  .analytics-line {
+    stroke-dashoffset: 0;
+  }
+  .analytics-bar {
+    transform: scaleX(var(--bar-scale, 1));
+  }
+  .analytics-range-thumb {
+    transition: none !important;
+  }
+  .analytics-ripple {
+    display: none;
+  }
+}

@@ -7,6 +7,7 @@ import { buildIndependentStanding } from "@/lib/independent"
 import { buildSpecialistBoard, specialistLeadValue } from "@/lib/specialist"
 import { IRT_SCORES } from "@/data/irt-scores"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+import { ANALYTICS_CACHE_SECONDS } from "@/lib/analytics-types"
 
 /**
  * Share previews: one place that decides what Open Graph and Twitter say for a
@@ -51,6 +52,15 @@ export function pageCard(path: string): PageCard | null {
       return base("About", "About ModelRegistry", "An open, source-linked record of frontier AI models.", String(models), "Models tracked", [`${labs} labs`, `Revised ${rev}`])
     case "/alerts":
       return base("Alerts", "Model alerts waitlist", "Join the waitlist for model-change alerts.", String(models), "Models tracked", [`${labs} labs`, `Revised ${rev}`])
+    case "/analytics":
+      return base(
+        "Analytics",
+        "Site analytics",
+        "Aggregate traffic to the registry, read from PostHog.",
+        `${Math.round(ANALYTICS_CACHE_SECONDS / 60)} min`,
+        "Refresh window",
+        ["No profiles", "No session recording"],
+      )
     case "/best":
       return base("Best by task", "Best AI model by task", "The highest independent score on each named test among current models.", String(independentRecords.length), "Models tested", ["Independent results", `Revised ${rev}`])
     case "/best/voice":
