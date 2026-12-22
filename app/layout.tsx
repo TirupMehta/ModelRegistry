@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { sans, display } from "./fonts"
 import "./globals.css"
 import FeedbackInit from "@/components/feedback-init"
+import PressSpring from "@/components/press-spring"
 import PostHogAnalytics from "@/components/posthog-analytics"
 import Footer from "@/components/footer"
 import { modelsData } from "@/data/models"
@@ -211,6 +212,7 @@ window.setTimeout(function(){document.documentElement.classList.remove('no-trans
           Skip to main content
         </a>
         <FeedbackInit />
+        <PressSpring />
         <div className="flex-1 flex flex-col [&>main]:!min-h-0">{children}</div>
         <Footer />
         <PostHogAnalytics />

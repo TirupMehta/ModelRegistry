@@ -2,7 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@supports not (animation-timing-function: linear(0, 1)) {
+  :root {
+    --spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1) !important;
+    --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+}
+
 :root {
+  --spring-bouncy: linear(0, 0.108, 0.338, 0.59, 0.805, 0.96, 1.051, 1.09, 1.092, 1.072, 1.046, 1.022, 1.004, 0.995, 0.991, 0.992, 0.994, 0.997, 0.999, 1);
+  --spring-soft: linear(0, 0.129, 0.374, 0.608, 0.783, 0.899, 0.968, 1.005, 1.022, 1.027, 1.025, 1.019, 1.014, 1.009, 1.005, 1.003, 1.001, 1);
   /* Two accents, two jobs. `--accent` is a fill and display colour; it does
      not carry small text on paper (2.85:1 against the cream). `--accent-ink`
      is the text-safe step of the same hue (4.8:1). Tailwind reads the rgb
@@ -312,7 +321,7 @@ p {
     @apply mx-auto w-full max-w-4xl px-4 sm:px-6 md:px-20;
   }
   .page {
-    @apply page-x pb-24 pt-2;
+    @apply page-x pb-20;
   }
   /* Small label pill: status, tag, filter chip. */
   .chip {
@@ -712,15 +721,6 @@ textarea {
   caret-color: var(--accent);
 }
 
-/* A press answers on the way down. `scale` is its own property, so it never
-   fights a transform a component already uses. */
-:where(button:not(:disabled), [role="button"], [role="option"]):active {
-  scale: 0.97;
-}
-:where(.tile-link):active {
-  scale: 0.99;
-}
-
 /* "Show more" opens instead of snapping, where the browser can do it. */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -738,12 +738,46 @@ textarea {
   details[open]::details-content {
     block-size: auto;
   }
-  /* A dialog arrives from just below; its scrim fades. */
+  /* A dialog springs out from the direction of the press and drops back. */
   .dialog-scrim {
-    animation: alerts-popup-backdrop-in 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+    animation: dialog-fade 220ms ease-out both;
   }
   .dialog-panel {
-    animation: alerts-popup-panel-in 360ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+    animation:
+      dialog-fade 160ms ease-out backwards,
+      dialog-spring 520ms var(--spring-soft) backwards;
+  }
+  .dialog-leaving {
+    pointer-events: none;
+    animation: dialog-fade 200ms ease-in reverse both;
+  }
+  .dialog-panel-leaving {
+    animation: dialog-spring 200ms cubic-bezier(0.4, 0, 1, 1) reverse both;
+  }
+  /* Menus and popovers bubble out of their control. */
+  .pop-in {
+    transform-origin: top right;
+    animation:
+      dialog-fade 120ms ease-out backwards,
+      pop-spring 420ms var(--spring-bouncy) backwards;
+  }
+}
+
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-spring {
+  from {
+    translate: var(--tap-x, 0px) calc(var(--tap-y, 0px) + 16px);
+    scale: 0.92;
+  }
+}
+@keyframes pop-spring {
+  from {
+    translate: 0 -6px;
+    scale: 0.9;
   }
 }
 
@@ -756,5 +790,14 @@ textarea {
   html.dark {
     --rule: rgba(255, 255, 255, 0.4);
     --border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* The selected filter's pill glides to the new tab and settles with a bounce. */
+@media (prefers-reduced-motion: no-preference) {
+  .segment-pill {
+    transition:
+      translate 460ms var(--spring-soft),
+      width 460ms var(--spring-soft);
   }
 }

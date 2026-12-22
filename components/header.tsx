@@ -73,7 +73,7 @@ export default function Header() {
               <a
                 href="/suggest"
                 title="Suggest a model for review"
-                className="ink-solid group inline-flex h-9 cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2.5 text-caption font-sans font-medium shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-accent hover:bg-accent hover:shadow-md hover:shadow-accent/20 active:scale-[0.97] sm:gap-1.5 sm:px-3 sm:text-small dark:hover:bg-accent"
+                className="ink-solid group inline-flex h-9 cursor-pointer select-none items-center justify-center gap-1 rounded-lg border px-2.5 text-caption font-sans font-medium shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-accent hover:bg-accent hover:shadow-md hover:shadow-accent/20 sm:gap-1.5 sm:px-3 sm:text-small dark:hover:bg-accent"
               >
                 <GitPullRequest
                   size={12}
@@ -85,7 +85,7 @@ export default function Header() {
               </a>
 
               <AnimatedThemeToggler
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white/60 text-fg-muted transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-black/20 hover:bg-black/5 hover:text-fg-strong active:scale-95 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06]"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white/60 text-fg-muted transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 hover:border-black/20 hover:bg-black/5 hover:text-fg-strong dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.06]"
               />
             </div>
           </div>

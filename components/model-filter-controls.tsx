@@ -77,7 +77,7 @@ export default function ModelFilterControls({
       </button>
 
       {open && (
-        <section id={panelId} aria-label="Refine model results" className="absolute right-0 top-full z-[60] mt-2 w-[min(560px,calc(100vw-2rem))] overflow-visible rounded-xl border border-black/[0.12] bg-[var(--card-bg)] p-3 shadow-[0_4px_14px_rgba(0,0,0,0.08)] dark:border-white/[0.12] dark:bg-[var(--surface-raised)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.3)] sm:p-3">
+        <section id={panelId} aria-label="Refine model results" className="pop-in absolute right-0 top-full z-[60] mt-2 w-[min(560px,calc(100vw-2rem))] overflow-visible rounded-xl border border-black/[0.12] bg-[var(--card-bg)] p-3 shadow-[0_4px_14px_rgba(0,0,0,0.08)] dark:border-white/[0.12] dark:bg-[var(--surface-raised)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.3)] sm:p-3">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-body font-semibold text-fg-strong">Refine results</h2>

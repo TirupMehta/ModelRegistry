@@ -207,7 +207,7 @@ export default function AlertsPopup() {
                 close()
               }}
               aria-label="Close waitlist popup"
-              className="inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-fg-muted transition-colors duration-150 hover:bg-black/5 hover:text-black active:scale-[0.985] dark:hover:bg-white/[0.06] dark:hover:text-white"
+              className="inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-fg-muted transition-colors duration-150 hover:bg-black/5 hover:text-black dark:hover:bg-white/[0.06] dark:hover:text-white"
             >
               <X size={16} aria-hidden="true" />
             </button>

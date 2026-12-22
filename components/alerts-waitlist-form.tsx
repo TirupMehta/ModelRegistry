@@ -249,7 +249,7 @@ export default function AlertsWaitlistForm({
         disabled={submitting}
         className={`mt-5 inline-flex ${
           embedded ? "w-full" : "w-full sm:w-auto"
-        } items-center justify-center gap-1.5 h-9 px-4 text-small font-sans font-medium tracking-wide ink-solid hover:bg-accent dark:hover:bg-accent dark:hover:text-white border border-black dark:border-white hover:border-accent rounded-lg shadow-sm hover:shadow-md hover:shadow-accent/20 active:scale-[0.97] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 select-none cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-black dark:disabled:hover:bg-[var(--surface-raised)] disabled:active:scale-100`}
+        } items-center justify-center gap-1.5 h-9 px-4 text-small font-sans font-medium tracking-wide ink-solid hover:bg-accent dark:hover:bg-accent dark:hover:text-white border border-black dark:border-white hover:border-accent rounded-lg shadow-sm hover:shadow-md hover:shadow-accent/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 select-none cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-black dark:disabled:hover:bg-[var(--surface-raised)] disabled:active:scale-100`}
       >
         {submitting ? (
           <>

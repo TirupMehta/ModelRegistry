@@ -95,7 +95,7 @@ export default function HeaderPrompt() {
           "hidden h-8 shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-small font-sans tracking-tight transition-colors duration-200 sm:inline-flex sm:gap-2 sm:px-3 sm:text-small",
           promptCopied
             ? "bg-good/10 border border-good/50 text-good dark:text-good"
-            : "bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/[0.08] text-fg-muted hover:border-accent/60 hover:text-accent-ink active:scale-[0.97]",
+            : "bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/[0.08] text-fg-muted hover:border-accent/60 hover:text-accent-ink",
         ].join(" ")}
       >
         {promptCopied ? (

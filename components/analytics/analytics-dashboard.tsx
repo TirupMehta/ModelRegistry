@@ -783,7 +783,7 @@ function AnalyticsErrorPanel({
           <button
             type="button"
             onClick={onRetry}
-            className="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[color:var(--panel-fg)] px-3.5 py-2 text-small font-semibold text-[color:var(--panel-bg)] shadow-sm transition-[background-color,color,transform] duration-200 ease-settle hover:bg-[rgb(var(--panel-accent-rgb))] hover:text-white active:scale-[0.97]"
+            className="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[color:var(--panel-fg)] px-3.5 py-2 text-small font-semibold text-[color:var(--panel-bg)] shadow-sm transition-[background-color,color,transform] duration-200 ease-settle hover:bg-[rgb(var(--panel-accent-rgb))] hover:text-white"
           >
             <RefreshCw size={13} aria-hidden="true" />
             Try again

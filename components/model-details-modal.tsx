@@ -1,5 +1,6 @@
 "use client"
 
+import ExitGhost from "@/components/exit-ghost"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import type { ModelListItem } from "@/lib/model-list"
@@ -132,6 +133,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
 
   return (
     <>
+    <ExitGhost>
     <div
       role="dialog"
       aria-modal="true"
@@ -162,7 +164,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
               href={`/models/${model.id}`}
               title="Open full dedicated page"
               aria-label="Open full dedicated page"
-              className="inline-flex items-center justify-center min-w-8 min-h-8 gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-black/10 dark:border-white/[0.08] hover:border-accent/50 hover:text-accent-ink active:scale-[0.985] text-caption font-sans text-fg-muted transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center min-w-8 min-h-8 gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-black/10 dark:border-white/[0.08] hover:border-accent/50 hover:text-accent-ink text-caption font-sans text-fg-muted transition-colors duration-150 cursor-pointer"
             >
               <ExternalLink size={11} className="sm:w-3 sm:h-3" />
               <span className="hidden sm:inline">Permalink</span>
@@ -175,7 +177,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
               }}
               title="Export Instagram Story / Social Card"
               aria-label="Export share card"
-              className="inline-flex items-center justify-center min-w-8 min-h-8 gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-black/10 dark:border-white/[0.08] hover:border-accent/50 hover:text-accent-ink active:scale-[0.985] text-caption font-sans text-fg-muted transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center min-w-8 min-h-8 gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded border border-black/10 dark:border-white/[0.08] hover:border-accent/50 hover:text-accent-ink text-caption font-sans text-fg-muted transition-colors duration-150 cursor-pointer"
             >
               <Share2 size={11} className="sm:w-3 sm:h-3" />
               <span className="hidden sm:inline">Export card</span>
@@ -186,7 +188,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
               onClick={handleCopyLink}
               title="Copy shareable link"
               aria-label="Copy shareable link"
-              className="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md text-fg-muted hover:text-accent-ink hover:bg-black/5 dark:hover:bg-white/[0.06] active:scale-[0.985] transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md text-fg-muted hover:text-accent-ink hover:bg-black/5 dark:hover:bg-white/[0.06] transition-colors duration-150 cursor-pointer"
             >
               {copied ? <Check size={15} className="text-good" /> : <Link2 size={15} />}
             </button>
@@ -194,7 +196,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
             <button
               onClick={handleClose}
               aria-label="Close dialog"
-              className="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md text-fg-muted hover:text-fg-strong hover:bg-black/5 dark:hover:bg-white/[0.06] active:scale-[0.985] transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center min-w-8 min-h-8 p-1.5 rounded-md text-fg-muted hover:text-fg-strong hover:bg-black/5 dark:hover:bg-white/[0.06] transition-colors duration-150 cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -324,7 +326,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
         {model.variants && model.variants.length > 0 && (
           <div className="mb-6">
             <h3 className="text-small font-sans text-fg-muted font-medium mb-2.5">
-              SHIPPED VARIANTS
+              Shipped variants
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {model.variants.map((variant) => (
@@ -355,7 +357,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
         {/* Modalities & License */}
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3.5 rule-t mb-6 text-small font-sans text-fg-muted">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-            <span className="text-fg-muted shrink-0">MODALITIES:</span>
+            <span className="text-fg-muted shrink-0">Modalities</span>
             <div className="flex flex-wrap gap-1">
               {model.modalities.map((m) => (
                 <span
@@ -426,6 +428,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
       </div>
       </div>
     </div>
+    </ExitGhost>
 
     {isShareStudioOpen && (
       <ShareCardModal
