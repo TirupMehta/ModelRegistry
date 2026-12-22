@@ -19,7 +19,7 @@ export const companies: Record<string, Company> = {
     website: "https://www.anthropic.com",
     headquarters: "San Francisco, CA",
     accentColor: "#d97706",
-    description: "Creator of the Claude family; pioneers of adaptive thinking, Enterprise Frontier Safeguards (EFS), and agentic knowledge work. Claude Fable 5.2 is, per Anthropic, the same underlying model as Claude Mythos 5.2, the variant without the cyber and biology safeguards reserved for vetted cyber and life-sciences organizations.",
+    description: "Creator of the Claude family; pioneers of adaptive thinking, Enterprise Frontier Safeguards (EFS), and agentic knowledge work. Claude Fable 5.2 is, per Anthropic, the same underlying model as Claude Mythos 5.2, the variant without the cyber and biology safeguards reserved for vetted cyber and life-sciences organizations. Claude Opus 5.6 and Claude Sonnet 5.6 (Dec 21, 2026) succeed Opus 5.5 and Sonnet 5.5 at the same prices, $4/$20 and $2/$10 per 1M tokens with a 1M-token context; Sonnet 5.6 is the new default on Claude's Free plan.",
     latestFlagship: "Claude Fable 5.2",
     latestReasoning: "Claude Fable 5.2 / Claude Mythos 5.2 (Restricted)",
     openWeightsAdvocate: false,

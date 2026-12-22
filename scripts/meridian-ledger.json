@@ -27,10 +27,20 @@
       "tests": 10,
       "inputs": "0bc452d2e952"
     },
+    "claude-opus-5-6": {
+      "score": 668,
+      "tests": 9,
+      "inputs": "8f7f8c749562"
+    },
     "claude-sonnet-5-5": {
       "score": 591,
       "tests": 10,
       "inputs": "014d40e42028"
+    },
+    "claude-sonnet-5-6": {
+      "score": 627,
+      "tests": 9,
+      "inputs": "e473d2c0e98e"
     },
     "deepseek-v4-pro-0813": {
       "score": 415,
@@ -113,9 +123,9 @@
       "inputs": "159cfdb1aa35"
     },
     "minimax-m4": {
-      "score": 533,
+      "score": 532,
       "tests": 9,
-      "inputs": "f954fb3c1227"
+      "inputs": "8dc05edda463"
     },
     "mistral-5-flash": {
       "score": 532,

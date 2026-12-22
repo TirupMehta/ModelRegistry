@@ -11,7 +11,7 @@ export const leaderboardSpotlights: Record<string, string[]> = {
   // Chosen from the independent Artificial Analysis results (see data/independent-benchmarks.ts)
   // and limited to current models: a superseded record is not something a reader can pick.
   reasoning: ["claude-fable-5-2", "gpt-6-3-astra", "gemini-4-neon", "gemini-4-carbon"],
-  coding: ["claude-fable-5-2", "gpt-6-3-astra", "claude-opus-5-5", "gemini-4-neon"],
+  coding: ["claude-fable-5-2", "gpt-6-3-astra", "claude-opus-5-6", "gemini-4-neon"],
   value: ["gpt-6-2-sol", "gpt-6-1-terra", "muse-ember", "mimo-v2-6-flash"],
 }
 

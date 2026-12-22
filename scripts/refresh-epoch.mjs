@@ -36,6 +36,7 @@ const MAP = {
   "claude-sonnet-5-5": ["Claude Sonnet 5.5", "Anthropic"],
   "claude-haiku-5-5": ["Claude Haiku 5.5", "Anthropic"],
   "gpt-6-2-astra": ["GPT-6.2 Astra", "OpenAI"],
+  "gpt-6-3-astra": ["GPT-6.3 Astra", "OpenAI"],
   "gpt-6-1-terra": ["GPT-6.1 Terra", "OpenAI"],
   "gemini-4-carbon": ["Gemini 4 Carbon", "Google DeepMind"],
   "gemini-4-argon": ["Gemini 4 Argon", "Google DeepMind"],

@@ -223,7 +223,7 @@ export const INDEPENDENT_EVALUATOR = {
   name: "Artificial Analysis",
   url: "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
   suite: "Intelligence Index v5.1",
-  retrievedAt: "2026-12-20",
+  retrievedAt: "2026-12-21",
   method:
     "Same suite, same harness, run by the evaluator through each provider's own API. Reasoning effort is the setting the evaluator reports for the model, which differs by model.",
 } as const
@@ -244,6 +244,7 @@ const G_FLASH = `${AA}glm-5-3-flash-vs-qwen3-8-2-4t-a95b`
 const G_BEAM = `${AA}claude-fable-5-2-vs-reflection-beam`
 const G_GPT62 = `${AA}claude-fable-5-2-vs-gpt-6-2-sol`
 const G_OPUS = `${AA}claude-opus-5-5-vs-claude-fable-5-2`
+const G_56 = `${AA}claude-opus-5-6-vs-claude-sonnet-5-6`
 const G_GROK = `${AA}claude-fable-5-2-vs-grok-4-7`
 const G_FABLE = `${AA}claude-fable-5-2-vs-claude-sonnet-5-5`
 const G_HAIKU = `${AA}claude-haiku-5-5-vs-claude-fable-5-2`
@@ -276,7 +277,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_FABLE,
     values: { intelligenceIndex: 62, aaBriefcase: 1776, automationBench: 81.3, terminalBench41: 61.6, frontierCode: 48.8, omniscience: 67, gdpPdf: 43.6, hleDiamond: 80.2, frontierPhysics: 32.9, terminalBenchScience: 73.3 },
     costPerTask: 32.63,
-    minutesPerTask: 50.8,
+    minutesPerTask: 50.6,
   },
   {
     modelId: "claude-opus-5-5",
@@ -284,7 +285,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_OPUS,
     values: { intelligenceIndex: 55, aaBriefcase: 1789, automationBench: 64.7, terminalBench41: 59.1, frontierCode: 46.9, omniscience: 48, gdpPdf: 39.4, hleDiamond: 67.9, frontierPhysics: 23.9, terminalBenchScience: 59 },
     costPerTask: 12.22,
-    minutesPerTask: 28.6,
+    minutesPerTask: 28.3,
   },
   {
     modelId: "claude-sonnet-5-5",
@@ -292,7 +293,25 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_FABLE,
     values: { intelligenceIndex: 52, aaBriefcase: 1804, automationBench: 69.3, terminalBench41: 65.2, frontierCode: 41.9, omniscience: 30, gdpPdf: 44, hleDiamond: 53.3, frontierPhysics: 23.4, terminalBenchScience: 53.3 },
     costPerTask: 12.25,
-    minutesPerTask: 38,
+    minutesPerTask: 37.9,
+  },
+  {
+    modelId: "claude-opus-5-6",
+    evaluatedAs: "Claude Opus 5.6 (Max, Default Fallback)",
+    sourceUrl: G_56,
+    retrievedAt: "2026-12-22",
+    values: { intelligenceIndex: 65, aaBriefcase: 1757, automationBench: 91.8, terminalBench41: 73.2, frontierCode: 50.9, omniscience: 69, gdpPdf: 42, hleDiamond: 75.9, frontierPhysics: 34.4, terminalBenchScience: 77.6 },
+    costPerTask: 11.56,
+    minutesPerTask: 26.1,
+  },
+  {
+    modelId: "claude-sonnet-5-6",
+    evaluatedAs: "Claude Sonnet 5.6 (Max, Default Fallback)",
+    sourceUrl: G_56,
+    retrievedAt: "2026-12-22",
+    values: { intelligenceIndex: 59, aaBriefcase: 1732, automationBench: 83.4, terminalBench41: 62.6, frontierCode: 48.9, omniscience: 62, gdpPdf: 39.2, hleDiamond: 65.7, frontierPhysics: 26, terminalBenchScience: 70.5 },
+    costPerTask: 7.89,
+    minutesPerTask: 21.9,
   },
   {
     modelId: "claude-haiku-5-5",
@@ -306,10 +325,10 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "gpt-6-3-astra",
     evaluatedAs: "GPT-6.3 Astra (Max)",
     sourceUrl: "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol",
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 61, aaBriefcase: 1750, automationBench: 82.4, terminalBench41: 66.2, frontierCode: 48.4, omniscience: 43, gdpPdf: 47.6, hleDiamond: 73.9, frontierPhysics: 35.2, terminalBenchScience: 82.9 },
     costPerTask: 8.06,
-    minutesPerTask: 16.4,
+    minutesPerTask: 15.9,
   },
   {
     modelId: "gpt-6-2-sol",
@@ -317,7 +336,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_GPT62,
     values: { intelligenceIndex: 54, aaBriefcase: 1607, automationBench: 68.9, terminalBench41: 60.1, frontierCode: 44.4, omniscience: 40, gdpPdf: 44.8, hleDiamond: 64, frontierPhysics: 21.8, terminalBenchScience: 67.6 },
     costPerTask: 1.14,
-    minutesPerTask: 11.4,
+    minutesPerTask: 11.1,
   },
   {
     modelId: "gpt-6-1-terra",
@@ -325,7 +344,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_TERRA,
     values: { intelligenceIndex: 47, aaBriefcase: 1396, automationBench: 64, terminalBench41: 56.6, frontierCode: 42.1, omniscience: 30, gdpPdf: 42.6, hleDiamond: 47.3, frontierPhysics: 15.1, terminalBenchScience: 57.6 },
     costPerTask: 1.08,
-    minutesPerTask: 20.8,
+    minutesPerTask: 18.3,
   },
   {
     modelId: "gemini-4-argon",
@@ -339,25 +358,25 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_CARBON,
     values: { intelligenceIndex: 55, aaBriefcase: 1611, automationBench: 77.5, terminalBench41: 66.2, frontierCode: 40.6, omniscience: 54, gdpPdf: 41.2, hleDiamond: 69.1, frontierPhysics: 12.7, terminalBenchScience: 64.8 },
     costPerTask: 8.8,
-    minutesPerTask: 24.5,
+    minutesPerTask: 23.8,
   },
   {
     modelId: "gemini-4-hydrogen",
     evaluatedAs: "Gemini 4 Hydrogen (Xhigh)",
     sourceUrl: G_HYDROGEN,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 50, aaBriefcase: 1563, automationBench: 85.4, terminalBench41: 55.1, frontierCode: 39, omniscience: 46, gdpPdf: 38, hleDiamond: 58.8, frontierPhysics: 14.8, terminalBenchScience: 49.5 },
     costPerTask: 3.61,
-    minutesPerTask: 14.1,
+    minutesPerTask: 13.3,
   },
   {
     modelId: "gemini-4-neon",
     evaluatedAs: "Gemini 4 Neon (Xhigh)",
     sourceUrl: G_NEON,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 59, aaBriefcase: 1692, automationBench: 89.3, terminalBench41: 65.2, frontierCode: 44.4, omniscience: 55, gdpPdf: 41, hleDiamond: 71.3, frontierPhysics: 24.6, terminalBenchScience: 70 },
     costPerTask: 7.52,
-    minutesPerTask: 20.3,
+    minutesPerTask: 20.1,
   },
   {
     // Read on Intelligence Index v5.1 (published Dec 18, 2026): nine constituent
@@ -365,10 +384,10 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "gemini-helium",
     evaluatedAs: "Gemini Helium (Xhigh)",
     sourceUrl: G_HELIUM,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 55, aaBriefcase: 1753, automationBench: 85.2, terminalBench41: 61.6, frontierCode: 40.2, omniscience: 48, gdpPdf: 37.4, hleDiamond: 64.7, frontierPhysics: 20.1, terminalBenchScience: 59 },
     costPerTask: 3.8,
-    minutesPerTask: 11.3,
+    minutesPerTask: 11.4,
   },
   {
     // One column, no reasoning variants: the evaluator lists the model once, at
@@ -376,10 +395,10 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "qwen4-max",
     evaluatedAs: "Qwen4 Max",
     sourceUrl: G_QWEN4MAX,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 39, aaBriefcase: 1679, automationBench: 73.6, terminalBench41: 47.5, frontierCode: 26.5, omniscience: 28, gdpPdf: 35, hleDiamond: 44.9, frontierPhysics: 2.5, terminalBenchScience: 23.3 },
     costPerTask: 3.72,
-    minutesPerTask: 23.8,
+    minutesPerTask: 22.7,
   },
   {
     modelId: "grok-4-7",
@@ -387,7 +406,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_GROK,
     values: { intelligenceIndex: 34, aaBriefcase: 1629, automationBench: 68.7, terminalBench41: 24.2, frontierCode: 28.9, omniscience: 31, gdpPdf: 45.2, hleDiamond: 23.2, frontierPhysics: 5.7, terminalBenchScience: 11.4 },
     costPerTask: 14.89,
-    minutesPerTask: 23.2,
+    minutesPerTask: 25.3,
   },
   {
     modelId: "kimi-k3-1-pro",
@@ -395,7 +414,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_KIMI,
     values: { intelligenceIndex: 43, aaBriefcase: 1663, automationBench: 73.2, terminalBench41: 68.2, frontierCode: 25.5, omniscience: 30, gdpPdf: 50.6, hleDiamond: 37.3, frontierPhysics: 5, terminalBenchScience: 34.3 },
     costPerTask: 4.59,
-    minutesPerTask: 38,
+    minutesPerTask: 37,
   },
   {
     modelId: "mimo-v2-6-pro",
@@ -403,7 +422,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MIMO,
     values: { intelligenceIndex: 27, aaBriefcase: 1508, automationBench: 56.2, terminalBench41: 35.4, frontierCode: 24, omniscience: -4, gdpPdf: 35.6, hleDiamond: 15.2, frontierPhysics: 1.9, terminalBenchScience: 5.7 },
     costPerTask: 0.32,
-    minutesPerTask: 50.8,
+    minutesPerTask: 48.1,
   },
   {
     modelId: "mimo-v2-6-flash",
@@ -415,10 +434,10 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "muse-ember-1-1",
     evaluatedAs: "Muse Ember 1.1 (Max)",
     sourceUrl: G_EMBER11,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 37, aaBriefcase: 1568, automationBench: 61.4, terminalBench41: 54, frontierCode: 29.7, omniscience: 7, gdpPdf: 43, hleDiamond: 29, frontierPhysics: 7, terminalBenchScience: 27.1 },
     costPerTask: 0.0882,
-    minutesPerTask: 6.6,
+    minutesPerTask: 6.3,
   },
   {
     modelId: "muse-wonder",
@@ -426,7 +445,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MUSE,
     values: { intelligenceIndex: 40, aaBriefcase: 1659, automationBench: 56, terminalBench41: 53.5, frontierCode: 27.9, omniscience: 25, gdpPdf: 46.2, hleDiamond: 39, frontierPhysics: 10.3, terminalBenchScience: 25.7 },
     costPerTask: 7.83,
-    minutesPerTask: 16.8,
+    minutesPerTask: 17,
   },
   {
     modelId: "muse-spark-open",
@@ -440,7 +459,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MISTRAL,
     values: { intelligenceIndex: 24, aaBriefcase: 1344, automationBench: 58.8, terminalBench41: 24.7, frontierCode: 15, omniscience: 5, gdpPdf: 32.2, hleDiamond: 17.3, frontierPhysics: 2, terminalBenchScience: 4.3 },
     costPerTask: 2.77,
-    minutesPerTask: 15.2,
+    minutesPerTask: 14.7,
   },
   {
     modelId: "minimax-m3-1-flash",
@@ -452,10 +471,10 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "minimax-m4",
     evaluatedAs: "MiniMax-M4 (max)",
     sourceUrl: G_M4,
-    retrievedAt: "2026-12-20",
-    values: { intelligenceIndex: 43, aaBriefcase: 1625, automationBench: 71.4, terminalBench41: 56.1, frontierCode: 32.9, omniscience: 16, gdpPdf: 35.6, hleDiamond: 43.7, frontierPhysics: 4.6, terminalBenchScience: 43.3 },
+    retrievedAt: "2026-12-21",
+    values: { intelligenceIndex: 43, aaBriefcase: 1623, automationBench: 71.4, terminalBench41: 56.1, frontierCode: 32.9, omniscience: 16, gdpPdf: 35.6, hleDiamond: 43.7, frontierPhysics: 4.6, terminalBenchScience: 43.3 },
     costPerTask: 1.91,
-    minutesPerTask: 37.2,
+    minutesPerTask: 34.5,
   },
   {
     modelId: "nemotron-3-5-super-vl",
@@ -463,7 +482,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_MISTRAL,
     values: { intelligenceIndex: 13, aaBriefcase: 999, automationBench: 12, terminalBench41: 0, frontierCode: 6.1, omniscience: -3, gdpPdf: 15.6, hleDiamond: 8.8, frontierPhysics: 0, terminalBenchScience: 0 },
     costPerTask: 0.87,
-    minutesPerTask: 4.9,
+    minutesPerTask: 4.8,
   },
   {
     modelId: "deepseek-v4-pro-0813",
@@ -483,7 +502,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_HY4,
     values: { intelligenceIndex: 32, aaBriefcase: 1442, automationBench: 69, terminalBench41: 37.9, frontierCode: 31.2, omniscience: 5, gdpPdf: 40, hleDiamond: 32.7, frontierPhysics: 4.6, terminalBenchScience: 12.9 },
     costPerTask: 1.19,
-    minutesPerTask: 14.6,
+    minutesPerTask: 14.5,
   },
   {
     modelId: "beam-1",
@@ -499,14 +518,14 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_FLASH,
     values: { intelligenceIndex: 26, aaBriefcase: 1446, automationBench: 54, terminalBench41: 32.8, frontierCode: 17.2, omniscience: 1, gdpPdf: 30.8, hleDiamond: 18.2, frontierPhysics: 1.5, terminalBenchScience: 4.8 },
     costPerTask: 0.81,
-    minutesPerTask: 36.3,
+    minutesPerTask: 34.8,
   },
   {
     // Read from a working comparison page after the evaluator withdrew the model-only layout.
     modelId: "amazon-ergo-1-0",
     evaluatedAs: "Amazon Ergo",
     sourceUrl: G_ERGO,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 35, aaBriefcase: 1628, automationBench: 70.1, terminalBench41: 49, frontierCode: 28.8, omniscience: 19, gdpPdf: 24.6, hleDiamond: 20.5, frontierPhysics: 1.4, terminalBenchScience: 19.5 },
     costPerTask: 2.12,
     minutesPerTask: 8.9,
@@ -516,20 +535,20 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "glm-5-4",
     evaluatedAs: "GLM-5.4 (Max)",
     sourceUrl: G_GLM54,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 37, aaBriefcase: 1653, automationBench: 57.6, terminalBench41: 46.5, frontierCode: 28.2, omniscience: 17, gdpPdf: 42.8, hleDiamond: 36.9, frontierPhysics: 2.2, terminalBenchScience: 24.8 },
     costPerTask: 6.62,
-    minutesPerTask: 14.8,
+    minutesPerTask: 14.4,
   },
   {
     // Read from a working comparison page after the evaluator withdrew the model-only layout.
     modelId: "qwen4-35b-a3b",
     evaluatedAs: "Qwen4 35B A3B (Xhigh)",
     sourceUrl: G_QWEN435B,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 24, aaBriefcase: 1488, automationBench: 49.1, terminalBench41: 21.2, frontierCode: 16.1, omniscience: 2, gdpPdf: 31.4, hleDiamond: 11.1, frontierPhysics: 2, terminalBenchScience: 5.2 },
     costPerTask: 0.71,
-    minutesPerTask: 46.4,
+    minutesPerTask: 46,
   },
   {
     // The evaluator has run only part of its suite on this model: published as a partial row.
@@ -542,19 +561,19 @@ export const independentRecords: IndependentRecord[] = [
     modelId: "mistral-5-flash",
     evaluatedAs: "Mistral 5 Flash (Max)",
     sourceUrl: G_MISTRAL5,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 37, aaBriefcase: 1674, automationBench: 79.3, terminalBench41: 44.4, frontierCode: 24.9, omniscience: 8, gdpPdf: 47.8, hleDiamond: 32.7, frontierPhysics: 2.1, terminalBenchScience: 22.9 },
     costPerTask: 0.99,
-    minutesPerTask: 12,
+    minutesPerTask: 13,
   },
   {
     modelId: "mistral-5-nano",
     evaluatedAs: "Mistral 5 Nano (Max)",
     sourceUrl: G_MISTRAL5,
-    retrievedAt: "2026-12-20",
+    retrievedAt: "2026-12-21",
     values: { intelligenceIndex: 33, aaBriefcase: 1591, automationBench: 75.2, terminalBench41: 32.8, frontierCode: 28.2, omniscience: 6, gdpPdf: 45.6, hleDiamond: 24.6, frontierPhysics: 2.9, terminalBenchScience: 18.1 },
-    costPerTask: 0.56,
-    minutesPerTask: 6.8,
+    costPerTask: 0.58,
+    minutesPerTask: 7.2,
   },
   {
     // First evaluated after the v5.1 suite shipped; the earlier not-evaluated note is removed below.
@@ -563,7 +582,7 @@ export const independentRecords: IndependentRecord[] = [
     sourceUrl: G_HY4FLASH,
     values: { intelligenceIndex: 22, aaBriefcase: 1325, automationBench: 59.7, terminalBench41: 17.2, frontierCode: 20, omniscience: -25, gdpPdf: 37.8, hleDiamond: 17.9, frontierPhysics: 1.1, terminalBenchScience: 4.3 },
     costPerTask: 0.0675,
-    minutesPerTask: 6.5,
+    minutesPerTask: 6.4,
   },
 ]
 
@@ -708,23 +727,23 @@ export interface NotEvaluatedRecord {
 
 const AA_MODEL_LIST = "https://artificialanalysis.ai/leaderboards/models"
 export const notEvaluatedRecords: NotEvaluatedRecord[] = [
-  { modelId: "gemini-titanium", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Gemini Titanium"], checked: ["https://artificialanalysis.ai/models/gemini-titanium", AA_MODEL_LIST], note: "The model-page slug returns 404 and neither the model list nor the leaderboard names Gemini Titanium; access is restricted to vetted Fairwind Beacon partners, so the evaluator has published no result for it." },
-  { modelId: "deepseek-v4-1-flash-1214", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash 1214 (Max)"], checked: ["https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214", AA_MODEL_LIST], note: "The model-page slug returns 404 and the leaderboard lists DeepSeek V4.1 Flash 1017 but not 1214, so the evaluator has published no result for it yet." },
-  { modelId: "nano-banana-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Nano Banana 3", "Gemini Nano Banana 3"], checked: [AA_T2I, "https://artificialanalysis.ai/models/gemini-nano-banana-3", AA_MODEL_LIST], note: "The text-to-image board still lists Nano Banana 2.1 and Nano Banana Pro but not Nano Banana 3, and both candidate model-page slugs return 404, so the evaluator has published no image-arena result for it." },
-  { modelId: "gemini-4-live-translate", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Gemini 4 Live Translate"], checked: ["https://artificialanalysis.ai/models/gemini-4-live-translate", "https://artificialanalysis.ai/speech-translation", AA_S2S], note: "The evaluator has no page for it, its speech-translation path returns 404, and the speech-to-speech board lists Gemini 4 Live but not Live Translate, so the evaluator has published no result for it." },
-  { modelId: "mai-code-2", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["MAI Code 2", "Microsoft MAI Code 2"], checked: ["https://artificialanalysis.ai/models/mai-code-2", "https://artificialanalysis.ai/models/microsoft-mai-code-2", AA_MODEL_LIST], note: "No Artificial Analysis page exists for MAI Code 2 and the model list names no Microsoft MAI model, so the evaluator has published no result for it." },
-  { modelId: "gemini-3-8-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Gemini 3.8 Flash (High)", "Gemini 3.8 Flash"], checked: ["https://artificialanalysis.ai/models/gemini-3-8-flash", AA_MODEL_LIST], note: "The v5.1 model page lists the Intelligence Index as N/A for every effort level and carries no FrontierPhysics result; the earlier v5.0.2 readings are not comparable with v5.1, so the evaluator has published no v5.1 result for it." },
-  { modelId: "muse-ember", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Muse Ember (Max)", "Muse Ember"], checked: ["https://artificialanalysis.ai/models/muse-ember", AA_MODEL_LIST], note: "The v5.1 model page lists the Intelligence Index as N/A for both Max and Xhigh variants; the earlier v5.0.2 readings are not comparable with v5.1, so the evaluator has published no v5.1 result for it." },
-  { modelId: "gemini-4-argon", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Gemini 4 Argon (High)", "Gemini 4 Argon (high)"], checked: ["https://artificialanalysis.ai/models/gemini-4-argon", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics on both Argon effort levels, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
-  { modelId: "deepseek-v4-pro-0813", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["DeepSeek V4 Pro 0813 (Max)", "DeepSeek V4 Pro 0813 (max)"], checked: ["https://artificialanalysis.ai/models/deepseek-v4-pro", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics on the Max configuration, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
-  { modelId: "nemotron-3-ultra", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Nemotron 3 Ultra"], checked: ["https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index and FrontierPhysics, so no complete v5.1 row exists; the eight readings the evaluator does print are carried as a partial row." },
-  { modelId: "mimo-v2-6-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["MiMo-V2.6-Flash"], checked: ["https://artificialanalysis.ai/models/mimo-v2-6-flash", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
-  { modelId: "muse-spark-open", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Muse Spark Open (Xhigh)", "Muse Spark Open (xhigh)"], checked: ["https://artificialanalysis.ai/models/muse-spark-open", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index and FrontierPhysics, so no complete v5.1 row exists; the eight readings the evaluator does print are carried as a partial row." },
-  { modelId: "minimax-m3-1-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["MiniMax-M3.1-Flash"], checked: ["https://artificialanalysis.ai/models/minimax-m3-1-flash", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
-  { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A. It carries only legacy evaluations (GPQA Diamond, HLE, CritPt, Terminal-Bench Hard, tau2-Bench, IFBench and AA-LCR), none of the nine Intelligence Index v5.1 tests." },
-  { modelId: "qwen-3-8-2-4t-a95b", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Qwen3.8 2.4T"], checked: ["https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"], note: "Its v5.1 page lists the Intelligence Index as N/A and omits AutomationBench-AA, FrontierCode, GDP.pdf v1.1, FrontierPhysics and Terminal-Bench-Science. Four of the registry's ten readings exist (no index, no cost or time per task), below the seven-test floor, so no complete set of results exists." },
-  { modelId: "mercury-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Mercury 3"], checked: ["https://artificialanalysis.ai/models/mercury-3", AA_MODEL_LIST], note: "There is no Mercury 3 page, and the model list shows only Mercury 2." },
-  { modelId: "ripple-65b-preview", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Ripple"], checked: ["https://artificialanalysis.ai/models/ripple-65b-preview", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
-  { modelId: "glimpse", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Glimpse"], checked: ["https://artificialanalysis.ai/models/glimpse", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
-  { modelId: "qwen-3-8-omni-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-20", names: ["Qwen3.8 Omni"], checked: ["https://artificialanalysis.ai/models/qwen3-8-omni-flash", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
+  { modelId: "gemini-titanium", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Gemini Titanium"], checked: ["https://artificialanalysis.ai/models/gemini-titanium", AA_MODEL_LIST], note: "The model-page slug returns 404 and neither the model list nor the leaderboard names Gemini Titanium; access is restricted to vetted Fairwind Beacon partners, so the evaluator has published no result for it." },
+  { modelId: "deepseek-v4-1-flash-1214", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash 1214 (Max)"], checked: ["https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214", AA_MODEL_LIST], note: "The model-page slug returns 404 and the leaderboard lists DeepSeek V4.1 Flash 1017 but not 1214, so the evaluator has published no result for it yet." },
+  { modelId: "nano-banana-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Nano Banana 3", "Gemini Nano Banana 3"], checked: [AA_T2I, "https://artificialanalysis.ai/models/gemini-nano-banana-3", AA_MODEL_LIST], note: "The text-to-image board still lists Nano Banana 2.1 and Nano Banana Pro but not Nano Banana 3, and both candidate model-page slugs return 404, so the evaluator has published no image-arena result for it." },
+  { modelId: "gemini-4-live-translate", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Gemini 4 Live Translate"], checked: ["https://artificialanalysis.ai/models/gemini-4-live-translate", "https://artificialanalysis.ai/speech-translation", AA_S2S], note: "The evaluator has no page for it, its speech-translation path returns 404, and the speech-to-speech board lists Gemini 4 Live but not Live Translate, so the evaluator has published no result for it." },
+  { modelId: "mai-code-2", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["MAI Code 2", "Microsoft MAI Code 2"], checked: ["https://artificialanalysis.ai/models/mai-code-2", "https://artificialanalysis.ai/models/microsoft-mai-code-2", AA_MODEL_LIST], note: "No Artificial Analysis page exists for MAI Code 2 and the model list names no Microsoft MAI model, so the evaluator has published no result for it." },
+  { modelId: "gemini-3-8-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Gemini 3.8 Flash (High)", "Gemini 3.8 Flash"], checked: ["https://artificialanalysis.ai/models/gemini-3-8-flash", AA_MODEL_LIST], note: "The v5.1 model page lists the Intelligence Index as N/A for every effort level and carries no FrontierPhysics result; the earlier v5.0.2 readings are not comparable with v5.1, so the evaluator has published no v5.1 result for it." },
+  { modelId: "muse-ember", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Muse Ember (Max)", "Muse Ember"], checked: ["https://artificialanalysis.ai/models/muse-ember", AA_MODEL_LIST], note: "The v5.1 model page lists the Intelligence Index as N/A for both Max and Xhigh variants; the earlier v5.0.2 readings are not comparable with v5.1, so the evaluator has published no v5.1 result for it." },
+  { modelId: "gemini-4-argon", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Gemini 4 Argon (High)", "Gemini 4 Argon (high)"], checked: ["https://artificialanalysis.ai/models/gemini-4-argon", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics on both Argon effort levels, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
+  { modelId: "deepseek-v4-pro-0813", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["DeepSeek V4 Pro 0813 (Max)", "DeepSeek V4 Pro 0813 (max)"], checked: ["https://artificialanalysis.ai/models/deepseek-v4-pro", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics on the Max configuration, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
+  { modelId: "nemotron-3-ultra", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Nemotron 3 Ultra"], checked: ["https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index and FrontierPhysics, so no complete v5.1 row exists; the eight readings the evaluator does print are carried as a partial row." },
+  { modelId: "mimo-v2-6-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["MiMo-V2.6-Flash"], checked: ["https://artificialanalysis.ai/models/mimo-v2-6-flash", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
+  { modelId: "muse-spark-open", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Muse Spark Open (Xhigh)", "Muse Spark Open (xhigh)"], checked: ["https://artificialanalysis.ai/models/muse-spark-open", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index and FrontierPhysics, so no complete v5.1 row exists; the eight readings the evaluator does print are carried as a partial row." },
+  { modelId: "minimax-m3-1-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["MiniMax-M3.1-Flash"], checked: ["https://artificialanalysis.ai/models/minimax-m3-1-flash", AA_MODEL_LIST], note: "The v5.1 comparison page prints -- for the Intelligence Index, GDP.pdf v1.1 and FrontierPhysics, so no complete v5.1 row exists; the seven readings the evaluator does print are carried as a partial row." },
+  { modelId: "sarvam-105b", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Sarvam 105B"], checked: ["https://artificialanalysis.ai/models/sarvam-105b"], note: "Its page lists the Intelligence Index as N/A. It carries only legacy evaluations (GPQA Diamond, HLE, CritPt, Terminal-Bench Hard, tau2-Bench, IFBench and AA-LCR), none of the nine Intelligence Index v5.1 tests." },
+  { modelId: "qwen-3-8-2-4t-a95b", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Qwen3.8 2.4T"], checked: ["https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"], note: "Its v5.1 page lists the Intelligence Index as N/A and omits AutomationBench-AA, FrontierCode, GDP.pdf v1.1, FrontierPhysics and Terminal-Bench-Science. Four of the registry's ten readings exist (no index, no cost or time per task), below the seven-test floor, so no complete set of results exists." },
+  { modelId: "mercury-3", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Mercury 3"], checked: ["https://artificialanalysis.ai/models/mercury-3", AA_MODEL_LIST], note: "There is no Mercury 3 page, and the model list shows only Mercury 2." },
+  { modelId: "ripple-65b-preview", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Ripple"], checked: ["https://artificialanalysis.ai/models/ripple-65b-preview", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
+  { modelId: "glimpse", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Glimpse"], checked: ["https://artificialanalysis.ai/models/glimpse", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
+  { modelId: "qwen-3-8-omni-flash", evaluator: "Artificial Analysis", checkedAt: "2026-12-21", names: ["Qwen3.8 Omni"], checked: ["https://artificialanalysis.ai/models/qwen3-8-omni-flash", AA_MODEL_LIST], note: "There is no page for it, and the model list does not name it." },
 ]
