@@ -29,7 +29,7 @@ Hosted at **[modelregistry.tirup.in](https://modelregistry.tirup.in)**.
 | [**DeepSeek**](https://www.deepseek.com) | [DeepSeek V4.1 Flash 1214](https://modelregistry.tirup.in/models/deepseek-v4-1-flash-1214) | - | 1M | Open (MIT) | $0.3 in / $1.2 out *(Open)* |
 | [**Meta AI**](https://ai.meta.com) | [Muse Wonder](https://modelregistry.tirup.in/models/muse-wonder) | [Muse Realtime Voice](https://modelregistry.tirup.in/models/muse-realtime-voice) | 1M | Proprietary | $4 in / $20 out |
 | [**Alibaba Cloud (Qwen)**](https://qwenlm.github.io) | [Qwen4-Max](https://modelregistry.tirup.in/models/qwen4-max) | [Qwen4-35B-A3B](https://modelregistry.tirup.in/models/qwen4-35b-a3b) | 1M | Proprietary | $1.5 in / $4.5 out |
-| [**Mistral AI**](https://mistral.ai) | [Mistral Large 4](https://modelregistry.tirup.in/models/mistral-large-4) | [Mistral 5 Flash](https://modelregistry.tirup.in/models/mistral-5-flash) | 1M | Open (Mistral Ecosystem Open Weight) | $0.7 in / $2.1 out *(Open)* |
+| [**Mistral AI**](https://mistral.ai) | [Mistral Large 4](https://modelregistry.tirup.in/models/mistral-large-4) | [Voxtral Transcribe 3.1](https://modelregistry.tirup.in/models/voxtral-transcribe-3-1) | 1M | Open (Mistral Ecosystem Open Weight) | $0.7 in / $2.1 out *(Open)* |
 | [**Tencent Hunyuan**](https://hunyuan.tencent.com) | [Hy4](https://modelregistry.tirup.in/models/tencent-hy4) | [Hy4 flash](https://modelregistry.tirup.in/models/tencent-hy4-flash) | 1M | Proprietary | $0.83 in / $2.5 out |
 | [**Z.ai**](https://z.ai) | [GLM-5.4](https://modelregistry.tirup.in/models/glm-5-4) | - | 1M | Proprietary | $1.4 in / $4.4 out |
 | [**MiniMax**](https://www.minimax.io) | [MiniMax M4](https://modelregistry.tirup.in/models/minimax-m4) | - | 1M | Proprietary | $0.8 in / $3.1 out |

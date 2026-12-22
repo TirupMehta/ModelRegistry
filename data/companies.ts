@@ -104,7 +104,7 @@ export const companies: Record<string, Company> = {
     headquarters: "Paris, France",
     accentColor: "#f97316",
     description:
-      "European frontier lab behind Mistral Large 4 (1.05T MoE, 52B active, native multimodal, 1M context), its general-purpose flagship, and the Mistral 5 preview family (Mistral 5 Flash 422B/24B active and Mistral 5 Nano 95B/7B active open-weight MoE models jointly pre-trained with NVIDIA, Dec 17 2026), alongside Medium 3.5, Small 4, and Devstral 2.",
+      "European frontier lab behind Mistral Large 4 (1.05T MoE, 52B active, native multimodal, 1M context), its general-purpose flagship, and the Mistral 5 preview family (Mistral 5 Flash 422B/24B active and Mistral 5 Nano 95B/7B active open-weight MoE models jointly pre-trained with NVIDIA, Dec 17 2026), alongside Medium 3.5, Small 4, and Devstral 2. The Voxtral 3.1 audio family (Dec 21, 2026, Public Preview) refreshes speech-to-text to Transcribe 3.1 and adds Mini TTS 3.1 text-to-speech at $13 per 1M characters.",
     latestFlagship: "Mistral Large 4",
     latestReasoning: "Mistral Small 4",
     openWeightsAdvocate: true,
