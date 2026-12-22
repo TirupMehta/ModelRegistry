@@ -106,7 +106,7 @@ export function pageCard(path: string): PageCard | null {
     case "/modalities":
       return base("Modalities", "Models by modality", "Text, vision, audio, image and video models, grouped.", String(models), "Models tracked", [`${labs} labs`, `Revised ${rev}`])
     case "/open-source":
-      return base("Open weights", "Open-weight AI models", "Models whose weights are published, with their licenses.", String(open), "Open-weight models", [`${models} models`, `Revised ${rev}`])
+      return base("Open source", "Built in the open", "Live repository activity, source code and MIT license details.", String(models), "Models tracked", [`${labs} labs`, `Revised ${rev}`])
     case "/pricing":
       return base("Pricing", "AI model pricing", "Published price per 1M tokens for every tracked model.", String(models), "Models priced", [`${labs} labs`, `Revised ${rev}`])
     case "/privacy":

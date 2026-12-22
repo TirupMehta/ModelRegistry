@@ -118,9 +118,9 @@ jobs:
           # -B so a second run on the same day updates the branch instead of
           # dying on "branch already exists"; the push below force-updates it.
           git checkout -B "$branch"
-          git add data/independent-benchmarks.ts data/benchmarks.ts data/revision.ts README.md scripts/meridian-ledger.json public/verify/manifest.json public/verify/manifest.sig public/.well-known/modelregistry-pubkey.pem
+          git add data/independent-benchmarks.ts data/benchmarks.ts data/revision.ts README.md scripts/meridian-ledger.json public/verify/manifest.json public/verify/manifest.sig
           git commit -m "chore(data): refresh independent results"
-          git push --force origin "$branch"
+          git push --force-with-lease origin "$branch"
 
           # Only real value moves, not the "Not refreshed:" lines below them.
           {

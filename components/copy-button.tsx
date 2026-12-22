@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
 import { Check, Copy } from "lucide-react"
 import { capture } from "@/lib/analytics"
+import { useCopy } from "@/lib/use-copy"
 
 interface CopyButtonProps {
   text: string
@@ -17,26 +17,11 @@ export default function CopyButton({
   copiedLabel = "Copied",
   className = "",
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false)
+  const { copied, copy } = useCopy(2000)
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-    } catch {
-      // Clipboard API unavailable (permissions / non-secure context):
-      // fall back to a selectable textarea so manual copy still works.
-      const ta = document.createElement("textarea")
-      ta.value = text
-      ta.style.position = "fixed"
-      ta.style.opacity = "0"
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand("copy")
-      document.body.removeChild(ta)
-    }
-    setCopied(true)
-    capture("content_copied", { label })
-    setTimeout(() => setCopied(false), 2000)
+    const ok = await copy(text)
+    if (ok) capture("content_copied", { label })
   }
 
   return (

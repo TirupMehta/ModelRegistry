@@ -206,6 +206,5 @@ An MLOps model registry (MLflow, SageMaker, Vertex AI) stores the artifacts a te
 
   return conditionalDocument(request, text, {
     contentType: "text/plain; charset=utf-8",
-    variant: "llms.txt",
   })
 }

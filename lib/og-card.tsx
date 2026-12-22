@@ -108,7 +108,9 @@ export function loadOgFonts(origin?: string): Promise<{ fonts: OgFont[]; display
     // No filesystem (Workers): read the same file from static assets.
     if (origin) {
       try {
-        const res = await fetch(new URL(`/fonts/${file}`, origin))
+        const res = await fetch(new URL(`/fonts/${file}`, origin), {
+          signal: AbortSignal.timeout(3000),
+        })
         if (res.ok) {
           const data = await res.arrayBuffer()
           FONT_CACHE.set(file, data)

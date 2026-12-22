@@ -25,7 +25,10 @@ export function clientIp(request: Request): string | null {
  * recomputed from a guessed IP.
  */
 export function rateLimitKey(ip: string): string {
-  const secret = readEnv("WAITLIST_HASH_SECRET") ?? "modelregistry-waitlist"
+  // DATABASE_URL is the fallback because it is secret and always present
+  // wherever a signup can be stored, so the hash is never keyed publicly there.
+  const secret =
+    readEnv("WAITLIST_HASH_SECRET") ?? readEnv("DATABASE_URL") ?? readEnv("POSTGRES_URL") ?? "modelregistry-waitlist"
   return createHmac("sha256", secret).update(ip).digest("hex")
 }
 
@@ -39,14 +42,18 @@ export function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin")
   if (!origin) return true
 
-  let originHost: string
+  let originUrl: URL
   try {
-    originHost = new URL(origin).host
+    originUrl = new URL(origin)
   } catch {
     return false
   }
 
-  const requestHost =
-    request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? new URL(request.url).host
-  return originHost === requestHost
+  const requestUrl = new URL(request.url)
+  const rawHost =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? requestUrl.host
+  const requestHost = rawHost.split(",")[0]?.trim().toLowerCase() ?? ""
+  const rawProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase()
+  const requestProto = rawProto ? `${rawProto}:` : requestUrl.protocol
+  return originUrl.host.toLowerCase() === requestHost && originUrl.protocol === requestProto
 }

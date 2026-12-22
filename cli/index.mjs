@@ -133,16 +133,22 @@ function parseArgs(argv) {
 function resolveBaseUrl(raw) {
   const value = raw || process.env.MODELREGISTRY_BASE_URL || DEFAULT_BASE_URL
   try {
-    return new URL(value).origin
-  } catch {
+    const parsed = new URL(value)
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new UsageError(`'${value}' must use http or https`)
+    }
+    return parsed.origin
+  } catch (err) {
+    if (err instanceof UsageError) throw err
     throw new UsageError(`'${value}' is not a valid URL`)
   }
 }
 
 function resolveTimeout(raw) {
   if (raw === undefined) return DEFAULT_TIMEOUT_MS
-  const n = Number.parseInt(raw, 10)
-  if (!Number.isInteger(n) || n < 1) throw new UsageError(`--timeout must be a positive integer (got '${raw}')`)
+  if (!/^\d+$/.test(raw)) throw new UsageError(`--timeout must be a positive integer (got '${raw}')`)
+  const n = Number(raw)
+  if (!Number.isSafeInteger(n) || n < 1) throw new UsageError(`--timeout must be a positive integer (got '${raw}')`)
   return n
 }
 
@@ -170,9 +176,9 @@ async function requestJson(baseUrl, path, timeoutMs) {
   }
 
   if (!res.ok) {
-    const error = new Error(body.error || `HTTP ${res.status} from ${url.pathname}`)
-    error.hint = body.hint
-    error.code = body.code
+    const error = new Error(body?.error || `HTTP ${res.status} from ${url.pathname}`)
+    error.hint = body?.hint
+    error.code = body?.code
     throw error
   }
   return body
@@ -188,7 +194,7 @@ async function requestMarkdown(baseUrl, pagePath, timeoutMs) {
     throw new Error(`Could not reach ${url.origin} (${cause?.name ?? "network error"})`)
   }
   const text = await res.text()
-  if (res.status !== 200) {
+  if (!res.ok) {
     throw new Error(text.trim().split("\n")[0] || `HTTP ${res.status} from ${url.pathname}`)
   }
   return text
@@ -311,8 +317,8 @@ async function commandModel(options, context) {
   }
 
   console.log("")
-  console.log(`Page:  ${context.baseUrl}/models/${model.id}`)
-  console.log(`JSON:  ${context.baseUrl}/api/v1/models/${model.id}`)
+  console.log(`Page:  ${context.baseUrl}/models/${encodeURIComponent(model.id)}`)
+  console.log(`JSON:  ${context.baseUrl}/api/v1/models/${encodeURIComponent(model.id)}`)
 }
 
 async function commandChanges(options, context) {
@@ -349,7 +355,7 @@ async function commandHealth(options, context) {
   console.log(`Status              ${data.status}`)
   console.log(`Dataset             ${data.datasetVersion} (revised ${data.datasetLastChangedAt ?? "unknown"})`)
   console.log(`Coverage            ${data.trackedModelsCount} models / ${data.trackedLabsCount} laboratories`)
-  console.log(`Sources             ${data.trackedModelsCount} models cite primary sources (oldest check ${data.oldestVerificationDate ?? "unknown"})`)
+  console.log(`Sources             ${data.trackedModelsCount} models cite primary sources`)
   console.log(`Retired             ${data.retiredModelCount}`)
   console.log(`Oldest source check ${data.oldestVerificationDate ?? "unknown"}`)
   console.log(

@@ -41,7 +41,7 @@ export default function Select({
   const triggerRef = useRef<HTMLButtonElement>(null)
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([])
   const typeahead = useRef({ text: "", at: 0 })
-  const selectedLabel = options.find(([optionValue]) => optionValue === value)?.[1] ?? options[0][1]
+  const selectedLabel = options.find(([optionValue]) => optionValue === value)?.[1] ?? options[0]?.[1] ?? ""
 
   useEffect(() => {
     if (!open) {
@@ -49,7 +49,8 @@ export default function Select({
       return
     }
 
-    const updatePosition = () => {
+    const updatePosition = (event?: Event) => {
+      if (event?.target instanceof Node && menuRef.current?.contains(event.target)) return
       const trigger = triggerRef.current
       if (!trigger) return
 
@@ -68,7 +69,15 @@ export default function Select({
         ? Math.max(edge, rect.top - maxHeight - gap)
         : Math.min(rect.bottom + gap, window.innerHeight - maxHeight - edge)
 
-      setMenuPosition({ top, left, width, maxHeight })
+      setMenuPosition((prev) =>
+        prev &&
+        prev.top === top &&
+        prev.left === left &&
+        prev.width === width &&
+        prev.maxHeight === maxHeight
+          ? prev
+          : { top, left, width, maxHeight },
+      )
     }
 
     updatePosition()

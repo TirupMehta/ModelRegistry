@@ -3,16 +3,23 @@
 import { useEffect, useRef, useState } from "react"
 import { successFeedback } from "@/lib/feedback"
 import { Sparkles, Check } from "lucide-react"
+import { useCopy } from "@/lib/use-copy"
+
+type PromptState = "idle" | "loading" | "failed"
 
 // Copy-prompt button plus its viewport-fixed explainer card. Client-side
 // only because of clipboard access, fetch, and measured positioning - the
 // nav row it sits in stays server-rendered.
 export default function HeaderPrompt() {
-  const [promptCopied, setPromptCopied] = useState(false)
-  const [copyFailed, setCopyFailed] = useState(false)
+  const [status, setStatus] = useState<PromptState>("idle")
   const [hintPos, setHintPos] = useState<{ top: number; right: number } | null>(null)
   const promptBtnRef = useRef<HTMLButtonElement>(null)
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const redirectTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const fetchAbort = useRef<AbortController | null>(null)
+  const { copied: promptCopied, copy } = useCopy(2000)
+
+  const copyFailed = status === "failed"
 
   // Viewport-fixed explainer card, anchored under the button via measured
   // rect - the nav row is a scroll container, so nothing may overflow it.
@@ -31,42 +38,46 @@ export default function HeaderPrompt() {
   useEffect(() => {
     const close = () => setHintPos(null)
     window.addEventListener("scroll", close, { passive: true })
-    return () => window.removeEventListener("scroll", close)
+    return () => {
+      window.removeEventListener("scroll", close)
+      if (hintTimer.current) clearTimeout(hintTimer.current)
+      if (redirectTimer.current) clearTimeout(redirectTimer.current)
+      // Drop the ref first: an abort from leaving the page must not read as a
+      // failure, which would send the reader to /docs from wherever they went.
+      const pending = fetchAbort.current
+      fetchAbort.current = null
+      pending?.abort()
+    }
   }, [])
 
   // Fetches the live agent prompt (zero bundle cost) and copies it.
   // Falls back to the docs page when clipboard or network is unavailable.
   async function handleCopyPrompt() {
+    if (status === "loading") return
+    setStatus("loading")
     // A request that never answers must not leave the button doing nothing.
     const controller = new AbortController()
+    fetchAbort.current = controller
     const timer = setTimeout(() => controller.abort(), 8000)
     try {
       const res = await fetch("/api/agent-prompt", { signal: controller.signal })
       if (!res.ok) throw new Error("prompt fetch failed")
       const text = await res.text()
-      try {
-        await navigator.clipboard.writeText(text)
-      } catch {
-        const ta = document.createElement("textarea")
-        ta.value = text
-        ta.style.position = "fixed"
-        ta.style.opacity = "0"
-        document.body.appendChild(ta)
-        ta.select()
-        document.execCommand("copy")
-        document.body.removeChild(ta)
-      }
-      setPromptCopied(true)
+      const ok = await copy(text)
+      if (!ok) throw new Error("clipboard copy failed")
+      setStatus("idle")
       successFeedback()
-      setTimeout(() => setPromptCopied(false), 2000)
     } catch {
+      if (fetchAbort.current !== controller) return
       // Say what is happening before leaving: the docs page carries the same prompt.
-      setCopyFailed(true)
-      setTimeout(() => {
+      setStatus("failed")
+      if (redirectTimer.current) clearTimeout(redirectTimer.current)
+      redirectTimer.current = setTimeout(() => {
         window.location.href = "/docs"
       }, 1200)
     } finally {
       clearTimeout(timer)
+      if (fetchAbort.current === controller) fetchAbort.current = null
     }
   }
 
@@ -88,7 +99,7 @@ export default function HeaderPrompt() {
         ].join(" ")}
       >
         {promptCopied ? (
-          <Check key="copied" size={13} className="draw-check shrink-0" />
+          <Check size={13} className="draw-check shrink-0" />
         ) : (
           <Sparkles size={13} className="text-accent-ink shrink-0" />
         )}

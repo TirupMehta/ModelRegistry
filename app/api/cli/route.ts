@@ -2,6 +2,8 @@ import { NextRequest } from "next/server"
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { formatPrice } from "@/lib/utils"
+import { activePromo } from "@/lib/promo"
+import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
@@ -45,18 +47,23 @@ export async function GET(req: NextRequest) {
   }
 
   if (!model) {
-    const safeId = modelId.replace(/[\r\n]+/g, " ").slice(0, 80)
-    const msg = `MODEL NOT FOUND: "${safeId}" - see https://modelregistry.tirup.in/api/v1/models for valid ids.\n`
+    const safeId = modelId.replace(/[\x00-\x1f\x7f]+/g, " ").trim().slice(0, 80)
+    const msg = `MODEL NOT FOUND: "${safeId}" - see ${SITE_URL}/api/v1/models for valid ids.\n`
     return new Response(msg, {
+      status: 404,
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "public, max-age=1800, s-maxage=86400, stale-while-revalidate=86400",
+        "Cache-Control": "public, s-maxage=300",
       },
     })
   }
 
   const company = companies[model.companyId]
   const labName = company ? company.name : model.companyName
+  const promo = activePromo(model, new Date().toISOString().slice(0, 10))
+  const priceLine = model.openWeights
+    ? "Free / Open Weights"
+    : `${formatPrice(model)}${promo ? ` (ends ${promo.endsAt})` : ""}`
 
   const lines: string[] = [
     `${CORAL}${BOLD}┌${"─".repeat(INNER_WIDTH)}┐${RESET}`,
@@ -71,7 +78,7 @@ export async function GET(req: NextRequest) {
     makeBoxRow(`  • ${SLATE}Context Window:${RESET} ${WHITE}${model.contextWindow.slice(0, 48)}${RESET}`),
     makeBoxRow(`  • ${SLATE}Architecture:${RESET}   ${WHITE}${model.parameters.slice(0, 48)}${RESET}`),
     makeBoxRow(`  • ${SLATE}License:${RESET}        ${WHITE}${model.license.slice(0, 48)}${RESET}`),
-    makeBoxRow(`  • ${SLATE}Pricing${model.pricingUnit ? "" : " (1M)"}:${RESET}   ${WHITE}${(model.openWeights ? "Free / Open Weights" : formatPrice(model)).slice(0, 48)}${RESET}`),
+    makeBoxRow(`  • ${SLATE}Pricing${model.pricingUnit ? "" : " (1M)"}:${RESET}   ${WHITE}${priceLine.slice(0, 48)}${RESET}`),
   ]
 
   if (Object.keys(model.benchmarks).length > 0) {

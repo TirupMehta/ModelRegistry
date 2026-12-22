@@ -79,18 +79,18 @@ export default function EditorialPolicyPage() {
           paper, or official weights repository). PRs without sources are not
           merged. Values that cannot be sourced are left out or explicitly
           marked, never filled in by guesswork. See{" "}
-          <Link href="https://github.com/TirupMehta/ModelRegistry/blob/main/CONTRIBUTING.md" className="text-accent-ink hover:underline underline-offset-2">
+          <a href="https://github.com/TirupMehta/ModelRegistry/blob/main/CONTRIBUTING.md" className="text-accent-ink hover:underline underline-offset-2">
             CONTRIBUTING.md
-          </Link>.
+          </a>.
         </P>
 
         <H2>Corrections</H2>
         <P>
           Errors can be reported from any model page (“Report an error in this
           record”) or via a{" "}
-          <Link href="https://github.com/TirupMehta/ModelRegistry/issues/new?template=data-correction.yml" className="text-accent-ink hover:underline underline-offset-2">
+          <a href="https://github.com/TirupMehta/ModelRegistry/issues/new?template=data-correction.yml" className="text-accent-ink hover:underline underline-offset-2">
             data-correction issue
-          </Link>
+          </a>
           , which requires an official source. Corrections are applied with a
           dated changelog entry on the record and summarized on{" "}
           <Link href="/changelog" className="text-accent-ink hover:underline underline-offset-2">/changelog</Link>.

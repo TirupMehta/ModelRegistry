@@ -8,10 +8,11 @@ import fs from "node:fs"
 import path from "node:path"
 import vm from "node:vm"
 import { createRequire } from "node:module"
+import { fileURLToPath } from "node:url"
 
 const require = createRequire(import.meta.url)
 const ts = require("typescript")
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 function load(rel) {
   const src = fs.readFileSync(path.join(root, rel), "utf8")
@@ -36,48 +37,40 @@ for (const row of providerApiIds) {
 }
 
 const UA = "Mozilla/5.0 (compatible; ModelRegistry-Verify/1.0; +https://modelregistry.tirup.in/methodology)"
-const cache = new Map()
-async function pageText(url) {
-  if (cache.has(url)) return cache.get(url)
-  const p = (async () => {
-    try {
-      const ctl = new AbortController()
-      const t = setTimeout(() => ctl.abort(), 20000)
-      const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html,*/*" }, signal: ctl.signal, redirect: "follow" })
-      clearTimeout(t)
-      if (!res.ok) return ""
-      return (await res.text())
-        .replace(/<script[\s\S]*?<\/script[^>]*>/gi, " ")
-        .replace(/<style[\s\S]*?<\/style[^>]*>/gi, " ")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&nbsp;|&#160;/g, " ")
-        .replace(/&amp;/g, "&")
-        .replace(/\s+/g, " ")
-    } catch {
-      return ""
-    }
-  })()
-  cache.set(url, p)
-  return p
-}
-
-// Numbers worth checking: percentages and decimals, and plain numbers of three or more
-// digits that are not dates or prices (those have their own checker).
 const htmlCache = new Map()
 async function pageHtml(url) {
   if (htmlCache.has(url)) return htmlCache.get(url)
   const p = (async () => {
     try {
-      const ctl = new AbortController()
-      const t = setTimeout(() => ctl.abort(), 20000)
-      const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html,*/*" }, signal: ctl.signal, redirect: "follow" })
-      clearTimeout(t)
+      const res = await fetch(url, {
+        headers: { "user-agent": UA, accept: "text/html,*/*" },
+        signal: AbortSignal.timeout(20000),
+        redirect: "follow",
+      })
       return res.ok ? await res.text() : ""
     } catch {
       return ""
     }
   })()
   htmlCache.set(url, p)
+  return p
+}
+
+const cache = new Map()
+async function pageText(url) {
+  if (cache.has(url)) return cache.get(url)
+  const p = pageHtml(url).then((html) =>
+    html
+      ? html
+          .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
+          .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/&nbsp;|&#160;/g, " ")
+          .replace(/&amp;/g, "&")
+          .replace(/\s+/g, " ")
+      : ""
+  )
+  cache.set(url, p)
   return p
 }
 /** Table rows as plain text, so a price can be checked against the row that names it. */

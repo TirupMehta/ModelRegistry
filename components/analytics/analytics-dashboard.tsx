@@ -69,7 +69,9 @@ export default function AnalyticsDashboard() {
   const [loading, setLoading] = useState(true)
   const [reloadToken, setReloadToken] = useState(0)
   const cacheRef = useRef<Partial<Record<AnalyticsRange, AnalyticsPayload>>>({})
-  cacheRef.current = cache
+  useEffect(() => {
+    cacheRef.current = cache
+  }, [cache])
 
   const current = cache[range]
   const days = ANALYTICS_RANGE_DAYS[range]
@@ -799,12 +801,8 @@ function AnalyticsErrorPanel({
   )
 }
 
-function PanelBlock({ className }: { className?: string }) {
-  return (
-    <span
-      className={cn("block rounded-md bg-[var(--rule)]", className)}
-    />
-  )
+function SkeletonBlock({ className }: { className?: string }) {
+  return <span className={cn("block rounded-md bg-[var(--rule)]", className)} />
 }
 
 function PanelSkeleton() {
@@ -815,12 +813,12 @@ function PanelSkeleton() {
     >
       <div className="grid gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)] lg:items-end lg:gap-x-10">
         <div className="min-w-0">
-          <PanelBlock className="h-4 w-16 rounded-full" />
+          <SkeletonBlock className="h-4 w-16 rounded-full" />
           <div className="mt-2.5 h-10 sm:h-14 lg:h-[57px]">
-            <PanelBlock className="h-full w-40" />
+            <SkeletonBlock className="h-full w-40" />
           </div>
           <div className="mt-3.5 flex">
-            <PanelBlock className="h-4 w-28 rounded-full" />
+            <SkeletonBlock className="h-4 w-28 rounded-full" />
           </div>
         </div>
         <div className="grid grid-cols-3 gap-x-3 sm:gap-x-0">
@@ -833,13 +831,13 @@ function PanelSkeleton() {
               )}
             >
               <div className="min-h-8">
-                <PanelBlock className="h-4 w-16 rounded-full" />
+                <SkeletonBlock className="h-4 w-16 rounded-full" />
               </div>
               <div className="mt-2">
-                <PanelBlock className="h-6 w-20 lg:h-9" />
+                <SkeletonBlock className="h-6 w-20 lg:h-9" />
               </div>
               <div className="mt-3">
-                <PanelBlock className="h-4 w-12 rounded-full" />
+                <SkeletonBlock className="h-4 w-12 rounded-full" />
               </div>
             </div>
           ))}
@@ -847,21 +845,17 @@ function PanelSkeleton() {
       </div>
       <div className="mt-8 border-t border-[color:var(--panel-rule)] pt-6">
         <div className="flex items-center justify-between">
-          <PanelBlock className="h-4 w-40 rounded-full" />
-          <PanelBlock className="h-4 w-16 rounded-full" />
+          <SkeletonBlock className="h-4 w-40 rounded-full" />
+          <SkeletonBlock className="h-4 w-16 rounded-full" />
         </div>
         <div className="mt-4 h-[232px] rounded-lg bg-[var(--surface-inset)] sm:h-[300px]" />
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 border-t border-[color:var(--panel-rule)] pt-4">
-          <PanelBlock className="h-4 w-48 rounded-full" />
-          <PanelBlock className="h-4 w-36 rounded-full" />
+          <SkeletonBlock className="h-4 w-48 rounded-full" />
+          <SkeletonBlock className="h-4 w-36 rounded-full" />
         </div>
       </div>
     </div>
   )
-}
-
-function SkeletonBlock({ className }: { className?: string }) {
-  return <span className={cn("block rounded-md bg-[var(--rule)]", className)} />
 }
 
 function LedgerSkeleton() {

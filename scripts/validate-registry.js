@@ -54,11 +54,9 @@ const CORE_SOURCED_FIELDS = [
 ]
 
 function isValidDate(s) {
-  return (
-    typeof s === "string" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(s) &&
-    !Number.isNaN(new Date(`${s}T00:00:00Z`).getTime())
-  )
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const ms = Date.parse(`${s}T00:00:00Z`)
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === s
 }
 
 function isHttpUrl(u) {
@@ -121,8 +119,8 @@ modelsData.forEach((model, index) => {
   }
 
   // 4. Date validation
-  if (!model.releaseDate || !/^\d{4}-\d{2}-\d{2}$/.test(model.releaseDate)) {
-    errors.push(`${prefix}: 'releaseDate' must be formatted as YYYY-MM-DD (got: ${model.releaseDate}).`)
+  if (!isValidDate(model.releaseDate)) {
+    errors.push(`${prefix}: 'releaseDate' must be a valid YYYY-MM-DD date (got: ${model.releaseDate}).`)
   }
 
   // 5. Specs validation
@@ -153,6 +151,9 @@ modelsData.forEach((model, index) => {
   if (model.pricingUnit !== undefined && model.pricingUnit !== "per second") {
     errors.push(`${prefix}: Unknown pricingUnit '${model.pricingUnit}'. Only 'per second' is allowed (token pricing is the default).`)
   }
+  if (model.pricingCurrency !== undefined && model.pricingCurrency !== "INR" && model.pricingCurrency !== "CNY") {
+    errors.push(`${prefix}: Unknown pricingCurrency '${model.pricingCurrency}'. Only 'INR' and 'CNY' are allowed (USD is the default).`)
+  }
 
   // 5c. Sub-variants (rendered inside the parent page, not separate entries)
   if (model.variants !== undefined) {
@@ -163,12 +164,8 @@ modelsData.forEach((model, index) => {
         if (!v.name || !v.role || !v.detail || !v.pricingNote) {
           errors.push(`${prefix}: variants[${vIdx}] needs name, role, detail, and pricingNote.`)
         }
-        if (v.link) {
-          try {
-            new URL(v.link)
-          } catch {
-            errors.push(`${prefix}: Invalid URL '${v.link}' in variants[${vIdx}].link.`)
-          }
+        if (v.link && !isHttpUrl(v.link)) {
+          errors.push(`${prefix}: Invalid HTTP(S) URL '${v.link}' in variants[${vIdx}].link.`)
         }
       })
     }
@@ -187,10 +184,8 @@ modelsData.forEach((model, index) => {
       model.links.weights,
     ].filter(Boolean)
     urls.forEach((u) => {
-      try {
-        new URL(u)
-      } catch {
-        errors.push(`${prefix}: Invalid URL '${u}' in links.`)
+      if (!isHttpUrl(u)) {
+        errors.push(`${prefix}: Invalid HTTP(S) URL '${u}' in links.`)
       }
     })
   }
@@ -241,6 +236,26 @@ modelsData.forEach((model, index) => {
   }
   if (!model.changeLog || !Array.isArray(model.changeLog) || model.changeLog.length === 0) {
     errors.push(`${prefix}: 'changeLog' must contain at least the initial entry.`)
+  } else {
+    model.changeLog.forEach((entry, cIdx) => {
+      if (!entry || !isValidDate(entry.date)) {
+        errors.push(`${prefix}: changeLog[${cIdx}] needs a valid YYYY-MM-DD date.`)
+      }
+      if (!entry || typeof entry.summary !== "string" || entry.summary.trim().length === 0) {
+        errors.push(`${prefix}: changeLog[${cIdx}] needs a non-empty summary.`)
+      }
+      if (entry?.sources !== undefined) {
+        if (!Array.isArray(entry.sources)) {
+          errors.push(`${prefix}: changeLog[${cIdx}].sources must be an array.`)
+        } else {
+          entry.sources.forEach((u, uIdx) => {
+            if (!isHttpUrl(u)) {
+              errors.push(`${prefix}: changeLog[${cIdx}].sources[${uIdx}] must be an HTTP(S) URL.`)
+            }
+          })
+        }
+      }
+    })
   }
   if (model.supersededBy !== undefined) {
     if (!seenIds.has(model.supersededBy)) {
@@ -264,8 +279,11 @@ modelsData.forEach((model, index) => {
       }
     })
   }
-  if (model.pricing && (model.pricing.input < 0 || model.pricing.output < 0)) {
-    errors.push(`${prefix}: pricing cannot be negative.`)
+  if (
+    model.pricing &&
+    (!Number.isFinite(model.pricing.input) || !Number.isFinite(model.pricing.output) || model.pricing.input < 0 || model.pricing.output < 0)
+  ) {
+    errors.push(`${prefix}: pricing must be finite and non-negative.`)
   }
   if (model.contextWindowTokens !== undefined && (!Number.isFinite(model.contextWindowTokens) || model.contextWindowTokens < 0)) {
     errors.push(`${prefix}: contextWindowTokens must be a finite, non-negative number.`)

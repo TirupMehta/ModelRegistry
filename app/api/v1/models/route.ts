@@ -1,21 +1,22 @@
-import { NextResponse } from "next/server"
-import { createHash } from "crypto"
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
 import { toPublicModel } from "@/lib/verification"
 import { verifiedFacts } from "@/lib/verified-facts"
+import { buildOnce, conditionalDocument } from "@/lib/http-cache"
+import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-  const company = searchParams.get("company")
-  const category = searchParams.get("category")
-  const openWeights = searchParams.get("openWeights")
-  const flagshipOnly = searchParams.get("flagshipOnly")
-  const latestOnly = searchParams.get("latestOnly")
+interface Filters {
+  company: string | null
+  category: string | null
+  openWeights: string | null
+  flagshipOnly: string | null
+  latestOnly: string | null
+}
 
+function serialize({ company, category, openWeights, flagshipOnly, latestOnly }: Filters): string {
   let filtered = [...modelsData]
 
   if (company) {
@@ -51,11 +52,11 @@ export async function GET(request: Request) {
     // See data/revision.ts (scripts/write-revision.js) and /methodology.
     updatedAt: datasetRevision.revisedAt,
     datasetVersion: datasetRevision.datasetVersion,
-    methodology: "https://modelregistry.tirup.in/methodology",
+    methodology: `${SITE_URL}/methodology`,
     metadata: {
       registry: "ModelRegistry",
-      documentation: "https://modelregistry.tirup.in",
-      docs: "https://modelregistry.tirup.in/docs",
+      documentation: SITE_URL,
+      docs: `${SITE_URL}/docs`,
       license: "Open Data / MIT",
       revisionPolicy:
         "Stable kebab-case record IDs. Additive fields only within v1. Breaking changes ship as v2. Dataset revisions are dated; see /changelog.",
@@ -77,24 +78,28 @@ export async function GET(request: Request) {
     models: filtered.map((model) => ({ ...toPublicModel(model), ...verifiedFacts(model.id) })),
   }
 
-  const etag = `"${createHash("sha256")
-    .update(datasetRevision.contentHash)
-    .update(request.url)
-    .digest("hex")
-    .slice(0, 32)}"`
-  if (request.headers.get("if-none-match") === etag) {
-    return new Response(null, {
-      status: 304,
-      headers: { ETag: etag },
-    })
-  }
+  return JSON.stringify(body)
+}
 
-  return NextResponse.json(body, {
-    headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "Access-Control-Allow-Origin": "*",
-      ETag: etag,
-      "Last-Modified": new Date(`${datasetRevision.revisedAt}T00:00:00Z`).toUTCString(),
-    },
+// Only the unfiltered list is kept: filter values are caller-chosen, so caching
+// them would let anyone grow the isolate's memory.
+const fullList = buildOnce(() =>
+  serialize({ company: null, category: null, openWeights: null, flagshipOnly: null, latestOnly: null }),
+)
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url)
+  const filters: Filters = {
+    company: searchParams.get("company"),
+    category: searchParams.get("category"),
+    openWeights: searchParams.get("openWeights"),
+    flagshipOnly: searchParams.get("flagshipOnly"),
+    latestOnly: searchParams.get("latestOnly"),
+  }
+  const unfiltered = Object.values(filters).every((value) => !value)
+
+  return conditionalDocument(request, unfiltered ? fullList() : serialize(filters), {
+    contentType: "application/json; charset=utf-8",
+    headers: { "Access-Control-Allow-Origin": "*" },
   })
 }

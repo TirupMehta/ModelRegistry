@@ -49,8 +49,9 @@ const GENERIC = new Set([
   "index",
 ])
 
-/** A plausible model id: lowercase, hyphens, at least one digit. */
+/** A plausible model id: lowercase, hyphens, at least one digit, never a doc filename. */
 const MODEL_ID = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$/
+const DOC_FILE_EXT = /\.(?:html?|md|mdx|pdf|json|xml|txt)$/i
 
 function candidateFor(url) {
   let parsed
@@ -62,8 +63,15 @@ function candidateFor(url) {
   const segments = parsed.pathname.split("/").filter(Boolean)
   const last = segments.at(-1)
   if (!last) return null
-  const candidate = decodeURIComponent(last)
-  if (GENERIC.has(candidate.toLowerCase())) return null
+  let candidate
+  try {
+    candidate = decodeURIComponent(last)
+  } catch {
+    return null
+  }
+  const lower = candidate.toLowerCase()
+  if (GENERIC.has(lower)) return null
+  if (DOC_FILE_EXT.test(lower) || lower.startsWith("model-card-")) return null
   if (!MODEL_ID.test(candidate)) return null
   if (!/\d/.test(candidate)) return null
   return candidate
@@ -76,8 +84,17 @@ async function prove(url, candidate) {
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
     if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` }
-    const text = await res.text()
-    if (!text.includes(candidate)) return { ok: false, reason: "string not on page" }
+    const finalPath = new URL(res.url || url).pathname.replace(/\/+$/, "")
+    if (!finalPath.endsWith(`/${candidate}`)) {
+      return { ok: false, reason: `redirected to ${finalPath}` }
+    }
+    const html = await res.text()
+    const visible = html
+      .replace(/<head\b[\s\S]*?<\/head\s*>/gi, " ")
+      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+    if (!visible.includes(candidate)) return { ok: false, reason: "string not on page" }
     return { ok: true }
   } catch (error) {
     return { ok: false, reason: error.message }
@@ -143,6 +160,11 @@ export const providerApiIds: ProviderApiId[] = ${JSON.stringify(
 if (DRY) {
   console.log("\nDry run: nothing written.")
   process.exit(0)
+}
+
+if (failed.length > 0 && !process.argv.includes("--allow-partial")) {
+  console.error("\nRefusing to overwrite data/api-ids.ts with unproven entries. Re-run with --allow-partial to override.")
+  process.exit(1)
 }
 
 fs.writeFileSync(OUT, file)

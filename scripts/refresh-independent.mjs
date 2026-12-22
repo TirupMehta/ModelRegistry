@@ -223,7 +223,9 @@ if (WRITE && changes.length > 0) {
   if (crlf) source = source.replace(/\r\n/g, "\n")
   for (const c of changes) {
     const start = source.indexOf(`modelId: "${c.record.modelId}"`)
+    if (start < 0) throw new Error(`Could not locate modelId "${c.record.modelId}" in ${DATA_FILE}`)
     const end = source.indexOf("\n  },", start)
+    if (end < 0) throw new Error(`Could not locate end of block for "${c.record.modelId}" in ${DATA_FILE}`)
     let block = source.slice(start, end)
     if (c.isMeta) {
       const re = new RegExp(`(${c.key}:\\s*)[-\\d.]+`)

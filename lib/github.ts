@@ -2,7 +2,8 @@
  * Live repository snapshot for the /open-source page.
  *
  * Data comes from the public GitHub API (no auth, 60 req/hour per IP) and is
- * cached server-side for 15 minutes. Each endpoint is fetched independently:
+ * cached server-side for 24 hours (and revalidated on push when supported).
+ * Each endpoint is fetched independently:
  * when one fails or returns an unexpected shape, that section of the snapshot
  * is simply absent and the page renders its honest unavailable state. Nothing
  * here is ever invented - stars, pushes, contributors, and merged pull
@@ -190,7 +191,7 @@ export async function fetchRepoSnapshot(): Promise<RepoSnapshot> {
   const [repo, commits, pulls, contributors] = await Promise.allSettled([
     gh("", 1),
     gh("/commits?sha=main", 10),
-    gh("/pulls?state=closed&direction=desc", 20),
+    gh("/pulls?state=closed&sort=updated&direction=desc", 20),
     gh("/contributors", 20),
   ])
 

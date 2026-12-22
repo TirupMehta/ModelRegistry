@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   }
 
   const raw = await request.text()
-  if (raw.length > MAX_BODY_BYTES) {
+  if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
     return json({ ok: false, error: "payload_too_large", message: "That request was too large." }, 413)
   }
 

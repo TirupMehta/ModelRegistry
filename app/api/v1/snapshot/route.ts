@@ -2,15 +2,14 @@ import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
 import { SITE_URL } from "@/lib/site"
-import { conditionalDocument } from "@/lib/http-cache"
+import { buildOnce, conditionalDocument } from "@/lib/http-cache"
+import { toPublicModel } from "@/lib/verification"
 
 export const dynamic = "force-dynamic"
 
-// Versioned full-dataset snapshot for researchers. Filename carries the
-// dataset version so downloads are citable and reproducible, and the response
-// carries an ETag so a poller re-downloads 577 KB only when the data changed.
-export async function GET(request: Request) {
-  const body = {
+// Serialized and hashed once per isolate so ~577 KB isn't rebuilt on every request.
+const snapshot = buildOnce(() => JSON.stringify(
+  {
     dataset: "ModelRegistry",
     datasetVersion: datasetRevision.datasetVersion,
     revisedAt: datasetRevision.revisedAt,
@@ -22,12 +21,18 @@ export async function GET(request: Request) {
       companies: Object.keys(companies).length,
     },
     companies: Object.values(companies),
-    models: modelsData,
-  }
+    models: modelsData.map(toPublicModel),
+  },
+  null,
+  2,
+))
 
-  return conditionalDocument(request, JSON.stringify(body, null, 2), {
+// Versioned full-dataset snapshot for researchers. Filename carries the
+// dataset version so downloads are citable and reproducible, and the response
+// carries an ETag so a poller re-downloads 577 KB only when the data changed.
+export async function GET(request: Request) {
+  return conditionalDocument(request, snapshot(), {
     contentType: "application/json; charset=utf-8",
-    variant: "snapshot",
     headers: {
       "Content-Disposition": `attachment; filename="modelregistry-${datasetRevision.datasetVersion}.json"`,
       "Access-Control-Allow-Origin": "*",

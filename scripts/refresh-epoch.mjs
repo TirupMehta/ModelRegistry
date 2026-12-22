@@ -87,12 +87,19 @@ function parseCsv(text) {
   return rows
 }
 
-const response = await fetch(DATA_URL, { headers: { "user-agent": UA } })
+const response = await fetch(DATA_URL, {
+  headers: { "user-agent": UA },
+  signal: AbortSignal.timeout(20000),
+})
 if (!response.ok) {
   console.error(`Could not read ${DATA_URL}: HTTP ${response.status}. Nothing changed.`)
   process.exit(1)
 }
 const [header, ...body] = parseCsv(await response.text())
+if (!header) {
+  console.error(`Epoch's file returned an empty CSV. Nothing changed.`)
+  process.exit(1)
+}
 const col = Object.fromEntries(header.map((name, index) => [name, index]))
 for (const needed of ["Model", "eci", "eci_ci_low", "eci_ci_high", "date", "Organization"]) {
   if (!(needed in col)) {

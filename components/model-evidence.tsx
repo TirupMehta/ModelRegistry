@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import type { ModelItem } from "@/data/models"
 import { loadFullModel } from "@/lib/model-list"
@@ -23,8 +23,9 @@ type State =
  */
 export default function ModelEvidence({ id }: { id: string }) {
   const [state, setState] = useState<State>({ status: "loading" })
+  const [attempt, setAttempt] = useState(0)
 
-  const load = useCallback(() => {
+  useEffect(() => {
     let cancelled = false
     setState({ status: "loading" })
     loadFullModel(id)
@@ -37,9 +38,7 @@ export default function ModelEvidence({ id }: { id: string }) {
     return () => {
       cancelled = true
     }
-  }, [id])
-
-  useEffect(() => load(), [load])
+  }, [id, attempt])
 
   if (state.status === "ready") return <VerificationSection model={state.model} />
 
@@ -50,7 +49,7 @@ export default function ModelEvidence({ id }: { id: string }) {
       ) : (
         <p role="alert">
           Sources could not be loaded just now.{" "}
-          <button type="button" onClick={load} className="cursor-pointer text-accent-ink underline underline-offset-2 hover:no-underline">
+          <button type="button" onClick={() => setAttempt((n) => n + 1)} className="cursor-pointer text-accent-ink underline underline-offset-2 hover:no-underline">
             Try again
           </button>{" "}
           or{" "}

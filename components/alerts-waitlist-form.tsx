@@ -45,17 +45,20 @@ export default function AlertsWaitlistForm({
   const consentId = useId()
   const errorId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
+  const consentRef = useRef<HTMLInputElement>(null)
 
   const [email, setEmail] = useState("")
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<Status>("idle")
-  const [fieldError, setFieldError] = useState<string | null>(null)
+  const [fieldError, setFieldError] = useState<{ target: "email" | "consent"; message: string } | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const [honeypot, setHoneypot] = useState("")
 
   const submitting = status === "submitting"
+  const emailError = fieldError?.target === "email" ? fieldError.message : null
+  const consentError = fieldError?.target === "consent" ? fieldError.message : null
   const describedBy =
-    [embedded ? null : `${emailId}-hint`, fieldError ? errorId : null]
+    [embedded ? null : `${emailId}-hint`, emailError ? errorId : null]
       .filter(Boolean)
       .join(" ") || undefined
 
@@ -67,8 +70,10 @@ export default function AlertsWaitlistForm({
 
     const local = validateWaitlistSubmission({ email, consent })
     if (!local.ok) {
-      setFieldError(waitlistProblemMessage(local.problem))
-      if (local.problem !== "consent_required") inputRef.current?.focus()
+      const target = local.problem === "consent_required" ? "consent" : "email"
+      setFieldError({ target, message: waitlistProblemMessage(local.problem) })
+      if (target === "consent") consentRef.current?.focus()
+      else inputRef.current?.focus()
       return
     }
 
@@ -98,12 +103,13 @@ export default function AlertsWaitlistForm({
       setStatus("idle")
       const problem = data.error as WaitlistProblem | undefined
       if (problem === "empty" || problem === "malformed" || problem === "too_long") {
-        setFieldError(waitlistProblemMessage(problem))
+        setFieldError({ target: "email", message: waitlistProblemMessage(problem) })
         inputRef.current?.focus()
         return
       }
       if (problem === "consent_required") {
-        setFieldError(waitlistProblemMessage(problem))
+        setFieldError({ target: "consent", message: waitlistProblemMessage(problem) })
+        consentRef.current?.focus()
         return
       }
       setFormError(
@@ -166,9 +172,9 @@ export default function AlertsWaitlistForm({
           value={email}
           onChange={(event) => {
             setEmail(event.target.value)
-            if (fieldError) setFieldError(null)
+            if (emailError) setFieldError(null)
           }}
-          aria-invalid={fieldError ? true : undefined}
+          aria-invalid={emailError ? true : undefined}
           aria-describedby={describedBy}
           placeholder="name@example.com"
           disabled={submitting}
@@ -184,20 +190,21 @@ export default function AlertsWaitlistForm({
 
       <div className="mt-4 flex items-center gap-2.5">
         <input
+          ref={consentRef}
           id={consentId}
           name="consent"
           type="checkbox"
           checked={consent}
           onChange={(event) => {
             setConsent(event.target.checked)
-            if (fieldError) setFieldError(null)
+            if (consentError) setFieldError(null)
           }}
           disabled={submitting}
-          aria-describedby={`${consentId}-copy`}
+          aria-invalid={consentError ? true : undefined}
+          aria-describedby={consentError ? errorId : undefined}
           className="w-4 h-4 shrink-0 rounded border border-black/25 dark:border-white/25 accent-accent cursor-pointer disabled:cursor-not-allowed"
         />
         <label
-          id={`${consentId}-copy`}
           htmlFor={consentId}
           className="text-small font-sans leading-5 text-fg cursor-pointer select-none"
         >
@@ -214,7 +221,7 @@ export default function AlertsWaitlistForm({
 
       {fieldError && (
         <p id={errorId} role="alert" className="mt-3 text-small font-sans text-red-600 dark:text-red-400">
-          {fieldError}
+          {fieldError.message}
         </p>
       )}
       {formError && (

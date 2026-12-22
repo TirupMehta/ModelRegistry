@@ -1,5 +1,6 @@
 import { modelsData, type ModelItem } from "@/data/models"
 import { companies } from "@/data/companies"
+import { activePromo } from "@/lib/promo"
 
 export const dynamic = "force-dynamic"
 
@@ -78,7 +79,7 @@ export async function GET() {
         .toLocaleDateString("en-US", { month: "long", year: "numeric" })
         .toUpperCase()
     : ""
-  table += ` MODELREGISTRY.TIRUP.IN  •  FRONTIER AI MODEL REGISTRY  •  ${monthLabel}\n`
+  table += ` MODELREGISTRY.TIRUP.IN  |  FRONTIER AI MODEL REGISTRY  |  ${monthLabel}\n`
   table += `${"=".repeat(TABLE_WIDTH)}\n\n`
 
   table += " PRIMARY FOUNDATION FLAGSHIPS:\n"
@@ -97,9 +98,30 @@ export async function GET() {
   table += ` ${"-".repeat(TABLE_WIDTH - 1)}\n`
 
   // Footnotes for everything that cannot live in the fixed columns.
-  const perSecond = flagships.filter((m) => m.pricingUnit === "per second")
-  if (perSecond.length > 0) {
-    table += ` * ${perSecond.map((m) => m.name).join(" + ")} bill ${perSecond[0].pricingUnit}, not per token.\n`
+  const today = new Date().toISOString().slice(0, 10)
+  const unitModels = flagships.filter((m) => m.pricingUnit)
+  if (unitModels.length > 0) {
+    const byUnit = new Map<string, string[]>()
+    for (const m of unitModels) {
+      const unit = m.pricingUnit!
+      const list = byUnit.get(unit) ?? []
+      list.push(m.name)
+      byUnit.set(unit, list)
+    }
+    for (const [unit, names] of byUnit) {
+      table += ` * ${names.join(" + ")} bill ${unit}, not per token.\n`
+    }
+  }
+  const promoModels = flagships
+    .map((m) => ({ name: m.name, promo: activePromo(m, today) }))
+    .filter((item): item is { name: string; promo: NonNullable<typeof item.promo> } => Boolean(item.promo))
+  if (promoModels.length > 0) {
+    const detail = promoModels.map((item) => `${item.name} (ends ${item.promo.endsAt})`).join("; ")
+    const wrapped = wrapFootnote(`Promotional rates: ${detail}.`)
+    table += ` * ${wrapped[0]}\n`
+    for (const cont of wrapped.slice(1)) {
+      table += `   ${cont}\n`
+    }
   }
   const nonToken = flagships.filter((m) => m.contextWindowTokens === 0)
   if (nonToken.length > 0) {
@@ -114,7 +136,7 @@ export async function GET() {
   table += "\n"
   table += " RECENT SPECIALIZED CHECKPOINTS:\n"
   specialized.forEach((m) => {
-    table += ` • ${m.companyName}: ${m.name} (${m.categoryLabel}) - Released ${m.releaseDate}\n`
+    table += ` - ${m.companyName}: ${m.name} (${m.categoryLabel}) - Released ${m.releaseDate}\n`
   })
 
   table += "\n"

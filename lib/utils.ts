@@ -126,12 +126,31 @@ export function formatDate(dateString: string): string {
   }
 }
 
+/** Strict YYYY-MM-DD calendar validation (rejects rollovers like 2026-02-31). */
+export function isIsoCalendarDate(dateString: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return false
+  const ms = Date.parse(`${dateString}T00:00:00Z`)
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === dateString
+}
+
+/** Decode a URL path segment safely, returning null on malformed percent-encoding. */
+export function safeDecodeURIComponent(value: string): string | null {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return null
+  }
+}
+
 export function getRelativeTimeString(dateString: string): string {
   try {
-    const date = parseLocalDate(dateString)
+    if (!isIsoCalendarDate(dateString)) return ''
+    const [y, m, d] = dateString.split("-").map(Number)
     const now = new Date()
-    const diffMs = now.getTime() - date.getTime()
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+    // Compare UTC midnight calendar dates so DST transitions (23h/25h days) never shift the day count.
+    const dateUtc = Date.UTC(y, m - 1, d)
+    const nowUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+    const diffDays = Math.floor((nowUtc - dateUtc) / (1000 * 60 * 60 * 24))
 
     if (diffDays <= 0) return 'Today'
     if (diffDays === 1) return 'Yesterday'

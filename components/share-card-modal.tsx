@@ -2,8 +2,9 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react"
 import type { ModelCore } from "@/lib/model-list"
-import { companies } from "@/data/companies"
 import { benchPretty, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
+import { useCopy } from "@/lib/use-copy"
+import { SITE_URL } from "@/lib/site"
 import { Download, Copy, Share2, Check, X, Sparkles, Code2, ZoomIn } from "lucide-react"
 import { capture } from "@/lib/analytics"
 
@@ -30,12 +31,19 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
     if (window.innerWidth < 768) setRatio("landscape")
   }, [])
   const [cardTheme, setCardTheme] = useState<ThemeMode>("dark")
-  const [isCopied, setIsCopied] = useState(false)
-  const [isBadgeCopied, setIsBadgeCopied] = useState(false)
-  const [isRendering, setIsRendering] = useState(false)
+  const { copied: isCopied, copy: copyImageLink } = useCopy(2000)
+  const { copied: isBadgeCopied, copy: copyBadgeText } = useCopy(2000)
+  const [imageCopied, setImageCopied] = useState(false)
+  const imageCopyTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [renderError, setRenderError] = useState<string | null>(null)
-  const [isZoomed, setIsZoomed] = useState(false)
   const [zoomSrc, setZoomSrc] = useState<string | null>(null)
+  const isZoomed = zoomSrc !== null
+
+  useEffect(() => {
+    return () => {
+      if (imageCopyTimer.current) clearTimeout(imageCopyTimer.current)
+    }
+  }, [])
 
   // An explicit palette pick always wins over the site theme. The layout
   // adds/removes a `ptr` class on <html> on every pointerdown/Tab key, so a
@@ -57,8 +65,6 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     return () => observer.disconnect()
   }, [])
-
-  const company = companies[model.companyId]
 
   // Site type system - must match app/layout.tsx (next/font):
   // Display = Space Grotesk, Body/labels = Plus Jakarta Sans.
@@ -93,7 +99,6 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    setIsRendering(true)
     setRenderError(null)
 
     try {
@@ -140,7 +145,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
 
     // Dossier record facts. Folio strings arrive via props (derived
     // server-side); the class line uses only real record fields.
-    const labName = company ? company.name : model.companyName
+    const labName = model.companyName
     const year = model.releaseDate.slice(0, 4)
     const classLine = model.isCompanyFlagship
       ? `${labName} / Flagship / ${year}`
@@ -572,17 +577,16 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
     } catch {
       // Never let a canvas failure crash the page - surface a fallback instead.
       setRenderError("Preview failed to render on this device - export actions below remain available.")
-    } finally {
-      setIsRendering(false)
     }
-  }, [model, ratio, cardTheme, company, folio, folioId])
+  }, [model, ratio, cardTheme, folio, folioId])
 
   useEffect(() => {
     if (!isOpen) return
     let cancelled = false
 
-    // Wait for site webfonts before first paint, then redraw once more when
-    // late fonts arrive (prevents fallback-font flash baked into the export)
+    // Wait for site webfonts before first paint, then redraw only if fonts were
+    // still loading (prevents duplicate 2x canvas paints when cached).
+    const fontsAlreadyLoaded = typeof document !== "undefined" && document.fonts?.status === "loaded"
     const render = async () => {
       try {
         await ensureCardFonts()
@@ -593,13 +597,14 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
     }
 
     const timer = setTimeout(render, 50)
-    const redrawOnFontReady = () => {
-      if (!cancelled) drawCard()
-    }
-    try {
-      document.fonts?.ready?.then?.(redrawOnFontReady)?.catch?.(() => {})
-    } catch {
-      // Older browsers without the FontFaceSet API - initial render stands.
+    if (!fontsAlreadyLoaded) {
+      try {
+        document.fonts?.ready?.then(() => {
+          if (!cancelled) drawCard()
+        })?.catch?.(() => {})
+      } catch {
+        // Older browsers without the FontFaceSet API - initial render stands.
+      }
     }
 
     return () => {
@@ -610,63 +615,52 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
 
   // 4. Copy Markdown Badge
   const handleCopyBadge = () => {
-    try {
-      const badgeMarkdown = `[![ModelRegistry: ${model.name}](https://modelregistry.tirup.in/api/badge?model=${model.id})](https://modelregistry.tirup.in/?model=${model.id})`
-      navigator.clipboard.writeText(badgeMarkdown)
-      setIsBadgeCopied(true)
-      setTimeout(() => setIsBadgeCopied(false), 2000)
-    } catch {
-      // Clipboard unavailable - no-op instead of a crash.
-    }
+    const badgeMarkdown = `[![ModelRegistry: ${model.name}](${SITE_URL}/api/badge?model=${model.id})](${SITE_URL}/?model=${model.id})`
+    void copyBadgeText(badgeMarkdown)
   }
 
   // Fullscreen zoom preview - snapshots the 1x export so small text reads
-  // clearly. Capture-phase listener so Esc closes only the zoom, not the
-  // parent model popup behind it.
+  // clearly. Capture-phase listener handles Esc for zoom first, then studio.
   const openZoom = () => {
     try {
       const out = getExportCanvas()
       if (!out) return
       setZoomSrc(out.toDataURL("image/png"))
-      setIsZoomed(true)
     } catch {
       // Snapshot unavailable - leave the inline preview as-is.
     }
   }
   const closeZoom = () => {
-    setIsZoomed(false)
     setZoomSrc(null)
   }
 
   useEffect(() => {
-    if (!isZoomed) return
+    if (!isOpen) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation()
-        closeZoom()
-      }
+      if (e.key !== "Escape") return
+      e.preventDefault()
+      e.stopPropagation()
+      if (isZoomed) closeZoom()
+      else onClose()
     }
     window.addEventListener("keydown", onKey, true)
     return () => window.removeEventListener("keydown", onKey, true)
-  }, [isZoomed])
+  }, [isOpen, isZoomed, onClose])
 
   const dialogRef = useRef<HTMLDivElement | null>(null)
   const zoomRef = useRef<HTMLDivElement | null>(null)
-  const openerRef = useRef<HTMLElement | null>(null)
 
-  // Restore focus to whatever opened the studio once it fully closes.
+  // Restore focus to whatever opened the studio on close or unmount.
   useEffect(() => {
-    if (isOpen) {
-      openerRef.current = (document.activeElement as HTMLElement | null) ?? null
-      return
-    }
-    const opener = openerRef.current
-    openerRef.current = null
-    if (opener?.focus) {
-      try {
-        opener.focus()
-      } catch {
-        // The opener unmounted - nothing to restore.
+    if (!isOpen) return
+    const opener = (document.activeElement as HTMLElement | null) ?? null
+    return () => {
+      if (opener && document.contains(opener)) {
+        try {
+          opener.focus({ preventScroll: true })
+        } catch {
+          // The opener unmounted - nothing to restore.
+        }
       }
     }
   }, [isOpen])
@@ -761,13 +755,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
   // 2. Copy Image to Clipboard
   const handleCopyImage = async () => {
     const fallbackCopyLink = () => {
-      try {
-        navigator.clipboard.writeText(`https://modelregistry.tirup.in/?model=${model.id}`)
-      } catch {
-        // Clipboard unavailable - still flip the confirmation state.
-      }
-      setIsCopied(true)
-      setTimeout(() => setIsCopied(false), 2000)
+      void copyImageLink(`${SITE_URL}/?model=${model.id}`)
     }
     try {
       const canvas = getExportCanvas()
@@ -787,8 +775,12 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
         return
       }
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])
-      setIsCopied(true)
-      setTimeout(() => setIsCopied(false), 2000)
+      if (imageCopyTimer.current) clearTimeout(imageCopyTimer.current)
+      setImageCopied(true)
+      imageCopyTimer.current = setTimeout(() => {
+        setImageCopied(false)
+        imageCopyTimer.current = null
+      }, 2000)
     } catch {
       // Fallback: Copy link
       fallbackCopyLink()
@@ -822,7 +814,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
         if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
           await navigator.share({
             title: `${model.name} - ModelRegistry Specification`,
-            text: `Verified specifications & benchmarks for ${model.name} (${company?.name || model.companyName}).`,
+            text: `Verified specifications & benchmarks for ${model.name} (${model.companyName}).`,
             files: [file],
           })
           return
@@ -844,6 +836,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
       role="dialog"
       aria-modal="true"
       aria-label="Social card studio"
+      onClick={onClose}
       className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md animate-in fade-in duration-150"
     >
       <div className="min-h-full flex justify-center p-2 sm:p-5">
@@ -994,13 +987,12 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
             {/* Copy Image Button */}
             <button
               onClick={handleCopyImage}
-              disabled={isRendering}
               className="w-full py-2.5 px-3.5 rounded-md ink-solid font-sans text-small font-medium hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
-              {isCopied ? (
+              {imageCopied || isCopied ? (
                 <>
                   <Check size={14} className="text-[var(--good)]" />
-                  <span>Copied image to clipboard</span>
+                  <span>{imageCopied ? "Copied image to clipboard" : "Copied link to clipboard"}</span>
                 </>
               ) : (
                 <>
@@ -1013,7 +1005,6 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
             {/* Download PNG Button */}
             <button
               onClick={handleDownload}
-              disabled={isRendering}
               className="w-full py-2.5 px-3.5 rounded-md border border-black/10 dark:border-white/[0.09] text-fg-strong font-sans text-small font-medium hover:border-accent hover:text-accent-ink transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer bg-[var(--tile)] dark:bg-white/[0.03]"
             >
               <Download size={14} />
@@ -1149,27 +1140,15 @@ class ShareCardErrorBoundary extends React.Component<
 }
 
 export function ShareCardModal(props: ShareCardModalProps) {
-  const [attempt, setAttempt] = useState(0)
-  const wasOpen = useRef(false)
-
-  useEffect(() => {
-    if (props.isOpen && !wasOpen.current) {
-      // Fresh mount of the canvas modal on every open: clean preview state
-      // and a reset error boundary.
-      wasOpen.current = true
-      setAttempt((a) => a + 1)
-    } else if (!props.isOpen) {
-      wasOpen.current = false
-    }
-  }, [props.isOpen])
+  const [retryCount, setRetryCount] = useState(0)
 
   if (!props.isOpen) return null
 
   return (
     <ShareCardErrorBoundary
-      key={attempt}
+      key={`${props.model.id}-${retryCount}`}
       onClose={props.onClose}
-      onRetry={() => setAttempt((a) => a + 1)}
+      onRetry={() => setRetryCount((n) => n + 1)}
     >
       <ShareCardModalInner {...props} />
     </ShareCardErrorBoundary>

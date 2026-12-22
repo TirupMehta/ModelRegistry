@@ -1,18 +1,14 @@
-import { NextResponse } from "next/server"
-import { createHash } from "crypto"
 import { apiError, type ApiErrorCode } from "@/lib/api-errors"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
+import { conditionalDocument } from "@/lib/http-cache"
+import { SITE_URL } from "@/lib/site"
+import { isIsoCalendarDate } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const DEFAULT_LIMIT = 100
 const MAX_LIMIT = 500
-
-function isValidDate(s: string): boolean {
-  return DATE_RE.test(s) && !Number.isNaN(new Date(`${s}T00:00:00Z`).getTime())
-}
 
 function error(message: string, code: ApiErrorCode, hint?: string) {
   return apiError({
@@ -38,10 +34,10 @@ export async function GET(request: Request) {
   const companyFilter = searchParams.get("company")
   const limitRaw = searchParams.get("limit")
 
-  if (since !== null && !isValidDate(since)) {
+  if (since !== null && !isIsoCalendarDate(since)) {
     return error(`Invalid 'since' date '${since}'. Expected YYYY-MM-DD.`, "invalid_date")
   }
-  if (until !== null && !isValidDate(until)) {
+  if (until !== null && !isIsoCalendarDate(until)) {
     return error(`Invalid 'until' date '${until}'. Expected YYYY-MM-DD.`, "invalid_date")
   }
   if (since !== null && until !== null && since > until) {
@@ -50,8 +46,11 @@ export async function GET(request: Request) {
 
   let limit = DEFAULT_LIMIT
   if (limitRaw !== null) {
-    const parsed = Number.parseInt(limitRaw, 10)
-    if (!Number.isInteger(parsed) || parsed < 1) {
+    if (!/^\d+$/.test(limitRaw)) {
+      return error(`Invalid 'limit' value '${limitRaw}'. Expected an integer >= 1.`, "invalid_limit")
+    }
+    const parsed = Number(limitRaw)
+    if (!Number.isSafeInteger(parsed) || parsed < 1) {
       return error(`Invalid 'limit' value '${limitRaw}'. Expected an integer >= 1.`, "invalid_limit")
     }
     limit = Math.min(parsed, MAX_LIMIT)
@@ -105,29 +104,13 @@ export async function GET(request: Request) {
     // Honest revision stamp: the last real data change, not the request time.
     updatedAt: datasetRevision.revisedAt,
     datasetVersion: datasetRevision.datasetVersion,
-    methodology: "https://modelregistry.tirup.in/methodology",
-    changelog: "https://modelregistry.tirup.in/changelog",
+    methodology: `${SITE_URL}/methodology`,
+    changelog: `${SITE_URL}/changelog`,
     changes,
   }
 
-  const etag = `"${createHash("sha256")
-    .update(datasetRevision.contentHash)
-    .update(request.url)
-    .digest("hex")
-    .slice(0, 32)}"`
-  if (request.headers.get("if-none-match") === etag) {
-    return new Response(null, {
-      status: 304,
-      headers: { ETag: etag },
-    })
-  }
-
-  return NextResponse.json(body, {
-    headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "Access-Control-Allow-Origin": "*",
-      ETag: etag,
-      "Last-Modified": new Date(`${datasetRevision.revisedAt}T00:00:00Z`).toUTCString(),
-    },
+  return conditionalDocument(request, JSON.stringify(body), {
+    contentType: "application/json; charset=utf-8",
+    headers: { "Access-Control-Allow-Origin": "*" },
   })
 }

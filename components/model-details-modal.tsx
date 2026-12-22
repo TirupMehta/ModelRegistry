@@ -19,6 +19,7 @@ import {
 import { ShareCardModal } from "./share-card-modal"
 import ModelEvidence from "./model-evidence"
 import { tapFeedback, successFeedback } from "@/lib/feedback"
+import { useCopy } from "@/lib/use-copy"
 
 interface ModelDetailsModalProps {
   model: ModelListItem | null
@@ -29,15 +30,26 @@ interface ModelDetailsModalProps {
 }
 
 export default function ModelDetailsModal({ model, onClose, folio, folioId }: ModelDetailsModalProps) {
-  const [copied, setCopied] = useState(false)
+  const { copied, copy, reset } = useCopy(2000)
   const [isShareStudioOpen, setIsShareStudioOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const shareOpenRef = useRef(false)
+  const onCloseRef = useRef(onClose)
+  const dismissedRef = useRef(false)
   shareOpenRef.current = isShareStudioOpen
+  onCloseRef.current = onClose
+
+  // Reset transient modal state whenever the inspected model changes or closes.
+  useEffect(() => {
+    setIsShareStudioOpen(false)
+    reset()
+    dismissedRef.current = false
+  }, [model?.id, reset])
 
   // Prevent background scroll and support ESC key.
-  // Saves the page scroll position on open and restores it exactly on close,
-  // so dismissing the popup never sends the user back to the top.
+  // Saves the page scroll position on open and restores it on explicit close,
+  // so dismissing the popup never sends the user back to the top (and clicking
+  // the permalink never restores the previous page scroll).
   useEffect(() => {
     if (!model) return
 
@@ -53,12 +65,15 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
     const focusTimer = window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 0)
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Let the share studio own Escape and Tab while it is open.
+      if (shareOpenRef.current) return
       if (e.key === "Escape") {
-        onClose()
+        e.preventDefault()
+        dismissedRef.current = true
+        onCloseRef.current()
         return
       }
-      // The share studio traps its own focus while it is open.
-      if (e.key !== "Tab" || shareOpenRef.current) return
+      if (e.key !== "Tab") return
       const items = focusables()
       if (items.length === 0) {
         e.preventDefault()
@@ -91,35 +106,32 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
       window.clearTimeout(focusTimer)
       document.body.style.overflow = prevBodyOverflow
       window.removeEventListener("keydown", handleKeyDown)
-      // Bypass `scroll-behavior: smooth` so the restore is instant, not animated
-      html.style.scrollBehavior = "auto"
-      window.scrollTo(0, scrollY)
-      html.style.scrollBehavior = prevHtmlScrollBehavior
+      if (dismissedRef.current) {
+        // Bypass `scroll-behavior: smooth` so the restore is instant, not animated
+        html.style.scrollBehavior = "auto"
+        window.scrollTo(0, scrollY)
+        html.style.scrollBehavior = prevHtmlScrollBehavior
+      }
       if (opener && document.contains(opener)) opener.focus({ preventScroll: true })
     }
-  }, [model, onClose])
+  }, [model])
 
   if (!model) return null
 
-
-  const handleCopyLink = () => {
-    try {
-      const url = `${window.location.origin}/models/${model.id}`
-      navigator.clipboard.writeText(url)
-    } catch {
-      // Clipboard unavailable - still confirm.
-    }
-    successFeedback()
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  const handleCopyLink = async () => {
+    const url = `${window.location.origin}/models/${model.id}`
+    const ok = await copy(url)
+    if (ok) successFeedback()
   }
 
   const handleClose = () => {
     tapFeedback()
+    dismissedRef.current = true
     onClose()
   }
 
   return (
+    <>
     <div
       role="dialog"
       aria-modal="true"
@@ -409,17 +421,18 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
 
         <ModelEvidence id={model.id} />
       </div>
-
-      {isShareStudioOpen && (
-        <ShareCardModal
-          model={model}
-          isOpen={isShareStudioOpen}
-          onClose={() => setIsShareStudioOpen(false)}
-          folio={folio}
-          folioId={folioId}
-        />
-      )}
       </div>
     </div>
+
+    {isShareStudioOpen && (
+      <ShareCardModal
+        model={model}
+        isOpen={isShareStudioOpen}
+        onClose={() => setIsShareStudioOpen(false)}
+        folio={folio}
+        folioId={folioId}
+      />
+    )}
+    </>
   )
 }

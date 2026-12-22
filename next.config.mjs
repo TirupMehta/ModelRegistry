@@ -76,7 +76,6 @@ const nextConfig = {
               "connect-src 'self'",
               "manifest-src 'self'",
               "worker-src 'self' blob:",
-              "upgrade-insecure-requests",
             ].join("; "),
           },
         ],

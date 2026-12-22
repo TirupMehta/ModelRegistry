@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { ChevronDown, ExternalLink } from "lucide-react"
 
 type Endpoint = {
@@ -35,7 +35,7 @@ const LOOKUP_TIMEOUT_MS = 8000
 
 export function ProviderAvailability({ modelId }: { modelId: string }) {
   const [result, setResult] = useState<ProviderResult | null>(null)
-  const [unavailable, setUnavailable] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [query, setQuery] = useState("")
 
@@ -46,7 +46,9 @@ export function ProviderAvailability({ modelId }: { modelId: string }) {
       timedOut = true
       controller.abort()
     }, LOOKUP_TIMEOUT_MS)
-    setUnavailable(false)
+    setResult(null)
+    setQuery("")
+    setFailed(false)
     fetch(`/api/v1/models/${encodeURIComponent(modelId)}/providers`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Provider request failed")
@@ -55,11 +57,10 @@ export function ProviderAvailability({ modelId }: { modelId: string }) {
       .then((data: ProviderResult | null) => {
         if (!data) throw new Error("Provider request returned nothing")
         setResult(data)
-        setUnavailable(data.status === "lookup_failed")
       })
       .catch(() => {
         // An abort from leaving the page is not a failure; a timeout or a network error is.
-        if (timedOut || !controller.signal.aborted) setUnavailable(true)
+        if (timedOut || !controller.signal.aborted) setFailed(true)
       })
       .finally(() => window.clearTimeout(timer))
     return () => {
@@ -67,6 +68,20 @@ export function ProviderAvailability({ modelId }: { modelId: string }) {
       controller.abort()
     }
   }, [modelId, attempt])
+
+  const unavailable = failed || result?.status === "lookup_failed"
+  const rows = useMemo(() => {
+    if (result?.status !== "listed") return []
+    const needle = query.trim().toLowerCase()
+    return needle
+      ? result.endpoints.filter((e) => `${e.provider} ${e.tier ?? ""}`.toLowerCase().includes(needle))
+      : result.endpoints
+  }, [result, query])
+  const cheapest = useMemo(() => {
+    if (result?.status !== "listed") return null
+    const inputs = result.endpoints.map((e) => e.inputUsdPerMillion).filter((v): v is number => v !== null)
+    return inputs.length ? Math.min(...inputs) : null
+  }, [result])
 
   // "No other providers" and "not mapped" stay silent: there is nothing to show.
   // A lookup that failed is different, and the reader is told so instead of
@@ -84,10 +99,6 @@ export function ProviderAvailability({ modelId }: { modelId: string }) {
     )
   }
   if (result?.status !== "listed") return null
-
-  const rows = result.endpoints.filter((e) => `${e.provider} ${e.tier ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()))
-  const inputs = result.endpoints.map((e) => e.inputUsdPerMillion).filter((v): v is number => v !== null)
-  const cheapest = inputs.length ? Math.min(...inputs) : null
 
   return (
     <section className="mb-6 sm:mb-8" aria-label="Other providers">

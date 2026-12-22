@@ -4,8 +4,8 @@
  * The endpoint speaks JSON-RPC 2.0 over POST (the 2025-06-18 MCP revision,
  * which removed request batching). It is deliberately stateless: no session
  * store, no SSE stream - for cache-friendly clients a plain request/response
- * round trip. GET and DELETE answer 405 with the Allow header, OPTIONS is the
- * CORS preflight - any MCP-capable client on any host can register the URL.
+ * round trip. GET returns the server landing doc (Markdown or HTML), DELETE
+ * answers 405 with the Allow header, and OPTIONS is the CORS preflight.
  *
  * Tool logic lives in lib/mcp.ts, reading the same dataset modules as the
  * REST API so both surfaces stay in lockstep.
@@ -25,9 +25,12 @@ import {
   type JsonRpcRequest,
 } from "@/lib/mcp"
 import { mcpLandingHtml, mcpLandingMarkdown } from "@/lib/mcp-landing"
+import { prefersMarkdown } from "@/lib/content-negotiation"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
+
+const MAX_BODY_BYTES = 64 * 1024
 
 const JSON_RPC_ERRORS = {
   PARSE: -32700,
@@ -71,8 +74,7 @@ export function OPTIONS() {
 
 /** The stateless server supports no SSE listening stream. */
 export function GET(request: Request) {
-  const accept = (request.headers.get("accept") || "").toLowerCase()
-  if (accept.includes("text/markdown")) {
+  if (prefersMarkdown(request.headers.get("accept"))) {
     return new Response(mcpLandingMarkdown(), {
       status: 200,
       headers: {
@@ -101,11 +103,19 @@ export function DELETE() {
 }
 
 export async function POST(request: Request) {
+  const declaredLength = Number(request.headers.get("content-length") ?? 0)
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+    return rpcError(null, JSON_RPC_ERRORS.INVALID_REQUEST, "Request body exceeds maximum size.")
+  }
+
   let raw: string
   try {
     raw = await request.text()
   } catch {
     return rpcError(null, JSON_RPC_ERRORS.PARSE, "Unreadable request body.")
+  }
+  if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
+    return rpcError(null, JSON_RPC_ERRORS.INVALID_REQUEST, "Request body exceeds maximum size.")
   }
 
   let message: unknown
@@ -137,8 +147,12 @@ export async function POST(request: Request) {
   }
 
   // A message without an id is a notification: accepted, never answered.
-  if (id === undefined || id === null) {
+  // Per JSON-RPC 2.0, `id: null` is invalid on a request (only allowed in error replies).
+  if (id === undefined) {
     return new Response(null, { status: 202, headers: responseHeaders(202) })
+  }
+  if (id === null) {
+    return rpcError(null, JSON_RPC_ERRORS.INVALID_REQUEST, "Request 'id' must be a string or number.")
   }
 
   try {
@@ -158,7 +172,7 @@ export async function POST(request: Request) {
       }
 
       case "notifications/initialized":
-        return new Response(null, { status: 202, headers: responseHeaders(202) })
+        return rpcError(id, JSON_RPC_ERRORS.INVALID_REQUEST, "'notifications/initialized' is a notification and must not carry an 'id'.")
 
       case "ping":
         return rpcResult(id, {})
@@ -231,6 +245,7 @@ export async function POST(request: Request) {
         })
     }
   } catch (error) {
-    return rpcError(id, JSON_RPC_ERRORS.INTERNAL, error instanceof Error ? error.message : "Internal error.")
+    console.error("[mcp] request failed", error)
+    return rpcError(id, JSON_RPC_ERRORS.INTERNAL, "Internal error.")
   }
 }

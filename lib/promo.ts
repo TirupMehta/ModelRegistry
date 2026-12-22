@@ -24,7 +24,8 @@ const DAY_MS = 86_400_000
 function utcDay(value: string): number | null {
   if (!ISO_DATE.test(value)) return null
   const time = Date.parse(`${value}T00:00:00Z`)
-  return Number.isNaN(time) ? null : time
+  if (Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== value) return null
+  return time
 }
 
 /**
@@ -39,9 +40,10 @@ export function activePromo(
   const todayMs = utcDay(today)
   if (todayMs === null) return null
 
-  const pricing = model.fieldSources?.pricing?.length
-    ? model.fieldSources.pricing
-    : (model.sources ?? []).filter((source) => source.sourceType === "pricing")
+  const pricing = [
+    ...(model.fieldSources?.pricing ?? []),
+    ...(model.sources ?? []).filter((source) => source.sourceType === "pricing"),
+  ]
 
   let next: PromoWindow | null = null
   for (const source of pricing) {

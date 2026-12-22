@@ -135,7 +135,7 @@ function syncReadme(checkOnly = false) {
   const startIndex = readmeContent.indexOf(startMarker)
   const endIndex = readmeContent.indexOf(endMarker)
 
-  if (startIndex === -1 || endIndex === -1) {
+  if (startIndex === -1 || endIndex === -1 || endIndex <= startIndex) {
     console.error("❌ Could not find <!-- REGISTRY_TABLE_START --> and <!-- REGISTRY_TABLE_END --> markers in README.md")
     process.exit(1)
   }
@@ -151,6 +151,7 @@ function syncReadme(checkOnly = false) {
       process.exit(1)
     } else {
       console.log("✔ README.md frontier models table is up to date.")
+      syncContributePrompt()
       process.exit(0)
     }
   }
@@ -189,7 +190,7 @@ function syncContributePrompt() {
   const startIndex = readmeContent.indexOf(startMarker)
   const endIndex = readmeContent.indexOf(endMarker)
 
-  if (startIndex === -1 || endIndex === -1) {
+  if (startIndex === -1 || endIndex === -1 || endIndex <= startIndex) {
     console.error("❌ Could not find <!-- CONTRIBUTE_PROMPT_START --> and <!-- CONTRIBUTE_PROMPT_END --> markers in README.md")
     process.exit(1)
   }

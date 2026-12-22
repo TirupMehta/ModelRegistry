@@ -44,7 +44,11 @@ export const AnimatedThemeToggler = ({ className, ...props }: AnimatedThemeToggl
     const newTheme = !root.classList.contains("dark")
     setIsDark(newTheme)
     root.classList.toggle("dark", newTheme)
-    localStorage.setItem("theme", newTheme ? "dark" : "light")
+    try {
+      localStorage.setItem("theme", newTheme ? "dark" : "light")
+    } catch {
+      // Restricted storage context: still apply theme class and chrome color.
+    }
     // Keep browser chrome in step with the page.
     document
       .querySelector('meta[name="theme-color"]')

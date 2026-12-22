@@ -194,8 +194,7 @@ export default async function OpenSourcePage() {
 
         <P>
           Everything ModelRegistry is built from lives in one public repository: the{" "}
-          {modelsData.length}
-          model records and their per-field source citations, the site you are reading,
+          {modelsData.length} model records and their per-field source citations, the site you are reading,
           the zero-dependency CLI, the agent skills, and the test suite that keeps every
           surface in sync. There is no public/private split - what the community sees is
           what runs in production, and every change ships with a signed commit and a CI
@@ -208,8 +207,8 @@ export default async function OpenSourcePage() {
           pull requests, and the people behind them, fetched straight from the GitHub API.
         </P>
         <P>
-          Transparency note: the four lists below come from the GitHub API, uploaded at
-          request time and cached for 15 minutes. When an endpoint is unreachable, the
+          Transparency note: the four lists below come from the GitHub API and are
+          cached for 24 hours (refreshed on push where configured). When an endpoint is unreachable, the
           affected list is empty rather than padded with stale or invented numbers.
         </P>
 

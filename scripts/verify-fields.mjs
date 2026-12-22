@@ -8,10 +8,11 @@ import fs from "node:fs"
 import path from "node:path"
 import vm from "node:vm"
 import { createRequire } from "node:module"
+import { fileURLToPath } from "node:url"
 
 const require = createRequire(import.meta.url)
 const ts = require("typescript")
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..")
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 function load(rel) {
   const src = fs.readFileSync(path.join(root, rel), "utf8")
@@ -27,7 +28,10 @@ const onlyStale = args.includes("--stale")
 const ids = args.filter((a) => !a.startsWith("--"))
 let models = modelsData
 if (ids.length) models = models.filter((m) => ids.includes(m.id))
-if (onlyStale) models = models.filter((m) => m.lastVerifiedAt <= "2026-10-27")
+if (onlyStale) {
+  const cutoff = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10)
+  models = models.filter((m) => m.lastVerifiedAt <= cutoff)
+}
 
 const UA = "Mozilla/5.0 (compatible; ModelRegistry-Verify/1.0; +https://modelregistry.tirup.in/methodology)"
 const cache = new Map()
@@ -35,15 +39,12 @@ async function pageText(url) {
   if (cache.has(url)) return cache.get(url)
   const p = (async () => {
     try {
-      const ctl = new AbortController()
-      const t = setTimeout(() => ctl.abort(), 20000)
-      const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html,*/*" }, signal: ctl.signal, redirect: "follow" })
-      clearTimeout(t)
+      const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html,*/*" }, signal: AbortSignal.timeout(20000), redirect: "follow" })
       if (!res.ok) return { status: res.status, text: "" }
       const html = await res.text()
       const text = html
-        .replace(/<script[\s\S]*?<\/script[^>]*>/gi, " ")
-        .replace(/<style[\s\S]*?<\/style[^>]*>/gi, " ")
+        .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
+        .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
         .replace(/<[^>]+>/g, " ")
         .replace(/&nbsp;|&#160;/g, " ")
         .replace(/&amp;/g, "&")
@@ -68,7 +69,8 @@ function dateHit(text, iso) {
 }
 function priceHit(text, n) {
   const s = String(n).replace(".", "\\.")
-  return new RegExp(`\\$\\s?${s}(\\.0+)?(?![0-9])`).test(text) || (n < 1 && new RegExp(`\\$\\s?0?\\.${String(n).split(".")[1] || ""}(?![0-9])`).test(text))
+  const frac = n > 0 && n < 1 ? String(n).split(".")[1] : ""
+  return new RegExp(`\\$\\s?${s}(\\.0+)?(?![0-9])`).test(text) || Boolean(frac && new RegExp(`\\$\\s?0?\\.${frac}(?![0-9])`).test(text))
 }
 function ctxHit(text, tokens) {
   if (!tokens) return null
@@ -113,7 +115,7 @@ async function worker() {
 await Promise.all(Array.from({ length: 6 }, worker))
 fs.mkdirSync(path.join(root, ".intake"), { recursive: true })
 fs.writeFileSync(path.join(root, ".intake", "field-check.json"), JSON.stringify(results, null, 2))
-if (args.includes("--write") && !ids.length) {
+if (args.includes("--write") && !ids.length && !onlyStale) {
   const today = new Date().toISOString().slice(0, 10)
   const rows = results
     .slice()

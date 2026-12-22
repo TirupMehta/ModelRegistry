@@ -25,8 +25,11 @@ export function costStory() {
 }
 
 const csvCell = (value: string | number | null | undefined) => {
-  const text = value === null || value === undefined ? "" : String(value)
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+  if (value === null || value === undefined) return ""
+  const raw = String(value)
+  // Guard string cells against spreadsheet formula injection; keep numbers numeric.
+  const text = typeof value === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
 export function toCsv(header: string[], rows: (string | number | null | undefined)[][]): string {

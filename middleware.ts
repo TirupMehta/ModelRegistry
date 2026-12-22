@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { apiError } from "@/lib/api-errors"
-import { prefersMarkdown } from "@/lib/content-negotiation"
+import { acceptsHtml, prefersMarkdown } from "@/lib/content-negotiation"
 
 /**
  * Content negotiation and terminal/agent conveniences.
@@ -100,10 +100,10 @@ export function middleware(request: NextRequest) {
   // `.md` URL variant (llms.txt / Mintlify convention): `/docs.md`,
   // `/models/{id}.md`, `/companies/{id}.md` and friends return the Markdown
   // rendering of the same page, so an agent can fetch Markdown by URL alone
-  // without content negotiation. Skill artifacts are exempt: `/skill.md` and
-  // `.../SKILL.md` are files in their own right, not page variants.
-  const isSkillFile = /(^|\/)skill\.md$/i.test(pathname)
-  if (!isSkillFile && /\.md$/i.test(pathname) && !NON_PAGE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+  // without content negotiation. Skill and attribution artifacts are exempt:
+  // they are files in their own right, not page variants.
+  const isExemptMarkdownFile = /(^|\/)skill\.md$/i.test(pathname) || /^\/attributions\.md$/i.test(pathname)
+  if (!isExemptMarkdownFile && /\.md$/i.test(pathname) && !NON_PAGE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
     const clean = pathname.replace(/\.md$/i, "") || "/"
     const url = request.nextUrl.clone()
     url.pathname = clean === "/" ? "/api/markdown" : `/api/markdown${clean}`
@@ -111,7 +111,13 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
+  const isMachinePath =
+    pathname.startsWith("/.well-known/") ||
+    pathname === "/mcp" ||
+    pathname.startsWith("/mcp/") ||
+    pathname === "/latest"
   const isPagePath =
+    !isMachinePath &&
     !NON_PAGE_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
     !FILE_EXTENSION.test(pathname)
 
@@ -124,8 +130,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.rewrite(url)
   }
 
-  const accept = request.headers.get("accept")
-  const prefersHtml = /text\/html|application\/xhtml\+xml/i.test(accept ?? "")
+  const prefersHtml = acceptsHtml(request.headers.get("accept"))
 
   // A terminal `curl /` gets the clean CLI table. An explicit `Accept: text/html`
   // always wins: a client that asked for the page must not be handed a table.

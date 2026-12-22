@@ -29,7 +29,9 @@ export function validateEmail(raw: string): { ok: true; email: string } | { ok: 
   if (email.length > MAX_EMAIL_LENGTH) return { ok: false, problem: "too_long" }
 
   const at = email.lastIndexOf("@")
-  if (at < 1 || at === email.length - 1) return { ok: false, problem: "malformed" }
+  if (at < 1 || at === email.length - 1 || email.indexOf("@") !== at) {
+    return { ok: false, problem: "malformed" }
+  }
 
   const local = email.slice(0, at)
   const domain = email.slice(at + 1)

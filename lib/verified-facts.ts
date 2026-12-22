@@ -22,12 +22,13 @@ export interface VerifiedFacts {
 }
 
 export function verifiedFacts(modelId: string): VerifiedFacts {
-  const override = canonicalOverrides[modelId]
-  const hub = huggingfaceSnapshot.records[modelId]
+  const override = Object.hasOwn(canonicalOverrides, modelId) ? canonicalOverrides[modelId] : undefined
+  const hub = Object.hasOwn(huggingfaceSnapshot.records, modelId) ? huggingfaceSnapshot.records[modelId] : undefined
 
-  const ids = [...new Set(providerApiIds.filter((entry) => entry.modelId === modelId).map((entry) => entry.id))]
+  const fallbackIds = providerApiIds.filter((entry) => entry.modelId === modelId).map((entry) => entry.id)
+  const ids = [...new Set(override?.canonicalApiIds ?? fallbackIds)]
   const repo = override?.huggingfaceRepo ?? hub?.repo ?? null
-  const downloads = hub?.downloads ?? null
+  const downloads = override?.hfDownloads30d ?? hub?.downloads ?? null
   const spdx = override?.licenseSpdx ?? hub?.licenseSpdx ?? null
 
   const facts: VerifiedFacts = {}

@@ -453,12 +453,11 @@ interface CachedPayload {
 }
 
 /**
- * Small per-instance cache. The CDN cache in front of /api/analytics answers
- * almost every request; this only stops concurrent misses inside one Worker
- * isolate from running the same five queries twice.
+ * Small per-instance cache of resolved plain-data payloads. No pending fetch
+ * promise is shared across requests because Cloudflare Workers isolates I/O
+ * objects per request; the CDN cache in front of /api/analytics absorbs bursts.
  */
 const memoryCache = new Map<AnalyticsRange, CachedPayload>()
-const inflight = new Map<AnalyticsRange, Promise<AnalyticsPayload>>()
 
 async function loadPostHogAnalytics(range: AnalyticsRange): Promise<AnalyticsPayload> {
   const days = ANALYTICS_RANGE_DAYS[range]
@@ -492,21 +491,10 @@ export async function fetchPostHogAnalytics(range: AnalyticsRange): Promise<Anal
   const cached = memoryCache.get(range)
   if (cached && cached.expires > Date.now()) return cached.payload
 
-  const pending = inflight.get(range)
-  if (pending) return pending
-
-  const request = loadPostHogAnalytics(range)
-    .then((payload) => {
-      memoryCache.set(range, {
-        expires: Date.now() + ANALYTICS_CACHE_SECONDS * 1000,
-        payload,
-      })
-      return payload
-    })
-    .finally(() => {
-      inflight.delete(range)
-    })
-
-  inflight.set(range, request)
-  return request
+  const payload = await loadPostHogAnalytics(range)
+  memoryCache.set(range, {
+    expires: Date.now() + ANALYTICS_CACHE_SECONDS * 1000,
+    payload,
+  })
+  return payload
 }

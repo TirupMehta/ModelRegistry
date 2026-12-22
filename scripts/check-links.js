@@ -31,8 +31,12 @@ const ts = require("typescript")
 const vm = require("vm")
 
 const JSON_OUT = process.argv.includes("--json")
-const CONCURRENCY = Math.max(1, Number(process.env.LINK_CHECK_CONCURRENCY || 8))
-const TIMEOUT_MS = Number(process.env.LINK_CHECK_TIMEOUT_MS || 15000)
+const rawConcurrency = process.env.LINK_CHECK_CONCURRENCY
+const parsedConcurrency = rawConcurrency ? Number(rawConcurrency) : 8
+const CONCURRENCY = Number.isInteger(parsedConcurrency) && parsedConcurrency > 0 ? parsedConcurrency : 8
+const rawTimeout = process.env.LINK_CHECK_TIMEOUT_MS
+const parsedTimeout = rawTimeout ? Number(rawTimeout) : 15000
+const TIMEOUT_MS = Number.isInteger(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : 15000
 const UA =
   "Mozilla/5.0 (compatible; ModelRegistry-LinkCheck/1.0; +https://modelregistry.tirup.in/docs)"
 
@@ -91,6 +95,7 @@ async function statusOnce(url, method) {
     headers: { "user-agent": UA, accept: "text/html,application/json,*/*" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
+  res.body?.cancel?.().catch(() => {})
   return res.status
 }
 
@@ -99,20 +104,30 @@ async function statusOnce(url, method) {
 // blackout makes DNS fail here - retry the name against an independent public
 // resolver before calling the link broken. Only NXDOMAIN means the name is gone.
 const DOH_ENDPOINT = "https://cloudflare-dns.com/dns-query"
+async function dohLookup(hostname, type) {
+  const res = await fetch(
+    `${DOH_ENDPOINT}?name=${encodeURIComponent(hostname)}&type=${type}`,
+    { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }
+  )
+  if (!res.ok) return null
+  return res.json()
+}
+
 async function hostResolvesPublicly(hostname) {
   try {
-    const res = await fetch(
-      `${DOH_ENDPOINT}?name=${encodeURIComponent(hostname)}&type=A`,
-      { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }
-    )
-    if (!res.ok) return null
-    const body = await res.json()
-    if (body.Status === 3) return false // NXDOMAIN - the hostname does not exist
-    return Boolean(
-      body.Status === 0 &&
-        Array.isArray(body.Answer) &&
-        body.Answer.some((record) => record.type === 1)
-    )
+    const bodyA = await dohLookup(hostname, "A")
+    if (!bodyA) return null
+    if (bodyA.Status === 3) return false // NXDOMAIN - the hostname does not exist
+    if (bodyA.Status === 0 && Array.isArray(bodyA.Answer) && bodyA.Answer.some((r) => r.type === 1)) {
+      return true
+    }
+    const bodyAAAA = await dohLookup(hostname, "AAAA")
+    if (!bodyAAAA) return null
+    if (bodyAAAA.Status === 3) return false
+    if (bodyAAAA.Status === 0 && Array.isArray(bodyAAAA.Answer) && bodyAAAA.Answer.some((r) => r.type === 28)) {
+      return true
+    }
+    return null // Neither A nor AAAA conclusively proved dead
   } catch {
     return null // DoH itself unreachable - cannot triage
   }

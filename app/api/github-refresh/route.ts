@@ -34,10 +34,9 @@ function signaturesMatch(received: string, expected: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b)
 }
 
-export async function POST(request: Request) {
-  const body = await request.text()
-  const event = request.headers.get("x-github-event") ?? "unknown"
+const MAX_WEBHOOK_BYTES = 1_048_576
 
+export async function POST(request: Request) {
   const secret = readEnv("GITHUB_WEBHOOK_SECRET")
   if (!secret) {
     // Fail closed. Without a secret there is nothing to verify, and an endpoint
@@ -53,6 +52,17 @@ export async function POST(request: Request) {
       { status: 503 },
     )
   }
+
+  const declaredLength = Number(request.headers.get("content-length") ?? 0)
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_WEBHOOK_BYTES) {
+    return Response.json({ status: "error", code: "payload_too_large" }, { status: 413 })
+  }
+
+  const body = await request.text()
+  if (Buffer.byteLength(body, "utf8") > MAX_WEBHOOK_BYTES) {
+    return Response.json({ status: "error", code: "payload_too_large" }, { status: 413 })
+  }
+  const event = request.headers.get("x-github-event") ?? "unknown"
 
   const received = request.headers.get("x-hub-signature-256")
   const expected = `sha256=${createHmac("sha256", secret).update(body, "utf8").digest("hex")}`

@@ -1,10 +1,12 @@
-import { NextResponse } from "next/server"
-import { createHash } from "crypto"
 import { apiError } from "@/lib/api-errors"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { resolveCompanyFallback } from "@/lib/model-fallback"
 import { verifiedFacts } from "@/lib/verified-facts"
+import { toPublicModel } from "@/lib/verification"
+import { conditionalDocument } from "@/lib/http-cache"
+import { SITE_URL } from "@/lib/site"
+import { safeDecodeURIComponent } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
@@ -19,7 +21,16 @@ interface RouteContext {
 // resolver as the /models/[id] page fallback).
 export async function GET(request: Request, { params }: RouteContext) {
   const { id: rawId } = await params
-  const id = decodeURIComponent(rawId ?? "").trim()
+  const decoded = safeDecodeURIComponent(rawId ?? "")
+  if (decoded === null) {
+    return apiError({
+      status: 400,
+      code: "bad_request",
+      message: "Model id contains invalid percent-encoding.",
+      hint: "Fetch /api/v1/models to list every valid id.",
+    })
+  }
+  const id = decoded.trim()
 
   if (!id) {
     return apiError({
@@ -60,30 +71,14 @@ export async function GET(request: Request, { params }: RouteContext) {
     // Honest revision stamp: the last real data change, not the request time.
     updatedAt: datasetRevision.revisedAt,
     datasetVersion: datasetRevision.datasetVersion,
-    methodology: "https://modelregistry.tirup.in/methodology",
+    methodology: `${SITE_URL}/methodology`,
     page: `/models/${model.id}`,
-    url: `https://modelregistry.tirup.in/models/${model.id}`,
-    model: { ...model, ...verifiedFacts(model.id) },
+    url: `${SITE_URL}/models/${model.id}`,
+    model: { ...toPublicModel(model), ...verifiedFacts(model.id) },
   }
 
-  const etag = `"${createHash("sha256")
-    .update(datasetRevision.contentHash)
-    .update(`/api/v1/models/${model.id}`)
-    .digest("hex")
-    .slice(0, 32)}"`
-  if (request.headers.get("if-none-match") === etag) {
-    return new Response(null, {
-      status: 304,
-      headers: { ETag: etag },
-    })
-  }
-
-  return NextResponse.json(body, {
-    headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "Access-Control-Allow-Origin": "*",
-      ETag: etag,
-      "Last-Modified": new Date(`${datasetRevision.revisedAt}T00:00:00Z`).toUTCString(),
-    },
+  return conditionalDocument(request, JSON.stringify(body), {
+    contentType: "application/json; charset=utf-8",
+    headers: { "Access-Control-Allow-Origin": "*" },
   })
 }
