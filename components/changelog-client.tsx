@@ -16,6 +16,7 @@ export interface ChangelogEntry {
 }
 
 const LAST_VISIT_KEY = "modelregistry.changelog.lastVisit"
+const SESSION_VISIT_KEY = "modelregistry.changelog.sessionPrevVisit"
 
 type Period = "all" | "7" | "30" | "visit"
 
@@ -28,9 +29,15 @@ export default function ChangelogClient({ entries }: { entries: ChangelogEntry[]
 
   useEffect(() => {
     try {
-      const previous = window.localStorage.getItem(LAST_VISIT_KEY)
-      setLastVisit(previous)
-      window.localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString().slice(0, 10))
+      // Snapshot the prior visit once per tab session so Strict Mode double-mount
+      // and in-SPA navigation don't clobber "Since my last visit".
+      let previous = window.sessionStorage.getItem(SESSION_VISIT_KEY)
+      if (previous === null) {
+        previous = window.localStorage.getItem(LAST_VISIT_KEY) ?? ""
+        window.sessionStorage.setItem(SESSION_VISIT_KEY, previous)
+        window.localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString().slice(0, 10))
+      }
+      setLastVisit(previous || null)
     } catch {
       setLastVisit(null)
     }
@@ -93,9 +100,9 @@ export default function ChangelogClient({ entries }: { entries: ChangelogEntry[]
         {visible.length === entries.length ? `${entries.length} changes` : `${visible.length} of ${entries.length} changes`}
       </p>
       <ol className="rule-t">
-        {visible.map((entry, index) => (
+        {visible.map((entry) => (
           <li
-            key={`${entry.date}-${entry.modelId}-${index}`}
+            key={`${entry.date}-${entry.modelId}-${entry.summary}`}
             className="flex flex-col gap-1 border-b border-black/10 py-4 sm:flex-row sm:items-baseline sm:gap-5 dark:border-white/[0.08]"
           >
             <time dateTime={entry.date} className="shrink-0 text-small tabular-nums text-fg-muted sm:w-24">

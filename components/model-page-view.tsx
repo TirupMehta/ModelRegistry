@@ -2,12 +2,14 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { type ModelItem } from "@/data/models"
+import type { ModelCore } from "@/lib/model-list"
 import { formatPriceLong, formatDate, priceSymbol } from "@/lib/utils"
 import { buildModelSnippets, type SnippetTab } from "@/lib/snippets"
 import { ShareCardModal } from "@/components/share-card-modal"
 import { reportIssueUrl } from "@/components/verification-section"
 import { ProviderAvailability } from "@/components/provider-availability"
+import { useCopy } from "@/lib/use-copy"
+import { SITE_URL } from "@/lib/site"
 import {
   ExternalLink,
   Layers,
@@ -25,10 +27,10 @@ import {
 import { tapFeedback, selectFeedback, successFeedback } from "@/lib/feedback"
 
 interface ModelPageViewProps {
-  model: ModelItem
+  model: ModelCore
   // Computed server-side (see app/models/[id]/page.tsx) so this client
   // view never bundles the full dataset for three links and a folio.
-  siblings: ModelItem[]
+  siblings: Pick<ModelCore, "id" | "name" | "categoryLabel" | "releaseDate">[]
   folio: string
   folioId: string
   // Independent Terminal-Bench 4.1 reading, passed from the server so this
@@ -91,24 +93,16 @@ function BenchRow({ label, value, independent }: { label: string; value?: string
 }
 
 export default function ModelPageView({ model, siblings, folio, folioId, promoEndsAt, independentTerminalBench, verifiedApiIds = [], children, footer }: ModelPageViewProps) {
-  const [copiedLink, setCopiedLink] = useState(false)
-  const [copiedCode, setCopiedCode] = useState(false)
+  const { copied: copiedLink, copy: copyLink } = useCopy(2000)
+  const { copied: copiedCode, copy: copyCode } = useCopy(2000)
   const [isShareStudioOpen, setIsShareStudioOpen] = useState(false)
   const [activeSnippetTab, setActiveSnippetTab] = useState<SnippetTab>("curl")
   const snippets = buildModelSnippets(model, verifiedApiIds)
   const activeSnippet = snippets.find((snippet) => snippet.id === activeSnippetTab) ?? snippets[0]
 
-
-  const handleCopyLink = () => {
-    try {
-      const url = `https://modelregistry.tirup.in/models/${model.id}`
-      navigator.clipboard.writeText(url)
-    } catch {
-      // Clipboard unavailable (e.g. non-secure context) - still confirm.
-    }
-    successFeedback()
-    setCopiedLink(true)
-    setTimeout(() => setCopiedLink(false), 2000)
+  const handleCopyLink = async () => {
+    const ok = await copyLink(`${SITE_URL}/models/${model.id}`)
+    if (ok) successFeedback()
   }
 
   const switchSnippetTab = (tab: SnippetTab) => {
@@ -116,15 +110,9 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
     setActiveSnippetTab(tab)
   }
 
-  const handleCopyCode = (code: string) => {
-    try {
-      navigator.clipboard.writeText(code)
-    } catch {
-      // Clipboard unavailable - still confirm to avoid a dead button.
-    }
-    successFeedback()
-    setCopiedCode(true)
-    setTimeout(() => setCopiedCode(false), 2000)
+  const handleCopyCode = async (code: string) => {
+    const ok = await copyCode(code)
+    if (ok) successFeedback()
   }
 
   const copyActiveSnippet = () => handleCopyCode(activeSnippet.code)
@@ -386,11 +374,24 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
                 </button>
               </div>
 
-              <div className="flex items-center gap-1 text-caption font-sans overflow-x-auto max-w-full [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                {snippets.map((snippet) => (
+              <div role="tablist" aria-label="Quickstart language" className="flex items-center gap-1 text-caption font-sans overflow-x-auto max-w-full [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                {snippets.map((snippet, index) => (
                   <button
                     key={snippet.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSnippetTab === snippet.id}
+                    tabIndex={activeSnippetTab === snippet.id ? 0 : -1}
                     onClick={() => switchSnippetTab(snippet.id)}
+                    onKeyDown={(e) => {
+                      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return
+                      e.preventDefault()
+                      const delta = e.key === "ArrowRight" ? 1 : -1
+                      const next = snippets[(index + delta + snippets.length) % snippets.length]
+                      switchSnippetTab(next.id)
+                      const buttons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+                      buttons?.[(index + delta + snippets.length) % snippets.length]?.focus()
+                    }}
                     className={`h-7 shrink-0 cursor-pointer whitespace-nowrap rounded px-2.5 transition-colors duration-150 ${
                       activeSnippetTab === snippet.id
                         ? "bg-black/10 dark:bg-white/10 text-fg-strong font-medium"
@@ -401,6 +402,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
                   </button>
                 ))}
                 <button
+                  type="button"
                   onClick={copyActiveSnippet}
                   className="ml-auto hidden h-7 shrink-0 cursor-pointer items-center gap-1 pl-2 text-small font-sans text-fg-muted hover:text-black sm:inline-flex dark:hover:text-white"
                 >

@@ -15,14 +15,18 @@ import { readEnv } from "@/lib/env"
  * GeoIP is disabled so the event carries no location derived from the caller.
  */
 
-const KEY = readEnv("NEXT_PUBLIC_POSTHOG_KEY")
-const HOST = (readEnv("NEXT_PUBLIC_POSTHOG_HOST") || "https://us.i.posthog.com").replace(/\/+$/, "")
-
 let client: PostHog | undefined
+let clientSignature: string | undefined
 
 function getClient(): PostHog | null {
-  if (!KEY) return null
-  client ??= new PostHog(KEY, { host: HOST, flushAt: 1, flushInterval: 0, disableGeoip: true })
+  const key = readEnv("NEXT_PUBLIC_POSTHOG_KEY")
+  if (!key) return null
+  const host = (readEnv("NEXT_PUBLIC_POSTHOG_HOST") || "https://us.i.posthog.com").replace(/\/+$/, "")
+  const signature = `${key}\0${host}`
+  if (!client || clientSignature !== signature) {
+    client = new PostHog(key, { host, flushAt: 1, flushInterval: 0, disableGeoip: true })
+    clientSignature = signature
+  }
   return client
 }
 

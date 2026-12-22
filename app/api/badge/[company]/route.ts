@@ -19,12 +19,12 @@ export async function GET(
   const { company } = await params
   const companyKey = company.toLowerCase()
 
-  const lab = companies[companyKey]
+  const lab = Object.hasOwn(companies, companyKey) ? companies[companyKey] : undefined
   const flagship = modelsData.find(
     (m) => m.companyId.toLowerCase() === companyKey && m.isCompanyFlagship
   )
 
-  const leftText = lab?.name || company.toUpperCase()
+  const leftText = lab?.name || company.slice(0, 40).toUpperCase()
   // Fallback names the lab, never a verification claim.
   const rightText = flagship?.name || lab?.shortName || "Registry"
   const accentColor = lab?.accentColor || "#7c88e8"

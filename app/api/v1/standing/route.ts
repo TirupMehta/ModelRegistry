@@ -1,7 +1,6 @@
-import { NextResponse } from "next/server"
-import { createHash } from "crypto"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
+import { conditionalDocument } from "@/lib/http-cache"
 import { CONTESTED_SPREAD, CORROBORATED_SPREAD, MIN_TESTS_FOR_STANDING, MIN_TESTS_PER_ACCESS, STABILITY_TOLERANCE, STANDING_VERSION, STRONG_EVIDENCE_SHARE, THIN_EVIDENCE_SHARE, TIER_MARGIN } from "@/lib/standing"
 import { PRIOR_TESTS, SOFT_LIMIT } from "@/lib/meridian"
 import { meridianCalibration } from "@/data/meridian-calibration"
@@ -183,20 +182,8 @@ export async function GET(request: Request) {
     tests,
   }
 
-  const etag = `"${createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16)}"`
-  const headers = new Headers({
-    "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-    "Access-Control-Allow-Origin": "*",
-    ETag: etag,
-    "Last-Modified": new Date(`${datasetRevision.revisedAt}T00:00:00Z`).toUTCString(),
+  return conditionalDocument(request, JSON.stringify(body), {
+    contentType: "application/json; charset=utf-8",
+    headers: { "Access-Control-Allow-Origin": "*" },
   })
-  const ifNoneMatch = (request.headers.get("if-none-match") ?? "")
-    .split(",")
-    .map((token) => token.trim())
-    .filter(Boolean)
-  if (ifNoneMatch.some((token) => token === etag || token === "*")) {
-    return new Response(null, { status: 304, headers })
-  }
-
-  return NextResponse.json(body, { headers })
 }

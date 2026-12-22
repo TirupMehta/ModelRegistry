@@ -5,6 +5,8 @@ import { discoveryHeaders } from "@/lib/agent-discovery"
  * discovery document is /.well-known/agent-skills/index.json with digests;
  * this shape lists the same single skill for clients on the older format.
  */
+export const dynamic = "force-static"
+
 export async function GET() {
   return Response.json(
     {

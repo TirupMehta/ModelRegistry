@@ -7,6 +7,7 @@ import ModelPageView from "@/components/model-page-view"
 import { ModelProvenance } from "@/components/model-dossier"
 import { modelsData, type ModelItem } from "@/data/models"
 import { modelFolio, modelSiblings } from "@/lib/registry"
+import { toListItem } from "@/lib/model-list"
 
 // Local preview of a model produced by scripts/intake.mjs. It shows the
 // candidate record exactly as the live model page would render it, with the
@@ -36,7 +37,9 @@ function read<T>(file: string): T | null {
 
 export default async function IntakePreview({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound()
-  const { id = "gemini-4-hydrogen" } = await searchParams
+  const { id: rawId = "gemini-4-hydrogen" } = await searchParams
+  const id = /^[a-z0-9-]+$/.test(rawId) ? rawId : ""
+  if (!id) notFound()
   const candidate = read<ModelItem>(`${id}/candidate.json`)
   const report = read<Report>(`${id}/report.json`)
   if (!candidate || !report) {
@@ -78,7 +81,13 @@ export default async function IntakePreview({ searchParams }: { searchParams: Pr
           </p>
         </div>
       </section>
-      <ModelPageView model={candidate} siblings={siblings} folio={folio} folioId={folioId} footer={<ModelProvenance model={candidate} />} />
+      <ModelPageView
+        model={toListItem(candidate)}
+        siblings={siblings.map((s) => ({ id: s.id, name: s.name, categoryLabel: s.categoryLabel, releaseDate: s.releaseDate }))}
+        folio={folio}
+        folioId={folioId}
+        footer={<ModelProvenance model={candidate} />}
+      />
     </>
   )
 }

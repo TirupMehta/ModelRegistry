@@ -29,8 +29,10 @@ export function hasActiveModelFilters(filters: ModelFilters): boolean {
 }
 
 export function filterModels<T extends ModelCore>(models: T[], filters: ModelFilters, preserveInputOrder = false): T[] {
-  const minContext = filters.minContext === "" ? null : Number(filters.minContext)
-  const maxPrice = filters.maxInputPrice === "" ? null : Number(filters.maxInputPrice)
+  const rawMinContext = filters.minContext === "" ? null : Number(filters.minContext)
+  const minContext = rawMinContext !== null && Number.isFinite(rawMinContext) ? rawMinContext : null
+  const rawMaxPrice = filters.maxInputPrice === "" ? null : Number(filters.maxInputPrice)
+  const maxPrice = rawMaxPrice !== null && Number.isFinite(rawMaxPrice) ? rawMaxPrice : null
   const result = models.filter((model) => {
     if (filters.lab !== "all" && model.companyId !== filters.lab) return false
     if (filters.weights === "open" && !model.openWeights) return false
@@ -46,7 +48,14 @@ export function filterModels<T extends ModelCore>(models: T[], filters: ModelFil
     switch (filters.sort) {
       case "newest": result.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name)); break
       case "context": result.sort((a, b) => b.contextWindowTokens - a.contextWindowTokens || a.name.localeCompare(b.name)); break
-      case "price": result.sort((a, b) => (a.pricingUnit || !isUsdPriced(a) ? Infinity : a.pricing.input) - (b.pricingUnit || !isUsdPriced(b) ? Infinity : b.pricing.input) || a.name.localeCompare(b.name)); break
+      case "price":
+        result.sort((a, b) => {
+          const aComparable = !a.pricingUnit && isUsdPriced(a)
+          const bComparable = !b.pricingUnit && isUsdPriced(b)
+          if (aComparable !== bComparable) return aComparable ? -1 : 1
+          return (aComparable ? a.pricing.input - b.pricing.input : 0) || a.name.localeCompare(b.name)
+        })
+        break
       case "name": result.sort((a, b) => a.name.localeCompare(b.name)); break
     }
   }

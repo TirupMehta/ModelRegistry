@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import DocLink from "@/components/doc-link"
 import Header from "@/components/header"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
@@ -39,14 +39,6 @@ function P({ children }: { children: React.ReactNode }) {
     <p className="max-w-[68ch] text-body text-fg leading-6 sm:leading-7 mb-3">
       {children}
     </p>
-  )
-}
-
-function A({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="text-accent-ink hover:underline underline-offset-2">
-      {children}
-    </Link>
   )
 }
 
@@ -132,7 +124,7 @@ export default function AboutPage() {
             <time dateTime={datasetRevision.revisedAt} className="tabular-nums">{datasetRevision.revisedAt}</time>
           </span>
           <span className="h-3 w-px bg-black/10 dark:bg-white/15" aria-hidden="true" />
-          <A href="/methodology">Methodology</A>
+          <DocLink href="/methodology">Methodology</DocLink>
         </p>
 
         <P>
@@ -160,18 +152,18 @@ export default function AboutPage() {
         <H2>{faqs[0].q}</H2>
         <P>
           ModelRegistry is built and maintained by{" "}
-          <Link href="https://tirup.in" className="text-accent-ink hover:underline underline-offset-2">
+          <a href="https://tirup.in" className="text-accent-ink hover:underline underline-offset-2">
             Tirup Mehta
-          </Link>
+          </a>
           , a software engineering student and security researcher in Gujarat, India. The code, the
           dataset and the source audit are public in the{" "}
-          <A href="https://github.com/TirupMehta/ModelRegistry">GitHub repository</A>. Corrections
-          and additions go through the <A href="/suggest">suggestion form</A> and a maintainer
+          <DocLink href="https://github.com/TirupMehta/ModelRegistry">GitHub repository</DocLink>. Corrections
+          and additions go through the <DocLink href="/suggest">suggestion form</DocLink> and a maintainer
           review, so a generated issue never publishes a record on its own.
         </P>
         <P>
-          His other work lives at <A href="https://tirup.in">tirup.in</A>, and his writing at{" "}
-          <A href="https://blogs.tirup.in">blogs.tirup.in</A>. ModelRegistry is a project of
+          His other work lives at <DocLink href="https://tirup.in">tirup.in</DocLink>, and his writing at{" "}
+          <DocLink href="https://blogs.tirup.in">blogs.tirup.in</DocLink>. ModelRegistry is a project of
           TirupMehta, published under the same name on GitHub.
         </P>
 
@@ -182,20 +174,20 @@ export default function AboutPage() {
         <P>
           Lab announcements, model cards and provider pricing pages, each linked on the model page
           itself. Records carry per-field citations and a last-verified date rather than an
-          implied &ldquo;live&rdquo; badge. The <A href="/methodology">methodology</A> explains the
+          implied &ldquo;live&rdquo; badge. The <DocLink href="/methodology">methodology</DocLink> explains the
           inclusion standard, and the{" "}
-          <A href="/editorial-policy">editorial policy</A> covers corrections and conflicts.
+          <DocLink href="/editorial-policy">editorial policy</DocLink> covers corrections and conflicts.
         </P>
 
         <H2>{faqs[3].q}</H2>
         <P>
           Yes. The registry is MIT licensed and built in public - commits,
           contributors, and pull requests are on the{" "}
-          <A href="/open-source">open-source page</A>. Machine-readable access needs no
+          <DocLink href="/open-source">open-source page</DocLink>. Machine-readable access needs no
           account and no key:
-          the <A href="/api/v1/models">JSON API</A>, <A href="/api/v1/snapshot">snapshot</A>,{" "}
-          <A href="/rss.xml">RSS</A>, <A href="/feed.json">JSON Feed</A> and{" "}
-          <A href="/llms.txt">llms.txt</A> are all public. <A href="/docs">Docs</A> covers the
+          the <DocLink href="/api/v1/models">JSON API</DocLink>, <DocLink href="/api/v1/snapshot">snapshot</DocLink>,{" "}
+          <DocLink href="/rss.xml">RSS</DocLink>, <DocLink href="/feed.json">JSON Feed</DocLink> and{" "}
+          <DocLink href="/llms.txt">llms.txt</DocLink> are all public. <DocLink href="/docs">Docs</DocLink> covers the
           endpoints, filters and fields.
         </P>
 
@@ -204,8 +196,8 @@ export default function AboutPage() {
           The current revision is {datasetRevision.datasetVersion}, last updated{" "}
           {datasetRevision.revisedAt}. It covers {modelsData.length} models across {labs} labs, each
           with primary sources and per-field citations. The{" "}
-          <A href="/changelog">changelog</A> records every revision, and the{" "}
-          <A href="/timeline">release timeline</A> shows when each model entered the registry.
+          <DocLink href="/changelog">changelog</DocLink> records every revision, and the{" "}
+          <DocLink href="/timeline">release timeline</DocLink> shows when each model entered the registry.
         </P>
 
         <H2>How to cite ModelRegistry</H2>
@@ -213,15 +205,15 @@ export default function AboutPage() {
           Cite the model page rather than the homepage, and include the revision date, because
           specifications and prices change between releases. Every model page carries its sources,
           its verification status, and a stable URL. Agents that prefer plain text can read{" "}
-          <A href="/llms.txt">llms.txt</A> for the summary and{" "}
-          <A href="/llms-full.txt">llms-full.txt</A> for the full matrix.
+          <DocLink href="/llms.txt">llms.txt</DocLink> for the summary and{" "}
+          <DocLink href="/llms-full.txt">llms-full.txt</DocLink> for the full matrix.
         </P>
 
         <H2>Elsewhere</H2>
         <ul className="flex flex-col gap-2 text-body text-fg">
           {PERSON_SAME_AS.map((url) => (
             <li key={url}>
-              <A href={url}>{url.replace(/^https:\/\/(www\.)?/, "")}</A>
+              <DocLink href={url}>{url.replace(/^https:\/\/(www\.)?/, "")}</DocLink>
             </li>
           ))}
         </ul>

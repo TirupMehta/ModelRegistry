@@ -8,8 +8,6 @@ name: Worker build
 # It lives in its own file on purpose: the main CI workflow is what contributors
 # depend on, and a build experiment must never be able to stop it from running.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:

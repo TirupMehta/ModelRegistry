@@ -26,6 +26,8 @@ import {
   type Palette,
 } from "@/lib/og-card"
 
+const STANDING = buildIndependentStanding(modelsData)
+
 /**
  * Longest description a card can hold above its footer at 20px on a 640px
  * column. A longer text is cut at the last full sentence that fits, else at the
@@ -50,7 +52,7 @@ function clampText(text: string, limit = CARD_TEXT_LIMIT): string {
 function compactContext(model: ModelItem): string {
   const n = model.contextWindowTokens
   if (!Number.isFinite(n) || n <= 0) return model.contextWindow
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2).replace(/.?0+$/, "")}M`
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2).replace(/\.?0+$/, "")}M`
   if (n >= 1_000) return `${Math.round(n / 1_000)}K`
   return String(n)
 }
@@ -65,12 +67,14 @@ function renderCard(
     isValidElement(children) && children.type === Fragment
       ? (children.props as { children?: ReactNode }).children
       : children
-  return new ImageResponse(
+  const res = new ImageResponse(
     <Card palette={opts.palette} sans={opts.sans}>
       {flat}
     </Card>,
     { width: 1200, height: 630, fonts: opts.fonts }
   )
+  res.headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800")
+  return res
 }
 
 export async function GET(req: NextRequest) {
@@ -228,7 +232,7 @@ export async function GET(req: NextRequest) {
     const pairA = searchParams.get("a") ? modelsData.find((m) => m.id === searchParams.get("a")) : null
     const pairB = searchParams.get("b") ? modelsData.find((m) => m.id === searchParams.get("b")) : null
     if (!model && !lab && pairA && pairB && pairA.id !== pairB.id) {
-      const rated = buildIndependentStanding(modelsData).rows
+      const rated = STANDING.rows
       const column = (m: ModelItem) => {
         const row = rated.find((r) => r.model.id === m.id)
         const company = companies[m.companyId]
@@ -591,8 +595,9 @@ export async function GET(req: NextRequest) {
       </>,
       { palette, sans, fonts }
     )
-  } catch (e: any) {
-    return new Response(`Failed to generate card image: ${e.message}`, { status: 500 })
+  } catch (error) {
+    console.error("[og] card render failed", error)
+    return new Response("Failed to generate card image.", { status: 500 })
   }
 }
 

@@ -90,7 +90,7 @@ method not found, -32602 invalid params, -32603 internal).
 - Health: ${SITE_URL}/api/check-updates
 
 GET (this URL) returns this document. POST with a JSON-RPC 2.0 body to call
-tools. Notifications (no id) answer 202; GET/DELETE answer 405.
+tools. Notifications (no id) answer 202; DELETE answers 405.
 `
 }
 

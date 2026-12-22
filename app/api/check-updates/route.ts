@@ -14,16 +14,14 @@ export async function GET() {
   let upstream = "unchecked"
   let externalLiveCount = 0
 
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), 4000)
   try {
     // Check OpenRouter public models endpoint as an upstream availability probe.
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 4000)
-
     const res = await fetch("https://openrouter.ai/api/v1/models", {
       signal: controller.signal,
       next: { revalidate: 300 },
     })
-    clearTimeout(timeoutId)
 
     if (res.ok) {
       const data = await res.json()
@@ -37,6 +35,8 @@ export async function GET() {
   } catch {
     // gracefully fall back if network is offline or throttled
     upstream = "unreachable"
+  } finally {
+    clearTimeout(timeoutId)
   }
 
   const counts = { retired: 0 }
@@ -48,23 +48,31 @@ export async function GET() {
     }
   }
 
-  return NextResponse.json({
-    status: "ok",
-    generatedAt,
-    datasetVersion: datasetRevision.datasetVersion,
-    datasetLastChangedAt: datasetRevision.revisedAt,
-    oldestVerificationDate,
-    retiredModelCount: counts.retired,
-    upstreamAvailability: {
-      openrouter: upstream,
-      externalLiveCount,
+  return NextResponse.json(
+    {
+      status: "ok",
+      generatedAt,
+      datasetVersion: datasetRevision.datasetVersion,
+      datasetLastChangedAt: datasetRevision.revisedAt,
+      oldestVerificationDate,
+      retiredModelCount: counts.retired,
+      upstreamAvailability: {
+        openrouter: upstream,
+        externalLiveCount,
+      },
+      trackedLabsCount: Object.keys(companies).length,
+      trackedModelsCount: modelsData.length,
+      methodology: "https://modelregistry.tirup.in/methodology",
+      message:
+        `Snapshot ${datasetRevision.datasetVersion} (data revised ${datasetRevision.revisedAt}): ` +
+        `${modelsData.length} models, all citing primary sources with per-field citations. ` +
+        "Upstream reachability is reported separately and never implies factual verification.",
     },
-    trackedLabsCount: Object.keys(companies).length,
-    trackedModelsCount: modelsData.length,
-    methodology: "https://modelregistry.tirup.in/methodology",
-    message:
-      `Snapshot ${datasetRevision.datasetVersion} (data revised ${datasetRevision.revisedAt}): ` +
-      `${modelsData.length} models, all citing primary sources with per-field citations. ` +
-      "Upstream reachability is reported separately and never implies factual verification.",
-  })
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        "Access-Control-Allow-Origin": "*",
+      },
+    },
+  )
 }

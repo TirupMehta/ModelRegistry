@@ -36,6 +36,7 @@ function Combo({
   const [active, setActive] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const listId = useId()
+  const inputId = useId()
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -43,12 +44,13 @@ function Combo({
   }, [options, query])
 
   useEffect(() => {
+    if (!open) return
     const close = (event: MouseEvent) => {
       if (root.current && !root.current.contains(event.target as Node)) setOpen(false)
     }
     document.addEventListener("mousedown", close)
     return () => document.removeEventListener("mousedown", close)
-  }, [])
+  }, [open])
 
   const choose = (model: PickerModel) => {
     onChange(model)
@@ -58,14 +60,16 @@ function Combo({
 
   return (
     <div ref={root} className="relative min-w-0 flex-1">
-      <label className="mb-1.5 block text-small text-fg-muted">{label}</label>
+      <label htmlFor={inputId} className="mb-1.5 block text-small text-fg-muted">{label}</label>
       <div className="relative">
         <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-muted" aria-hidden="true" />
         <input
+          id={inputId}
           role="combobox"
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
+          aria-activedescendant={open && shown[active] ? `${listId}-opt-${active}` : undefined}
           disabled={disabled}
           value={open ? query : (value?.name ?? "")}
           placeholder={placeholder}
@@ -83,7 +87,7 @@ function Combo({
             if (event.key === "ArrowDown") {
               event.preventDefault()
               setOpen(true)
-              setActive((i) => Math.min(i + 1, shown.length - 1))
+              setActive((i) => Math.min(i + 1, Math.max(0, shown.length - 1)))
             } else if (event.key === "ArrowUp") {
               event.preventDefault()
               setActive((i) => Math.max(i - 1, 0))
@@ -91,6 +95,7 @@ function Combo({
               event.preventDefault()
               choose(shown[active])
             } else if (event.key === "Escape") {
+              setQuery("")
               setOpen(false)
             }
           }}
@@ -109,6 +114,7 @@ function Combo({
           {shown.map((model, index) => (
             <li
               key={model.id}
+              id={`${listId}-opt-${index}`}
               role="option"
               aria-selected={value?.id === model.id}
               onMouseEnter={() => setActive(index)}
@@ -174,7 +180,7 @@ export default function ComparePicker({ models, partners }: Props) {
           type="button"
           disabled={!a || !b}
           onClick={() => a && b && go(a, b)}
-          className="ink-solid inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 text-small font-medium transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover: dark:hover:bg-accent dark:hover: dark:disabled:hover:bg-[var(--surface-raised)]"
+          className="ink-solid inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-4 text-small font-medium transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-accent dark:disabled:hover:bg-[var(--surface-raised)]"
         >
           Compare <ArrowRight size={16} aria-hidden="true" />
         </button>

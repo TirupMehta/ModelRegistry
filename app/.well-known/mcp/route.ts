@@ -1,7 +1,7 @@
 import { buildMcpDiscovery, discoveryHeaders } from "@/lib/agent-discovery"
 
 export const runtime = "nodejs"
-export const dynamic = "force-dynamic"
+export const dynamic = "force-static"
 
 /**
  * MCP discovery document. Clients that probe /.well-known/mcp (or the

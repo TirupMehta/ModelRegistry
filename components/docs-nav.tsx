@@ -59,7 +59,8 @@ const INDEX: IndexItem[] = GROUPS.flatMap((group) => group.items)
 
 // Scrolls without touching the URL - no hashes, no query params, ever.
 function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
 }
 
 /**
@@ -128,12 +129,16 @@ export default function DocsNav() {
       if (!raf) raf = window.requestAnimationFrame(update)
     }
 
+    let cancelled = false
     measure()
     update()
-    document.fonts?.ready.then(measure)
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measure()
+    })
     window.addEventListener("resize", measure)
     window.addEventListener("scroll", schedule, { passive: true })
     return () => {
+      cancelled = true
       window.removeEventListener("resize", measure)
       window.removeEventListener("scroll", schedule)
       if (raf) cancelAnimationFrame(raf)

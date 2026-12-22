@@ -14,6 +14,7 @@ import { articleShareFields } from "@/lib/share"
 import { ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from "@/lib/entities"
 import { isoDateTime, measuredProperties } from "@/lib/seo"
 import { buildAlternatives } from "@/lib/alternatives"
+import { toListItem } from "@/lib/model-list"
 import { safeJsonLd } from "@/lib/utils"
 import Header from "@/components/header"
 import AnalyticsEvent from "@/components/analytics-event"
@@ -37,12 +38,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
-  const model = modelsData.find((m) => m.id === id) ?? resolveCompanyFallback(id, modelsData)
+  const canonicalId = resolveAlias(id)
+  const lookupId = canonicalId ?? id
+  const model = modelsData.find((m) => m.id === lookupId) ?? resolveCompanyFallback(lookupId, modelsData)
 
   if (!model) {
     return {
       title: "Model Not Found",
       description: "The requested model specification could not be located in the registry.",
+      robots: { index: false, follow: true },
     }
   }
 
@@ -198,7 +202,16 @@ export default async function ModelPage({ params }: Props) {
           flagship: model.isCompanyFlagship,
         }}
       />
-      <ModelPageView model={model} siblings={siblings} folio={folio} folioId={folioId} promoEndsAt={promoEndsAt} independentTerminalBench={independentTerminalBench} verifiedApiIds={verifiedApiIds} footer={<ModelProvenance model={model} />}>
+      <ModelPageView
+        model={toListItem(model)}
+        siblings={siblings.map((s) => ({ id: s.id, name: s.name, categoryLabel: s.categoryLabel, releaseDate: s.releaseDate }))}
+        folio={folio}
+        folioId={folioId}
+        promoEndsAt={promoEndsAt}
+        independentTerminalBench={independentTerminalBench}
+        verifiedApiIds={verifiedApiIds}
+        footer={<ModelProvenance model={model} />}
+      >
         <ModelOpenWeights model={model} />
         {specialistBoard && (
           <p className="mb-8 text-body">

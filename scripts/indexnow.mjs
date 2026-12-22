@@ -41,7 +41,10 @@ async function fetchSitemap() {
   let lastStatus = null
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     try {
-      const response = await fetch(`${SITE}/sitemap.xml`, { redirect: "follow" })
+      const response = await fetch(`${SITE}/sitemap.xml`, {
+        redirect: "follow",
+        signal: AbortSignal.timeout(20000),
+      })
       if (response.ok) return { xml: await response.text(), status: response.status }
       lastStatus = response.status
       const body = (await response.text()).trim().split("\n")[0].slice(0, 120)
@@ -68,20 +71,36 @@ if (xml === null) {
   process.exit(0)
 }
 
-const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+const decodeXml = (value) =>
+  value
+    .trim()
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    // Last, so "&amp;lt;" decodes to the text "&lt;" and not to "<".
+    .replace(/&amp;/g, "&")
+
+const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decodeXml(m[1])).filter(Boolean)
 
 if (urlList.length === 0) {
   annotate("error", `IndexNow failed: ${SITE}/sitemap.xml returned no URLs.`)
   process.exit(1)
 }
 
-const res = await fetch("https://api.indexnow.org/indexnow", {
-  method: "POST",
-  headers: { "Content-Type": "application/json; charset=utf-8" },
-  body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList }),
-})
-
-console.log(`IndexNow: submitted ${urlList.length} URLs -> HTTP ${res.status}`)
+let res
+try {
+  res = await fetch("https://api.indexnow.org/indexnow", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList }),
+    signal: AbortSignal.timeout(20000),
+  })
+  console.log(`IndexNow: submitted ${urlList.length} URLs -> HTTP ${res.status}`)
+} catch (err) {
+  annotate("warning", `IndexNow submission failed: ${err?.message ?? "network error"}`)
+  process.exit(0)
+}
 
 // IndexNow answers 200 (accepted) or 202 (accepted, key check pending).
 // 422 means the key file did not validate, 429 is a throttle to retry later.

@@ -636,8 +636,11 @@ export function canonicalDatasetIssues(canonical: readonly CanonicalModel[], mod
       if (entry.sourceUrl === null) {
         issues.push({ slug, message: `priceHistory[${index}] has no sourceUrl` })
       }
-      if (entry.currency === "USD" && record.legacy.pricingCurrency !== undefined) {
-        issues.push({ slug, message: `priceHistory[${index}] is USD but the record prices in ${record.legacy.pricingCurrency}` })
+      if (entry.currency !== (record.legacy.pricingCurrency ?? "USD")) {
+        issues.push({
+          slug,
+          message: `priceHistory[${index}] is ${entry.currency} but the record prices in ${record.legacy.pricingCurrency ?? "USD"}`,
+        })
       }
     }
   }

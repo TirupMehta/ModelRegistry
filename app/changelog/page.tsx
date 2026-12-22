@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Header from "@/components/header"
 import { modelsData } from "@/data/models"
+import { datasetRevision } from "@/data/revision"
 import { safeJsonLd } from "@/lib/utils"
 import ChangelogClient from "@/components/changelog-client"
 import { withShare } from "@/lib/share"
@@ -25,7 +26,7 @@ export default function ChangelogPage() {
     "@type": "CollectionPage",
     name: "ModelRegistry changelog",
     url: "https://modelregistry.tirup.in/changelog",
-    dateModified: entries[0]?.date ?? "2026-10-07",
+    dateModified: entries[0]?.date ?? datasetRevision.revisedAt,
   }
 
   return (

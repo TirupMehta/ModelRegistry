@@ -8,13 +8,10 @@ name: Ping search engines after a deploy
 # reports an annotation instead of a stack trace: that is infrastructure the
 # commit cannot fix, and the site check is the thing that should go red.
 on:
-  push:
+  workflow_run:
+    workflows: ["Deploy worker"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "data/**"
-      - "app/**"
-      - "components/**"
-      - "lib/**"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +24,7 @@ concurrency:
 jobs:
   ping:
     name: Submit sitemap URLs to IndexNow
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -34,7 +32,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Wait for the deploy
-        run: sleep 240
       - name: Submit
         run: node scripts/indexnow.mjs

@@ -14,12 +14,6 @@ export interface ProviderApiId {
 
 export const providerApiIds: ProviderApiId[] = [
   {
-    "modelId": "amazon-ergo-1-0",
-    "id": "model-card-amazon-ergo-1-0.html",
-    "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-    "verifiedAt": "2026-12-12"
-  },
-  {
     "modelId": "chatgpt-images-2-5",
     "id": "gpt-image-2.5-flare",
     "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",

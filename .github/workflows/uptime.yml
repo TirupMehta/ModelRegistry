@@ -70,7 +70,7 @@ jobs:
           # Header assertions. Status is required, the header itself is
           # reported, and only a non-200 fails.
           probe() {
-            path="$1"
+            path="$1"; want_ct="$2"
             out=$(curl -sS -D - -o /dev/null --max-time 20 \
               --retry 2 --retry-delay 2 --retry-connrefused -H "$ua" -w "%{http_code}" "$base$path" || true)
             code=$(printf '%s' "$out" | tail -n1)
@@ -78,16 +78,16 @@ jobs:
             printf '%s\n' "$body" | grep -qi '^link:.*rel="llms-txt"' \
               && echo "ok   $path advertises rel=llms-txt" \
               || echo "::warning title=Discovery header::$path returned $code without the rel=llms-txt Link header"
-            printf '%s\n' "$body" | grep -qi '^content-type: text/markdown' \
-              && echo "ok   $path is text/markdown" \
-              || echo "::warning title=Markdown content type::$path returned $code with a different content type"
+            printf '%s\n' "$body" | grep -qi "^content-type: ${want_ct}" \
+              && echo "ok   $path is $want_ct" \
+              || echo "::warning title=Content type::$path returned $code without content-type $want_ct"
             if [ "$code" != "200" ]; then
               echo "FAIL $path returned $code"
               fail=1
             fi
           }
 
-          probe "/docs"
-          probe "/docs.md"
+          probe "/docs" "text/html"
+          probe "/docs.md" "text/markdown"
 
           exit "$fail"

@@ -12,6 +12,7 @@
  *
  * Works on copies in temp/: the repository's real artifacts are never modified.
  */
+const os = require("os")
 const fs = require("fs")
 const path = require("path")
 const crypto = require("crypto")
@@ -21,7 +22,7 @@ const require_ = createRequire(__filename)
 const snapshot = require_("./lib/snapshot.js")
 
 const ROOT = snapshot.ROOT
-const TMP = path.join(ROOT, "temp", "snapshot-test")
+const TMP = path.join(os.tmpdir(), "modelregistry-snapshot-test")
 let failures = 0
 
 function check(name, cond, detail) {

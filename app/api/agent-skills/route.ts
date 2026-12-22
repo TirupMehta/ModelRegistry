@@ -29,22 +29,19 @@ function buildIndex() {
   }
 }
 
+export const dynamic = "force-static"
+
+const INDEX_BODY = JSON.stringify(buildIndex())
+const HEADERS = {
+  "Content-Type": "application/json",
+  "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+  "Access-Control-Allow-Origin": "*",
+}
+
 export async function GET() {
-  return Response.json(buildIndex(), {
-    headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "Access-Control-Allow-Origin": "*",
-    },
-  })
+  return new Response(INDEX_BODY, { headers: HEADERS })
 }
 
 export async function HEAD() {
-  return new Response(null, {
-    status: 200,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "Access-Control-Allow-Origin": "*",
-    },
-  })
+  return new Response(null, { status: 200, headers: HEADERS })
 }

@@ -19,9 +19,6 @@ import { isUsdPriced } from "./utils"
  * answered as lowest listed price and longest listed window.
  */
 
-/** A lead smaller than this many points is reported as a tie, not a win. */
-export const TIE_MARGIN_POINTS = 2
-
 export interface BestEntry {
   model: ModelItem
   /** Display value, e.g. "77.9%", "$0.60 per 1M tokens". */
@@ -193,10 +190,12 @@ function contextAnswer(models: ModelItem[]): BestAnswer | null {
   const sorted = [...field].sort((a, b) => b.contextWindowTokens - a.contextWindowTokens)
   const top = sorted[0].contextWindowTokens
   const leaders = sorted.filter((model) => model.contextWindowTokens === top)
-  const entries = sorted.slice(0, Math.max(3, leaders.length)).map((model, index) => ({
+  const entries = sorted.slice(0, Math.max(3, leaders.length)).map((model, index, list) => ({
     model,
     value: `${model.contextWindowTokens.toLocaleString("en-US")} tokens`,
-    rank: index + 1,
+    rank: index > 0 && model.contextWindowTokens === list[index - 1].contextWindowTokens
+      ? list.findIndex((item) => item.contextWindowTokens === model.contextWindowTokens) + 1
+      : index + 1,
   }))
   const names = leaders.length > 4 ? `${leaders.length} models` : leaders.map((m) => m.name).join(", ")
   return {
@@ -224,7 +223,7 @@ export function buildBestAnswers(models: ModelItem[] = modelsData): BestAnswer[]
     const answer = fromBoard(board)
     if (answer) answers.push(answer)
   }
-  const value = valueAnswer()
+  const value = valueAnswer(models)
   if (value) answers.push(value)
   const price = priceAnswer(current)
   if (price) answers.push(price)
@@ -234,8 +233,8 @@ export function buildBestAnswers(models: ModelItem[] = modelsData): BestAnswer[]
 }
 
 /** Best result per dollar: the cheapest model on the cost frontier that is still near the top. */
-function valueAnswer(): BestAnswer | null {
-  const rows = valueRows().filter((row) => row.onFrontier)
+function valueAnswer(models: ModelItem[]): BestAnswer | null {
+  const rows = valueRows(models).filter((row) => row.onFrontier)
   if (rows.length < 3) return null
   const sorted = [...rows].sort((a, b) => b.index - a.index)
   const cheapestAbove50 = [...rows].filter((r) => r.index >= 50).sort((x, y) => x.costPerTask - y.costPerTask)[0]

@@ -231,15 +231,12 @@ export function publishedComparisons(models: ModelItem[]): { a: ModelItem; b: Mo
       .slice()
       .sort((x, y) => y.releaseDate.localeCompare(x.releaseDate))
       .slice(0, 12)
-      .map((model) => model.id),
+      .map((model) => model.id)
+      .filter((id) => Boolean(independentFor(id))),
   )
 
   return comparisonPairs(models).filter(
-    ({ a, b }) =>
-      flagshipIds.has(a.id) &&
-      flagshipIds.has(b.id) &&
-      Boolean(independentFor(a.id)) &&
-      Boolean(independentFor(b.id)),
+    ({ a, b }) => flagshipIds.has(a.id) && flagshipIds.has(b.id),
   )
 }
 
@@ -248,14 +245,24 @@ export function publishedComparisonSlugs(models: ModelItem[]): Set<string> {
   return new Set(publishedComparisons(models).map(({ a, b }) => compareSlug(a.id, b.id)))
 }
 
-/** Resolve a slug against the real pair set - never string-split a slug. */
+/** Resolve a slug against the real pair set without materializing every pair. */
 export function resolveComparison(
   slug: string,
   models: ModelItem[],
 ): { a: ModelItem; b: ModelItem } | null {
   const target = slug.toLowerCase()
-  for (const pair of comparisonPairs(models)) {
-    if (compareSlug(pair.a.id, pair.b.id) === target) return pair
+  const eligible = models.filter(isComparable)
+  for (let i = 0; i < eligible.length; i++) {
+    const a = eligible[i]
+    const classA = outputClass(a)
+    for (let j = i + 1; j < eligible.length; j++) {
+      const b = eligible[j]
+      if (a.companyId === b.companyId || outputClass(b) !== classA) continue
+      const ordered = a.id.localeCompare(b.id) <= 0 ? [a, b] : [b, a]
+      if (compareSlug(ordered[0].id, ordered[1].id) === target) {
+        return { a: ordered[0], b: ordered[1] }
+      }
+    }
   }
   return null
 }
@@ -307,7 +314,7 @@ export interface DifferenceRow {
   b: string
   /** Magnitude, e.g. "2.9x", "17% cheaper", "vision input". */
   delta: string
-  edge: "a" | "b"
+  edge?: "a" | "b"
 }
 
 /** First number in a spec string ("1,048,576 tokens" -> 1048576). */
@@ -342,6 +349,7 @@ function plural(n: number, word: string): string {
  * gap by an order of magnitude.
  */
 function ratio(high: number, low: number): string {
+  if (low <= 0) return ""
   const r = high / low
   if (r >= 10) return `${Math.round(r)}x`
   if (r >= 1.15) return `${r.toFixed(1)}x`
@@ -588,23 +596,27 @@ export function buildComparison(a: ModelItem, b: ModelItem): Comparison {
       )
     } else {
       const cheap = aTotal < bTotal ? a : b
-      const dear = aTotal < bTotal ? b : a
+      const low = Math.min(aTotal, bTotal)
+      const high = Math.max(aTotal, bTotal)
+      const multiple = ratio(high, low)
       differences.push({
         label: "Price, 1M in plus 1M out",
         a: money(aTotal),
         b: money(bTotal),
-        delta: `${ratio(Math.max(aTotal, bTotal), Math.min(aTotal, bTotal))} cheaper on ${cheap.name}`,
+        delta: multiple ? `${multiple} cheaper on ${cheap.name}` : `free on ${cheap.name} vs ${money(high)}`,
         edge: aTotal < bTotal ? "a" : "b",
       })
-      void dear
     }
   } else {
+    const unitLabel = (model: ModelItem) => {
+      const currency = model.pricingCurrency ?? "USD"
+      return `${model.pricingUnit ?? "per 1M tokens"} (${currency})`
+    }
     differences.push({
       label: "Billing unit",
-      a: a.pricingUnit ?? "per 1M tokens",
-      b: b.pricingUnit ?? "per 1M tokens",
-      delta: "different units, not comparable",
-      edge: "a",
+      a: unitLabel(a),
+      b: unitLabel(b),
+      delta: "different units or currencies, not comparable",
     })
   }
 
@@ -625,7 +637,14 @@ export function buildComparison(a: ModelItem, b: ModelItem): Comparison {
   const onlyInB = b.modalities.filter((m) => !a.modalities.includes(m))
   if (onlyInA.length === 0 && onlyInB.length === 0) {
     identical.push(`Inputs (${a.modalities.join(", ")})`)
-  } else if (onlyInA.length > 0 || onlyInB.length > 0) {
+  } else if (onlyInA.length > 0 && onlyInB.length > 0) {
+    differences.push({
+      label: "Inputs",
+      a: a.modalities.join(", "),
+      b: b.modalities.join(", "),
+      delta: `${onlyInA.join(", ")} only on ${a.name}; ${onlyInB.join(", ")} only on ${b.name}`,
+    })
+  } else {
     const extra = onlyInA.length > 0 ? onlyInA : onlyInB
     differences.push({
       label: "Inputs",
@@ -693,7 +712,11 @@ export function buildComparison(a: ModelItem, b: ModelItem): Comparison {
     )
   }
 
-  if (onlyInA.length > 0 || onlyInB.length > 0) {
+  if (onlyInA.length > 0 && onlyInB.length > 0) {
+    sentences.push(
+      `${a.name} uniquely accepts ${onlyInA.join(" and ")} input, while ${b.name} uniquely accepts ${onlyInB.join(" and ")} input.`,
+    )
+  } else if (onlyInA.length > 0 || onlyInB.length > 0) {
     const extra = onlyInA.length > 0 ? onlyInA : onlyInB
     const holder = onlyInA.length > 0 ? a : b
     const other = onlyInA.length > 0 ? b : a

@@ -138,6 +138,5 @@ Canonical registry: [${siteUrl}](${siteUrl}) · Repository: [github.com/TirupMeh
 
   return conditionalDocument(request, text, {
     contentType: "text/plain; charset=utf-8",
-    variant: "llms-full.txt",
   })
 }

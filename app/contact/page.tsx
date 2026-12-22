@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import DocLink from "@/components/doc-link"
 import Header from "@/components/header"
 import { ORGANIZATION_ID, PERSON_ID } from "@/lib/entities"
 import { SITE_URL, CONTACT_EMAIL } from "@/lib/site"
@@ -34,14 +34,6 @@ function P({ children }: { children: React.ReactNode }) {
     <p className="max-w-[68ch] text-body text-fg leading-6 sm:leading-7 mb-3">
       {children}
     </p>
-  )
-}
-
-function A({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="text-accent-ink hover:underline underline-offset-2">
-      {children}
-    </Link>
   )
 }
 
@@ -82,9 +74,9 @@ export default function ContactPage() {
         <p className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-small font-sans text-fg-muted">
           <span>Pick the channel for the job you have.</span>
           <span className="h-3 w-px bg-black/10 dark:bg-white/15" aria-hidden="true" />
-          <A href="/about">About</A>
+          <DocLink href="/about">About</DocLink>
           <span className="h-3 w-px bg-black/10 dark:bg-white/15" aria-hidden="true" />
-          <A href="/privacy">Privacy</A>
+          <DocLink href="/privacy">Privacy</DocLink>
         </p>
 
         <P>
@@ -106,8 +98,8 @@ export default function ContactPage() {
         <H2>Data corrections and missing models</H2>
         <P>
           Open an issue in the{" "}
-          <A href="https://github.com/TirupMehta/ModelRegistry/issues">GitHub issue tracker</A>, or use the{" "}
-          <A href="/suggest">suggestion form</A>. Both prepare a public issue;
+          <DocLink href="https://github.com/TirupMehta/ModelRegistry/issues">GitHub issue tracker</DocLink>, or use the{" "}
+          <DocLink href="/suggest">suggestion form</DocLink>. Both prepare a public issue;
           neither publishes a record on its own. Include the model name, the
           field you believe is wrong, the value you expected, and a primary
           source that can be opened (laboratory announcement, model card,
@@ -118,7 +110,7 @@ export default function ContactPage() {
           Corrections are applied with a dated changelog entry on the affected
           record, so the change stays visible instead of silently overwriting
           the old value. The correction rules are in the{" "}
-          <A href="/editorial-policy">editorial policy</A>.
+          <DocLink href="/editorial-policy">editorial policy</DocLink>.
         </P>
 
         <H2>API, endpoint, and feed problems</H2>
@@ -126,15 +118,15 @@ export default function ContactPage() {
           If an endpoint returns the wrong shape, a stale ETag, or an unexpected
           status, open an issue and include the exact request URL, the response
           status, the response body, and the time you made the request. The{" "}
-          <A href="/docs">API reference</A> documents the current contract, and
-          the <A href="/api/check-updates">health endpoint</A> reports dataset
+          <DocLink href="/docs">API reference</DocLink> documents the current contract, and
+          the <DocLink href="/api/check-updates">health endpoint</DocLink> reports dataset
           counts and the revision date.
         </P>
 
         <H2>Security reports</H2>
         <P>
           Do not file a public issue for a vulnerability. Follow the{" "}
-          <A href="https://github.com/TirupMehta/ModelRegistry/blob/main/SECURITY.md">security policy</A>,
+          <DocLink href="https://github.com/TirupMehta/ModelRegistry/blob/main/SECURITY.md">security policy</DocLink>,
           which lists the in-scope surfaces and how to report privately. The
           site handles no payments, credentials, or private user data, but
           injection through model fields, open redirects, and supply-chain
@@ -145,16 +137,16 @@ export default function ContactPage() {
         <P>
           For collaboration, press, attribution questions, or a citation
           clarification, email <Mail />, or use LinkedIn (
-          <A href="https://www.linkedin.com/in/TirupMehta">linkedin.com/in/TirupMehta</A>)
-          or GitHub (<A href="https://github.com/TirupMehta">github.com/TirupMehta</A>).
+          <DocLink href="https://www.linkedin.com/in/TirupMehta">linkedin.com/in/TirupMehta</DocLink>)
+          or GitHub (<DocLink href="https://github.com/TirupMehta">github.com/TirupMehta</DocLink>).
           The maintainer&apos;s portfolio is{" "}
-          <A href="https://tirup.in">tirup.in</A>.
+          <DocLink href="https://tirup.in">tirup.in</DocLink>.
         </P>
         <P>
           Privacy and data-deletion requests are covered on the{" "}
-          <A href="/privacy">privacy page</A> and can be sent to <Mail /> or through
+          <DocLink href="/privacy">privacy page</DocLink> and can be sent to <Mail /> or through
           the private GitHub report it describes. Use of the site and its data is
-          covered by the <A href="/terms">terms</A>. There is no phone number and no
+          covered by the <DocLink href="/terms">terms</DocLink>. There is no phone number and no
           guaranteed reply time.
         </P>
 

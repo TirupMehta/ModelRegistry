@@ -51,7 +51,7 @@ const m = spec.maintainer
 const normText = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()
 const toText = (html) =>
-  normText(html.replace(/<script[\s\S]*?<\/script[^>]*>/g, " ").replace(/<style[\s\S]*?<\/style[^>]*>/g, " ").replace(/<[^>]+>/g, " "))
+  normText(html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ").replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " "))
 /**
  * The same page as data: nothing is stripped, and the escapes a script-rendered page uses
  * (\\n, \\", \\u0026) are undone. Model catalogs such as Microsoft Foundry ship their model
@@ -93,15 +93,28 @@ function ser(value, ind, key) {
  * source is never marked blocked when a plain client can read it.
  */
 async function readPage(url) {
+  let parsed
   try {
-    const res = await fetch(url, { headers: { "user-agent": UA }, redirect: "follow" })
+    parsed = new URL(url)
+  } catch {
+    return { ok: false, status: 0, html: "" }
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return { ok: false, status: 0, html: "" }
+  }
+  try {
+    const res = await fetch(url, {
+      headers: { "user-agent": UA },
+      redirect: "follow",
+      signal: AbortSignal.timeout(20000),
+    })
     if (res.ok) return { ok: true, status: res.status, html: await res.text() }
     if (![403, 429, 503].includes(res.status)) return { ok: false, status: res.status, html: "" }
   } catch {
     // fall through to curl
   }
   try {
-    const out = execFileSync("curl", ["-sL", "--max-time", "30", "-A", UA, "-w", "\n%{http_code}", url], { encoding: "utf8", maxBuffer: 64 << 20 })
+    const out = execFileSync("curl", ["-sL", "--max-time", "30", "-A", UA, "-w", "\n%{http_code}", "--", url], { encoding: "utf8", maxBuffer: 64 << 20 })
     const cut = out.lastIndexOf("\n")
     const status = Number(out.slice(cut + 1))
     const ok = status >= 200 && status < 300

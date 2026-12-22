@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: "Laboratory Not Found",
       description: "The requested AI laboratory could not be located in the registry.",
+      robots: { index: false, follow: true },
     }
   }
 

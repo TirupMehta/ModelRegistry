@@ -582,20 +582,29 @@ export function ModelPositions({ model }: { model: ModelItem }) {
               ? "No benchmark with a comparable test and version is recorded for this model, so any position would be invented."
               : "Its published scores cannot join a comparison table:"}
           </p>
-          {notEvaluatedFor(model.id) && (
-            <p className="mt-2 text-body font-sans text-fg leading-6">
-              {notEvaluatedFor(model.id)?.evaluator} has not published a result for this model:{" "}
-              {notEvaluatedFor(model.id)?.note} Searched {formatDate(notEvaluatedFor(model.id)?.checkedAt ?? "")}, and re-checked weekly.{" "}
-              <a
-                href={notEvaluatedFor(model.id)?.checked[0]}
-                rel="noopener noreferrer"
-                className="text-accent-ink hover:underline underline-offset-2"
-              >
-                The page checked
-              </a>
-              .
-            </p>
-          )}
+          {(() => {
+            const notEval = notEvaluatedFor(model.id)
+            if (!notEval) return null
+            return (
+              <p className="mt-2 text-body font-sans text-fg leading-6">
+                {notEval.evaluator} has not published a result for this model:{" "}
+                {notEval.note} Searched {formatDate(notEval.checkedAt)}, and re-checked weekly.
+                {notEval.checked[0] && (
+                  <>
+                    {" "}
+                    <a
+                      href={notEval.checked[0]}
+                      rel="noopener noreferrer"
+                      className="text-accent-ink hover:underline underline-offset-2"
+                    >
+                      The page checked
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            )
+          })()}
           {reasons.length > 0 && (
             <ul className="mt-2 space-y-1.5 text-body font-sans text-fg-muted leading-5">
               {reasons.map((item) => (

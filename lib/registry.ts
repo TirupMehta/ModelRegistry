@@ -44,7 +44,8 @@ export function modelFolio(modelId: string, models: ModelCore[]): {
   folio: string
   folioId: string
 } {
-  const folioIndex = Math.max(0, models.findIndex((m) => m.id === modelId))
+  const folioIndex = models.findIndex((m) => m.id === modelId)
+  if (folioIndex < 0) return { folio: "", folioId: "" }
   return {
     folio: `MR / ${String(folioIndex + 1).padStart(3, "0")}`,
     folioId: `MR / ${modelId.toUpperCase()}`,

@@ -32,12 +32,15 @@ export interface SchemaIssue {
 type JsonSchemaNode = Record<string, unknown>
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
+const RFC3339_DATE_TIME =
+  /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/
+const MAX_PATTERN_CACHE = 128
 const patternCache = new Map<string, RegExp>()
 
 export function validateSchema(schema: unknown, data: unknown): SchemaIssue[] {
   if (!isObject(schema)) throw new Error("validateSchema: the schema must be a JSON object")
   const issues: SchemaIssue[] = []
-  check(schema, schema, data, "$", issues)
+  check(schema, schema, data, "$", issues, new Set())
   return issues
 }
 
@@ -46,13 +49,29 @@ export function conforms(schema: unknown, data: unknown): boolean {
   return validateSchema(schema, data).length === 0
 }
 
-function check(root: JsonSchemaNode, node: JsonSchemaNode, value: unknown, path: string, issues: SchemaIssue[]): void {
+function check(
+  root: JsonSchemaNode,
+  node: JsonSchemaNode,
+  value: unknown,
+  path: string,
+  issues: SchemaIssue[],
+  activeRefs: Set<string>,
+): void {
   if (typeof node.$ref === "string") {
-    check(root, resolveRef(root, node.$ref), value, path, issues)
+    if (activeRefs.has(node.$ref)) {
+      issues.push({ path, message: `cyclic $ref ${node.$ref}` })
+      return
+    }
+    activeRefs.add(node.$ref)
+    try {
+      check(root, resolveRef(root, node.$ref), value, path, issues, activeRefs)
+    } finally {
+      activeRefs.delete(node.$ref)
+    }
   }
 
   if (Array.isArray(node.allOf)) {
-    for (const sub of node.allOf) check(root, asNode(sub, "allOf"), value, path, issues)
+    for (const sub of node.allOf) check(root, asNode(sub, "allOf"), value, path, issues, activeRefs)
   }
 
   if (Array.isArray(node.anyOf)) {
@@ -97,6 +116,10 @@ function check(root: JsonSchemaNode, node: JsonSchemaNode, value: unknown, path:
       let pattern = patternCache.get(node.pattern)
       if (!pattern) {
         pattern = new RegExp(node.pattern)
+        if (patternCache.size >= MAX_PATTERN_CACHE) {
+          const oldest = patternCache.keys().next().value
+          if (oldest !== undefined) patternCache.delete(oldest)
+        }
         patternCache.set(node.pattern, pattern)
       }
       if (!pattern.test(value)) {
@@ -134,7 +157,7 @@ function check(root: JsonSchemaNode, node: JsonSchemaNode, value: unknown, path:
     }
     if (node.items !== undefined) {
       const items = asNode(node.items, "items")
-      value.forEach((item, index) => check(root, items, item, `${path}[${index}]`, issues))
+      value.forEach((item, index) => check(root, items, item, `${path}[${index}]`, issues, activeRefs))
     }
   }
 
@@ -151,7 +174,7 @@ function check(root: JsonSchemaNode, node: JsonSchemaNode, value: unknown, path:
     const properties = isObject(node.properties) ? node.properties : {}
     for (const [key, sub] of Object.entries(properties)) {
       if (!Object.prototype.hasOwnProperty.call(value, key)) continue
-      check(root, asNode(sub, `properties.${key}`), value[key], `${path}.${key}`, issues)
+      check(root, asNode(sub, `properties.${key}`), value[key], `${path}.${key}`, issues, activeRefs)
     }
 
     if (node.additionalProperties === false) {
@@ -162,7 +185,7 @@ function check(root: JsonSchemaNode, node: JsonSchemaNode, value: unknown, path:
     } else if (isObject(node.additionalProperties)) {
       for (const key of Object.keys(value)) {
         if (Object.prototype.hasOwnProperty.call(properties, key)) continue
-        check(root, node.additionalProperties, value[key], `${path}.${key}`, issues)
+        check(root, node.additionalProperties, value[key], `${path}.${key}`, issues, activeRefs)
       }
     }
   }
@@ -170,7 +193,7 @@ function check(root: JsonSchemaNode, node: JsonSchemaNode, value: unknown, path:
 
 function conformsNode(root: JsonSchemaNode, node: unknown, value: unknown): boolean {
   const issues: SchemaIssue[] = []
-  check(root, asNode(node, "subschema"), value, "$", issues)
+  check(root, asNode(node, "subschema"), value, "$", issues, new Set())
   return issues.length === 0
 }
 
@@ -180,7 +203,7 @@ function resolveRef(root: JsonSchemaNode, ref: string): JsonSchemaNode {
   let cursor: unknown = root
   for (const raw of ref.slice(2).split("/")) {
     const key = raw.replace(/~1/g, "/").replace(/~0/g, "~")
-    cursor = isObject(cursor) ? cursor[key] : undefined
+    cursor = isObject(cursor) && Object.prototype.hasOwnProperty.call(cursor, key) ? cursor[key] : undefined
     if (cursor === undefined) throw new Error(`validateSchema: unresolvable $ref ${ref}`)
   }
   return asNode(cursor, ref)
@@ -216,12 +239,18 @@ function matchesType(type: unknown, value: unknown): boolean {
   }
 }
 
+function isStrictIsoDate(value: string): boolean {
+  if (!DATE.test(value)) return false
+  const ms = Date.parse(`${value}T00:00:00Z`)
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === value
+}
+
 function matchesFormat(format: string, value: string): boolean {
   switch (format) {
     case "date":
-      return DATE.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
+      return isStrictIsoDate(value)
     case "date-time":
-      return !Number.isNaN(Date.parse(value))
+      return RFC3339_DATE_TIME.test(value) && isStrictIsoDate(value.slice(0, 10)) && !Number.isNaN(Date.parse(value))
     case "uri":
       try {
         const parsed = new URL(value)

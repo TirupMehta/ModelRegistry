@@ -302,14 +302,15 @@ export default function TrafficChart({ series }: { series: AnalyticsPoint[] }) {
   const visitorDotRef = useRef<SVGGElement | null>(null)
 
   const springRef = useRef<HoverSpring | null>(null)
-  if (!springRef.current) springRef.current = createHoverSpring()
-
-  useEffect(() => {
-    if (hover !== null) setLastHover(hover)
-  }, [hover])
+  const getSpring = useCallback(() => {
+    if (!springRef.current) springRef.current = createHoverSpring()
+    return springRef.current
+  }, [])
 
   const showAt = useCallback((index: number | null) => {
+    if (hoverRef.current === index) return
     hoverRef.current = index
+    if (index !== null) setLastHover(index)
     setHover(index)
   }, [])
 
@@ -366,8 +367,8 @@ export default function TrafficChart({ series }: { series: AnalyticsPoint[] }) {
   }, [])
 
   const startSpring = useCallback(() => {
-    const initial = springRef.current
-    if (!initial || initial.raf !== 0) return
+    const initial = getSpring()
+    if (initial.raf !== 0) return
 
     const tick = (now: number) => {
       const state = springRef.current
@@ -406,7 +407,7 @@ export default function TrafficChart({ series }: { series: AnalyticsPoint[] }) {
     }
 
     initial.raf = requestAnimationFrame(tick)
-  }, [applySpring])
+  }, [applySpring, getSpring])
 
   useEffect(() => {
     return () => {
@@ -416,8 +417,7 @@ export default function TrafficChart({ series }: { series: AnalyticsPoint[] }) {
   }, [])
 
   useIsomorphicLayoutEffect(() => {
-    const state = springRef.current
-    if (!state) return
+    const state = getSpring()
     if (!visible || !shownView || !shownVisitor) {
       wasVisibleRef.current = false
       if (state.raf) {

@@ -309,6 +309,7 @@ function unlockOnce() {
  *  ~500ms late while the context resumes and the audio thread spins up.
  *  Silent 10ms buffer + resume; inaudible, ~1ms of work when warm. */
 function primeAudio() {
+  if (!isClickSoundEnabled()) return
   const ac = ensureCtx()
   if (!ac || !master) return
   try {

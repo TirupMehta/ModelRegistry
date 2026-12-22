@@ -207,21 +207,24 @@ export function fitIrt(rawObservations: readonly IrtObservation[], options: IrtO
   const kept = new Map<string, IrtObservation[]>()
   for (const [id, bucket] of [...cohorts.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     const first = bucket.obs[0]
-    const normalized = bucket.obs.map((observation) =>
-      clamp(
-        (observation.rawScore - observation.floorScore) / (observation.ceilingScore - observation.floorScore),
-        0.005,
-        0.995,
-      ),
-    )
+    const validBounds = first.ceilingScore > first.floorScore
+    const normalized = validBounds
+      ? bucket.obs.map((observation) => {
+          const span = observation.ceilingScore - observation.floorScore
+          return clamp((observation.rawScore - observation.floorScore) / (span > 0 ? span : 1), 0.005, 0.995)
+        })
+      : []
     const atCeiling = normalized.filter((value) => value >= CEILING_CUT).length
     const ceilingShare = normalized.length > 0 ? atCeiling / normalized.length : 0
     const newest = bucket.obs.map((observation) => observation.evaluatedAt).sort().at(-1) ?? asOf
-    const stale = daysBetween(newest, asOf) > STALE_AFTER_DAYS
+    const ageDays = daysBetween(newest, asOf)
+    const stale = !Number.isFinite(ageDays) || ageDays > STALE_AFTER_DAYS
 
     let status: CohortStatus = "kept"
     if (bucket.obs.every((observation) => observation.sourceTier === "tier3_legacy")) status = "legacy"
-    else if (bucket.models.size < MIN_COHORT) status = "insufficient_overlap"
+    else if (!validBounds || bucket.obs.some((observation) => observation.ceilingScore <= observation.floorScore)) {
+      status = "saturated"
+    } else if (bucket.models.size < MIN_COHORT) status = "insufficient_overlap"
     else if (stale) status = "stale"
     else if (ceilingShare > SATURATION_SHARE) status = "saturated"
 

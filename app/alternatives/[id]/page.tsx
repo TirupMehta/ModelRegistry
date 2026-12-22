@@ -5,6 +5,7 @@ import Header from "@/components/header"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { safeJsonLd } from "@/lib/utils"
+import { activePromo } from "@/lib/promo"
 import { SITE, breadcrumbList, compareHref, faqPage, isComparablePair } from "@/lib/seo"
 import { buildAlternatives, hasAlternatives, type AlternativeRow } from "@/lib/alternatives"
 import { ArrowLeft } from "lucide-react"
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   )
 }
 
-function Table({ caption, rows, self }: { caption: string; rows: AlternativeRow[]; self: AlternativeRow }) {
+function Table({ caption, rows, self, today }: { caption: string; rows: AlternativeRow[]; self: AlternativeRow; today: string }) {
   if (rows.length === 0) return null
   return (
     <section className="mb-10">
@@ -75,6 +76,12 @@ function Table({ caption, rows, self }: { caption: string; rows: AlternativeRow[
                 </th>
                 <td className="py-3 pr-3 text-right text-body tabular-nums text-fg">
                   {usd(r.model.pricing.input)} / {usd(r.model.pricing.output)}
+                  {(() => {
+                    const promo = activePromo(r.model, today)
+                    return promo ? (
+                      <span className="block text-caption text-fg-muted">ends {promo.endsAt}</span>
+                    ) : null
+                  })()}
                 </td>
                 <td className="py-3 pr-3 text-right text-body tabular-nums text-fg">{r.index ?? "not measured"}</td>
                 <td className="py-3 text-right text-small">
@@ -103,6 +110,7 @@ export default async function AlternativesPage({ params }: { params: Promise<{ i
   const url = `${SITE}/alternatives/${id}`
   const { self } = view
 
+  const today = new Date().toISOString().slice(0, 10)
   const lead = view.bestSwap
     ? `${view.bestSwap.model.name} is the closest swap for ${model.name}: it scores ${view.bestSwap.index} against ${self.index} on the independent Intelligence Index and costs ${usd(view.bestSwap.blended)} against ${usd(self.blended)} per 1M tokens (3:1 input to output blend).`
     : view.cheaper[0]
@@ -189,9 +197,9 @@ export default async function AlternativesPage({ params }: { params: Promise<{ i
 
         <p id="answer" className="mb-8 max-w-2xl text-title leading-7 text-fg-strong">{lead}</p>
 
-        <Table caption="Cheaper options" rows={view.cheaper} self={self} />
-        <Table caption="Options that score higher" rows={view.stronger} self={self} />
-        <Table caption="Open-weights options" rows={view.open} self={self} />
+        <Table caption="Cheaper options" rows={view.cheaper} self={self} today={today} />
+        <Table caption="Options that score higher" rows={view.stronger} self={self} today={today} />
+        <Table caption="Open-weights options" rows={view.open} self={self} today={today} />
 
         <p className="mb-8 text-small leading-6 text-fg-muted">
           Prices are lab list prices. The Intelligence Index is run by one independent evaluator with the same tasks for every

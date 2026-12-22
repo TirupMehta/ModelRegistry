@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { apiError } from "@/lib/api-errors"
 import { modelsData } from "@/data/models"
 import { openRouterModelIds } from "@/data/provider-catalog"
+import { safeDecodeURIComponent } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
@@ -21,7 +22,16 @@ function numberOrNull(value: unknown): number | null {
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params
+  const { id: rawId } = await params
+  const decoded = safeDecodeURIComponent(rawId ?? "")
+  if (decoded === null) {
+    return apiError({
+      status: 400,
+      code: "bad_request",
+      message: "Model id contains invalid percent-encoding.",
+    })
+  }
+  const id = decoded.trim()
   const model = modelsData.find((item) => item.id.toLowerCase() === id.toLowerCase())
   if (!model) {
     return apiError({
@@ -33,7 +43,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   }
 
   const providerModelId = openRouterModelIds[model.id]
-  const headers = { "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600" }
+  const cors = { "Access-Control-Allow-Origin": "*" }
+  const headers = { ...cors, "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600" }
+  const errorHeaders = { ...cors, "Cache-Control": "no-store" }
   if (!providerModelId) {
     return NextResponse.json({ status: "unmapped", modelId: model.id, provider: "OpenRouter", endpoints: [] }, { headers })
   }
@@ -48,7 +60,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     )
     if (!response.ok) {
       const status = response.status === 404 ? "no_endpoints" : "lookup_failed"
-      return NextResponse.json({ status, modelId: model.id, provider: "OpenRouter", checkedAt, endpoints: [] }, { headers })
+      return NextResponse.json(
+        { status, modelId: model.id, provider: "OpenRouter", checkedAt, endpoints: [] },
+        { headers: status === "lookup_failed" ? errorHeaders : headers },
+      )
     }
 
     const payload = await response.json()
@@ -80,7 +95,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       endpoints: endpoints.slice(0, 8),
     }, { headers })
   } catch {
-    return NextResponse.json({ status: "lookup_failed", modelId: model.id, provider: "OpenRouter", checkedAt, endpoints: [] }, { headers })
+    return NextResponse.json(
+      { status: "lookup_failed", modelId: model.id, provider: "OpenRouter", checkedAt, endpoints: [] },
+      { headers: errorHeaders },
+    )
   } finally {
     clearTimeout(timeout)
   }

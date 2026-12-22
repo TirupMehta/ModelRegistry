@@ -1,7 +1,7 @@
 import { buildAgentCard, discoveryHeaders } from "@/lib/agent-discovery"
 
 export const runtime = "nodejs"
-export const dynamic = "force-dynamic"
+export const dynamic = "force-static"
 
 /**
  * A2A agent card (protocol 0.3): one document naming the site, its docs,

@@ -79,7 +79,7 @@ export function currentSuccessor(model: ModelItem, models: ModelItem[]): ModelIt
   const seen = new Set<string>([model.id])
   let cursor = model.supersededBy ? byId.get(model.supersededBy) : undefined
   while (cursor && !seen.has(cursor.id)) {
-    if (!cursor.supersededBy) return cursor
+    if (!cursor.supersededBy) return isRetired(cursor) ? null : cursor
     seen.add(cursor.id)
     cursor = byId.get(cursor.supersededBy)
   }

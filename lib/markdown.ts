@@ -1,12 +1,10 @@
 import { companies } from "@/data/companies"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
-import fs from "node:fs"
-import path from "node:path"
 import snapshotManifestJson from "@/public/verify/manifest.json"
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/site"
 import { REPO_URL } from "@/lib/github"
-import { formatPriceLong, isUsdPriced, priceSymbol } from "@/lib/utils"
+import { formatPriceLong, isUsdPriced, priceSymbol, safeDecodeURIComponent } from "@/lib/utils"
 import { activePromo } from "@/lib/promo"
 import { CONTESTED_SPREAD, MIN_TESTS_FOR_STANDING, STANDING_VERSION } from "@/lib/standing"
 import { buildIndependentStanding } from "@/lib/independent"
@@ -193,23 +191,43 @@ function docsDocument(): MarkdownDocument {
   )
   const sampleSourceUrl =
     sampleFlagship?.sources?.[0]?.url ?? sampleFlagship?.links?.announcement ?? ""
-  const sampleResponse = `{
-  "status": "success",
-  "total": ${modelsData.length},
-  "updatedAt": "${datasetRevision.revisedAt}",
-  "datasetVersion": "${datasetRevision.datasetVersion}",
-  "metadata": { "registry": "ModelRegistry", "license": "Open Data / MIT" },
-  "companies": [{ "id": "openai", "page": "/companies/openai",
-    "latestFlagship": "${openaiFlagship?.name ?? ""}", "latestCheckpoint": "${openaiCheckpoint?.name ?? ""}" }],
-  "models": [{
-    "id": "${sampleFlagship?.id ?? ""}",
-    "name": "${sampleFlagship?.name ?? ""}",
-    "releaseDate": "${sampleFlagship?.releaseDate ?? ""}",
-    "pricing": { "input": ${sampleFlagship?.pricing.input ?? 0}, "output": ${sampleFlagship?.pricing.output ?? 0} },
-    "verificationStatus": "${sampleFlagship?.verificationStatus ?? ""}",
-    "sources": [{ "url": "${sampleSourceUrl}", "sourceType": "${sampleFlagship?.sources?.[0]?.sourceType ?? "announcement"}" }]
-  }]
-}`
+  const sampleResponse = JSON.stringify(
+    {
+      status: "success",
+      total: modelsData.length,
+      updatedAt: datasetRevision.revisedAt,
+      datasetVersion: datasetRevision.datasetVersion,
+      metadata: { registry: "ModelRegistry", license: "Open Data / MIT" },
+      companies: [
+        {
+          id: "openai",
+          page: "/companies/openai",
+          latestFlagship: openaiFlagship?.name ?? "",
+          latestCheckpoint: openaiCheckpoint?.name ?? "",
+        },
+      ],
+      models: [
+        {
+          id: sampleFlagship?.id ?? "",
+          name: sampleFlagship?.name ?? "",
+          releaseDate: sampleFlagship?.releaseDate ?? "",
+          pricing: {
+            input: sampleFlagship?.pricing.input ?? 0,
+            output: sampleFlagship?.pricing.output ?? 0,
+          },
+          verificationStatus: sampleFlagship?.verificationStatus ?? "",
+          sources: [
+            {
+              url: sampleSourceUrl,
+              sourceType: sampleFlagship?.sources?.[0]?.sourceType ?? "announcement",
+            },
+          ],
+        },
+      ],
+    },
+    null,
+    2,
+  )
   const body = `# ModelRegistry API Reference
 
 Free, unauthenticated, read-only REST API for the open frontier AI model
@@ -689,7 +707,7 @@ linked primary source for the number itself.
 }
 
 function companyDocument(id: string): MarkdownDocument | null {
-  const company = companies[id]
+  const company = Object.hasOwn(companies, id) ? companies[id] : undefined
   if (!company) return null
   const owned = modelsData
     .filter((m) => m.companyId === company.id)
@@ -1411,7 +1429,7 @@ ${
 ${story.rows
   .map(
     (row) =>
-      `| [${row.model.name}](${SITE_URL}/models/${row.model.id}) | ${row.model.companyName} | ${row.index} | $${row.costPerTask.toFixed(2)} | ${row.minutesPerTask} | ${Math.round(row.pointsPerDollar * 100) / 100} | ${row.onFrontier ? "yes" : "no"} |`
+      `| [${row.model.name}](${SITE_URL}/models/${row.model.id}) | ${row.model.companyName} | ${row.index} | $${row.costPerTask.toFixed(2)} | ${row.minutesPerTask ?? "-"} | ${Math.round(row.pointsPerDollar * 100) / 100} | ${row.onFrontier ? "yes" : "no"} |`
   )
   .join("\n")}
 
@@ -1666,8 +1684,7 @@ ${resourceLinks("/trust")}
  * reported as a fact rather than as an empty table.
  */
 function verifyDocument(): MarkdownDocument {
-  const read = (rel: string) => path.join(process.cwd(), "public", "verify", rel)
-  let manifest: {
+  const manifest = (snapshotManifestJson ?? null) as {
     snapshotVersion: string
     schemaVersion: string
     datasetVersion: string
@@ -1677,19 +1694,8 @@ function verifyDocument(): MarkdownDocument {
     canonicalDataset: { sha256: string; records: number }
     scores: { sha256: string; methodVersion: string; models: number }
     rootSha256: string
-  } | null = null
-  let signed = false
-  try {
-    manifest = JSON.parse(fs.readFileSync(read("manifest.json"), "utf8"))
-    signed = fs.existsSync(read("manifest.sig"))
-  } catch {
-    // Workers (OpenNext) has no filesystem for public/: fall back to the
-    // same committed manifest bundled at build time. The signature file is
-    // committed alongside it (scripts/sign-snapshot.mjs regenerates both),
-    // so a bundled manifest means a signed one.
-    manifest = (snapshotManifestJson ?? null) as NonNullable<typeof manifest>
-    signed = manifest !== null
-  }
+  } | null
+  const signed = manifest !== null
 
   if (!manifest) {
     return {
@@ -1930,7 +1936,7 @@ ${resourceLinks(path)}
 }
 
 function notFoundDocument(path: string, reason?: string): MarkdownDocument {
-  const safePath = path.replace(/[\r\n]/g, "").slice(0, 200)
+  const safePath = path.replace(/[\r\n`]/g, "").slice(0, 200)
   const body = `# 404 - Page not found
 
 \`${safePath}\` is not a route on ${SITE_NAME}. ${reason ?? "Nothing is published at this path."}
@@ -1994,26 +2000,29 @@ export function renderMarkdown(pathname: string): MarkdownDocument {
 
   const modelMatch = /^\/models\/([^/]+)$/.exec(path)
   if (modelMatch) {
-    const doc = modelDocument(decodeURIComponent(modelMatch[1]))
+    const id = safeDecodeURIComponent(modelMatch[1])
+    const doc = id ? modelDocument(id) : null
     return withLlmsDirective(doc ?? notFoundDocument(path, "No tracked model has that id."))
   }
 
   const companyMatch = /^\/companies\/([^/]+)$/.exec(path)
   if (companyMatch) {
-    const doc = companyDocument(decodeURIComponent(companyMatch[1]))
+    const id = safeDecodeURIComponent(companyMatch[1])
+    const doc = id ? companyDocument(id) : null
     return withLlmsDirective(doc ?? notFoundDocument(path, "No tracked laboratory has that id."))
   }
 
   const bestMatch = /^\/best\/([^/]+)$/.exec(path)
   if (bestMatch) {
-    const slug = decodeURIComponent(bestMatch[1])
-    const doc = specialistBoardDocument(slug) ?? bestTaskDocument(slug)
+    const slug = safeDecodeURIComponent(bestMatch[1])
+    const doc = slug ? (specialistBoardDocument(slug) ?? bestTaskDocument(slug)) : null
     return withLlmsDirective(doc ?? notFoundDocument(path, "No best-by-task page has that slug."))
   }
 
   const compareMatch = /^\/compare\/([^/]+)$/.exec(path)
   if (compareMatch) {
-    const doc = compareDocument(decodeURIComponent(compareMatch[1]))
+    const slug = safeDecodeURIComponent(compareMatch[1])
+    const doc = slug ? compareDocument(slug) : null
     return withLlmsDirective(
       doc ?? notFoundDocument(path, "That comparison is not published, or the pair is no longer comparable.")
     )

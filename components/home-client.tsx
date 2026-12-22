@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect } from "react"
+import { useState, useMemo, useEffect, useCallback } from "react"
 import Link from "next/link"
 import TextWithBlur from "@/components/text-with-blur"
 import ModelDetailsModal from "@/components/model-details-modal"
@@ -10,6 +10,7 @@ import { datasetRevision } from "@/data/revision"
 import { formatDate, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
 import { folioFor, newestReleaseMonth } from "@/lib/registry"
 import { selectFeedback, tapFeedback, successFeedback } from "@/lib/feedback"
+import { useCopy } from "@/lib/use-copy"
 import { ArrowUpRight, Copy, Check, X, Search, SearchX } from "lucide-react"
 import ModelFilterControls from "@/components/model-filter-controls"
 import dynamic from "next/dynamic"
@@ -19,7 +20,12 @@ import type { Card as DemoCard } from "@/components/stageshow/record-demo-cards"
 // first HTML, so it keeps server rendering and only its JS moves to its own
 // chunk. The stage-show kit then never runs on pages that do not show it.
 const RecordDemo = dynamic(() => import("@/components/stageshow/record-demo"))
-import { DEFAULT_MODEL_FILTERS, filterModels, type ModelFilters } from "@/lib/model-filters"
+import { DEFAULT_MODEL_FILTERS, filterModels, hasActiveModelFilters, type ModelFilters } from "@/lib/model-filters"
+
+const COMPANY_ORDER = new Map(Object.keys(companies).map((id, idx) => [id, idx]))
+// What the server renders and the first client render agrees on; the real date
+// replaces it after mount, so "new" never freezes at the last data update.
+const REVISION_NOW_MS = Date.parse(`${datasetRevision.revisedAt}T23:59:59Z`)
 
 type ViewTab = "flagships" | "latest-drops" | "open-weights" | "visual" | "all"
 
@@ -56,7 +62,7 @@ function compactContext(tokens: number | undefined, fallback: string): string {
   return String(tokens)
 }
 
-function isNewDrop(releaseDate: string, now: number = Date.now()): boolean {
+function isNewDrop(releaseDate: string, now: number): boolean {
   const t = new Date(releaseDate).getTime()
   if (Number.isNaN(t)) return false
   const diffDays = (now - t) / (1000 * 60 * 60 * 24)
@@ -69,8 +75,12 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
   const [filters, setFilters] = useState<ModelFilters>(DEFAULT_MODEL_FILTERS)
   const [activeModalModel, setActiveModalModel] = useState<ModelListItem | null>(null)
   const modalFolio = folioFor(activeModalModel, models)
-  const [curlCopied, setCurlCopied] = useState(false)
+  const closeModal = useCallback(() => setActiveModalModel(null), [])
+  const { copied: curlCopied, copy: copyCurl } = useCopy(2000)
   const [showAll, setShowAll] = useState(false)
+  const [urlRead, setUrlRead] = useState(false)
+  const [now, setNow] = useState(REVISION_NOW_MS)
+  useEffect(() => setNow(Date.now()), [])
 
   const handleTab = (tab: ViewTab) => {
     // Fire on every tap, even re-tapping the active tab - a button that
@@ -91,16 +101,10 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
     const handleUrlQuery = () => {
       const params = new URLSearchParams(window.location.search)
       const modelId = params.get("model")
-      if (modelId) {
-        const found = models.find((m) => m.id === modelId)
-        if (found) {
-          setActiveModalModel(found)
-        }
-      }
-      const q = params.get("q")
-      if (q) {
-        setSearchQuery(q)
-      }
+      const found = modelId ? models.find((m) => m.id === modelId) ?? null : null
+      setActiveModalModel(found)
+      setSearchQuery(params.get("q") ?? "")
+      setUrlRead(true)
     }
 
     handleUrlQuery()
@@ -108,8 +112,9 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
     return () => window.removeEventListener("popstate", handleUrlQuery)
   }, [models])
 
-  // Sync query parameter with modal state
+  // Sync query parameter with modal state (after initial URL read so ?model= is never wiped on mount).
   useEffect(() => {
+    if (!urlRead) return
     const url = new URL(window.location.href)
     if (activeModalModel) {
       url.searchParams.set("model", activeModalModel.id)
@@ -118,26 +123,34 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
       url.searchParams.delete("model")
       window.history.replaceState(null, "", url.pathname + (url.search ? url.search : ""))
     }
-  }, [activeModalModel])
+  }, [activeModalModel, urlRead])
 
   // Global keyboard shortcut: press "/" to focus search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.key === "/" &&
-        document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA"
-      ) {
+      const active = document.activeElement as HTMLElement | null
+      const inEditable =
+        active?.tagName === "INPUT" ||
+        active?.tagName === "TEXTAREA" ||
+        active?.tagName === "SELECT" ||
+        active?.isContentEditable
+      if (e.key === "/" && !inEditable) {
         e.preventDefault()
         document.getElementById("models-search-input")?.focus()
-      } else if (e.key === "Escape" && searchQuery) {
+      } else if (
+        e.key === "Escape" &&
+        !e.defaultPrevented &&
+        !activeModalModel &&
+        searchQuery &&
+        !document.querySelector('[role="dialog"][aria-modal="true"]')
+      ) {
         setSearchQuery("")
       }
     }
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [searchQuery])
+  }, [searchQuery, activeModalModel])
 
   // Filter models based on tab & query.
   // New Drops is a purely datewise feed: released in the last
@@ -153,7 +166,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
         // Flagships tab is the LLM-frontier landing strip: company flagships
         // except pure video generators (they live under the Visual tab).
         if (activeTab === "flagships" && (!model.isCompanyFlagship || model.category === "video")) return false
-        if (activeTab === "latest-drops" && !isNewDrop(model.releaseDate)) return false
+        if (activeTab === "latest-drops" && !isNewDrop(model.releaseDate, now)) return false
         if (activeTab === "open-weights" && !model.openWeights) return false
         if (activeTab === "visual" && model.category !== "image" && model.category !== "video") return false
       }
@@ -172,19 +185,21 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
     const refined = filterModels(filtered, filters)
     if (filters.sort === "default" && activeTab === "flagships") {
-      refined.sort((a, b) => Object.keys(companies).indexOf(a.companyId) - Object.keys(companies).indexOf(b.companyId))
+      refined.sort(
+        (a, b) =>
+          (COMPANY_ORDER.get(a.companyId) ?? Number.MAX_SAFE_INTEGER) -
+          (COMPANY_ORDER.get(b.companyId) ?? Number.MAX_SAFE_INTEGER),
+      )
     }
     if (filters.sort === "default" && activeTab === "latest-drops") {
       refined.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
     }
 
     return refined
-  }, [activeTab, searchQuery, filters, models])
+  }, [activeTab, searchQuery, filters, models, now])
 
   // Searching or filtering means the visitor asked for matches, so show them all.
-  const narrowed =
-    searchQuery.trim() !== "" ||
-    Object.values(filters).some((value) => value !== "all" && value !== "" && value !== "default")
+  const narrowed = searchQuery.trim() !== "" || hasActiveModelFilters(filters)
   const collapsed = !showAll && !narrowed && filteredModels.length > COLLAPSED_COUNT + 2
 
   // The hero states how much of the dataset can be traced back to a source.
@@ -197,21 +212,30 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
   const counts = useMemo(() => {
     return {
       flagships: models.filter((m) => m.isCompanyFlagship && m.category !== "video").length,
-      latestDrops: models.filter((m) => isNewDrop(m.releaseDate)).length,
+      latestDrops: models.filter((m) => isNewDrop(m.releaseDate, now)).length,
       openWeights: models.filter((m) => m.openWeights).length,
       visual: models.filter((m) => m.category === "image" || m.category === "video").length,
       all: models.length,
     }
+  }, [models, now])
+
+  // Precompute newest specialized drop per company once instead of sorting per card.
+  const latestDropByCompany = useMemo(() => {
+    const map = new Map<string, ModelListItem[]>()
+    for (const model of models) {
+      if (!model.isLatestCheckpoint) continue
+      const list = map.get(model.companyId)
+      if (list) list.push(model)
+      else map.set(model.companyId, [model])
+    }
+    for (const list of map.values()) {
+      list.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
+    }
+    return map
   }, [models])
 
-  // Check if a flagship has a specialized newest drop (newest by releaseDate)
-  const getSpecializedDrop = (companyId: string, currentId: string) => {
-    return models
-      .filter(
-        (m) => m.companyId === companyId && m.isLatestCheckpoint && m.id !== currentId
-      )
-      .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))[0]
-  }
+  const getSpecializedDrop = (companyId: string, currentId: string) =>
+    latestDropByCompany.get(companyId)?.find((m) => m.id !== currentId)
 
   // Crawler-facing copy stays accurate as labs and releases are added.
   const labNames = Object.values(companies)
@@ -350,7 +374,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search models"
-                className="no-native-clear h-9 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] pl-8 pr-16 text-small font-sans text-fg-strong transition-colors duration-150 placeholder:text-fg-muted focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/20 disabled:cursor-not-allowed disabled:opacity-60"
+                className="no-native-clear h-9 w-full rounded-lg border border-[var(--field-edge)] bg-[var(--surface-field)] pl-8 pr-20 text-small font-sans text-fg-strong transition-colors duration-150 placeholder:text-fg-muted focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/20 disabled:cursor-not-allowed disabled:opacity-60"
               />
               <ModelFilterControls
                 filters={filters}
@@ -373,7 +397,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
           </div>
           {/* The rule closes the count only where the list is a ledger; above lg the rows are cards, and a rule a few pixels over a rounded card looks like a mistake. */}
           <div className="mb-1 flex items-center justify-between pb-2 pt-2 lg:rule-b lg:pb-3">
-            <p className="text-small font-sans tabular-nums text-fg-muted">
+            <p aria-live="polite" className="text-small font-sans tabular-nums text-fg-muted">
               {collapsed
                 ? `Showing ${COLLAPSED_COUNT} of ${filteredModels.length} models`
                 : `${filteredModels.length} ${filteredModels.length === 1 ? "model" : "models"} shown`}
@@ -401,7 +425,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                   ? `Nothing found for "${searchQuery.trim()}". Try a lab, model, or capability.`
                   : "Try a different tab - the full index is one click away."}
               </p>
-              {(searchQuery.trim() || activeTab !== "all" || Object.values(filters).some((value) => value !== "all" && value !== "" && value !== "default")) && (
+              {(searchQuery.trim() || activeTab !== "all" || hasActiveModelFilters(filters)) && (
                 <button
                   onClick={() => {
                     tapFeedback()
@@ -600,11 +624,9 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
               <li>
                 <button
                   type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText("curl -s https://modelregistry.tirup.in/latest")
-                    successFeedback()
-                    setCurlCopied(true)
-                    setTimeout(() => setCurlCopied(false), 2000)
+                  onClick={async () => {
+                    const ok = await copyCurl("curl -s https://modelregistry.tirup.in/latest")
+                    if (ok) successFeedback()
                   }}
                   className="tile-link group block h-full w-full cursor-pointer px-3.5 py-3 text-left"
                 >
@@ -627,7 +649,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
       {/* Technical Spec Inspection Drawer */}
       <ModelDetailsModal
         model={activeModalModel}
-        onClose={() => setActiveModalModel(null)}
+        onClose={closeModal}
         folio={modalFolio.folio}
         folioId={modalFolio.folioId}
       />

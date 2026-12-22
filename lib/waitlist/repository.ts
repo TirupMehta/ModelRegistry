@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm"
 import { getDb } from "@/lib/db"
 import { waitlistRateLimits, waitlistSignups } from "@/lib/db/schema"
+import { readEnv } from "@/lib/env"
 
 /**
  * Database access for the waitlist. Route handlers never build SQL, and nothing
@@ -8,9 +9,20 @@ import { waitlistRateLimits, waitlistSignups } from "@/lib/db/schema"
  * export without dragging request plumbing along.
  */
 
+function readPositiveInt(name: string, fallback: number): number {
+  const raw = readEnv(name)
+  if (!raw || !/^\d+$/.test(raw)) return fallback
+  const n = Number(raw)
+  return Number.isSafeInteger(n) && n > 0 ? n : fallback
+}
+
 /** Fine for a public one-field form: a person will not submit 10 times. */
-const RATE_LIMIT_WINDOW_SECONDS = Number(process.env.WAITLIST_RATE_LIMIT_WINDOW_SECONDS ?? 600)
-const RATE_LIMIT_MAX_ATTEMPTS = Number(process.env.WAITLIST_RATE_LIMIT_MAX ?? 10)
+function rateLimitConfig() {
+  return {
+    windowSeconds: readPositiveInt("WAITLIST_RATE_LIMIT_WINDOW_SECONDS", 600),
+    maxAttempts: readPositiveInt("WAITLIST_RATE_LIMIT_MAX", 10),
+  }
+}
 
 export type SignupOutcome = "inserted" | "duplicate"
 
@@ -55,17 +67,18 @@ export type RateLimitDecision = {
  */
 export async function consumeRateLimit(keyHash: string): Promise<RateLimitDecision> {
   const db = getDb()
+  const { windowSeconds, maxAttempts } = rateLimitConfig()
 
   const result = await db.execute(sql`
     insert into ${waitlistRateLimits} (key_hash, window_start, attempts)
     values (${keyHash}, now(), 1)
     on conflict (key_hash) do update set
       attempts = case
-        when ${waitlistRateLimits.windowStart} < now() - (${RATE_LIMIT_WINDOW_SECONDS} * interval '1 second') then 1
+        when ${waitlistRateLimits.windowStart} < now() - (${windowSeconds} * interval '1 second') then 1
         else ${waitlistRateLimits.attempts} + 1
       end,
       window_start = case
-        when ${waitlistRateLimits.windowStart} < now() - (${RATE_LIMIT_WINDOW_SECONDS} * interval '1 second') then now()
+        when ${waitlistRateLimits.windowStart} < now() - (${windowSeconds} * interval '1 second') then now()
         else ${waitlistRateLimits.windowStart}
       end
     returning attempts
@@ -73,8 +86,8 @@ export async function consumeRateLimit(keyHash: string): Promise<RateLimitDecisi
 
   const attempts = readRows<{ attempts: number }>(result)[0]?.attempts ?? 1
   return {
-    allowed: attempts <= RATE_LIMIT_MAX_ATTEMPTS,
-    retryAfterSeconds: RATE_LIMIT_WINDOW_SECONDS,
+    allowed: attempts <= maxAttempts,
+    retryAfterSeconds: windowSeconds,
   }
 }
 

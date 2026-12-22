@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server"
 import { modelsData } from "@/data/models"
 import { companies } from "@/data/companies"
+import { formatPriceCompact } from "@/lib/utils"
+import { activePromo } from "@/lib/promo"
 
 export const dynamic = "force-dynamic"
 
@@ -53,9 +55,10 @@ export async function GET(req: NextRequest) {
 </svg>`
 
     return new Response(svg, {
+      status: 404,
       headers: {
         "Content-Type": "image/svg+xml; charset=utf-8",
-        "Cache-Control": "public, max-age=1800, s-maxage=86400, stale-while-revalidate=86400",
+        "Cache-Control": "public, s-maxage=300",
       },
     })
   }
@@ -71,7 +74,12 @@ export async function GET(req: NextRequest) {
     rightText = model.contextWindow.replace(" tokens", "")
   } else if (type === "pricing") {
     leftText = model.name.toUpperCase()
-    rightText = model.openWeights ? "FREE / OPEN" : `${model.pricingCurrency === "INR" ? "₹" : model.pricingCurrency === "CNY" ? "¥" : "$"}${model.pricing.input}/M`
+    const compact = formatPriceCompact(model)
+    const unit = model.pricingUnit ? `/${model.pricingUnit.replace(/^per /, "")}` : "/M"
+    const promo = activePromo(model, new Date().toISOString().slice(0, 10))
+    rightText = model.openWeights
+      ? "FREE / OPEN"
+      : `${compact}${compact === "Free" ? "" : unit}${promo ? ` (until ${promo.endsAt})` : ""}`
   } else if (type === "status") {
     leftText = model.name.toUpperCase()
     rightText = model.statusBadge

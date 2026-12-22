@@ -13,6 +13,8 @@ import { modelsData, type ModelItem } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { renderMarkdown } from "@/lib/markdown"
 import { SITE_URL } from "@/lib/site"
+import { toPublicModel } from "@/lib/verification"
+import { isIsoCalendarDate } from "@/lib/utils"
 
 export type McpToolResult = { text: string; isError: boolean }
 
@@ -243,10 +245,13 @@ function labSummary(company: Company) {
   }
 }
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
-
-function isValidDate(value: string): boolean {
-  return DATE_RE.test(value) && !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime())
+function parseStrictInt(value: unknown): number | null {
+  if (typeof value === "number") return Number.isInteger(value) ? value : null
+  if (typeof value === "string" && /^\d+$/.test(value)) {
+    const parsed = Number(value)
+    return Number.isSafeInteger(parsed) ? parsed : null
+  }
+  return null
 }
 
 /* --------------------------------------------------------------- tool run */
@@ -272,13 +277,19 @@ export async function callTool(name: string, args: Record<string, unknown> | und
       const DEFAULT_LIMIT = 100
       let limit = DEFAULT_LIMIT
       if (params.limit !== undefined) {
-        const parsed = typeof params.limit === "number" ? params.limit : Number.parseInt(String(params.limit), 10)
-        if (Number.isInteger(parsed) && parsed >= 1) limit = Math.min(parsed, MAX_LIMIT)
+        const parsed = parseStrictInt(params.limit)
+        if (parsed === null || parsed < 1) {
+          return toolErrorResult("invalid_params", "'limit' must be an integer >= 1.", "1-500; the default is 100.")
+        }
+        limit = Math.min(parsed, MAX_LIMIT)
       }
       let offset = 0
       if (params.offset !== undefined) {
-        const parsed = typeof params.offset === "number" ? params.offset : Number.parseInt(String(params.offset), 10)
-        if (Number.isInteger(parsed) && parsed >= 0) offset = parsed
+        const parsed = parseStrictInt(params.offset)
+        if (parsed === null || parsed < 0) {
+          return toolErrorResult("invalid_params", "'offset' must be an integer >= 0.", "Non-negative integer offset.")
+        }
+        offset = parsed
       }
       const page = filtered.slice(offset, offset + limit)
       return {
@@ -306,7 +317,7 @@ export async function callTool(name: string, args: Record<string, unknown> | und
           "Try list_models first, or pass a stable kebab-case id such as 'gpt-6-1-sol'."
         )
       }
-      const model = modelsData.find((m) => m.id === id)
+      const model = modelsData.find((m) => m.id.toLowerCase() === id.toLowerCase())
       if (!model) {
         return toolErrorResult(
           "model_not_found",
@@ -321,9 +332,9 @@ export async function callTool(name: string, args: Record<string, unknown> | und
           datasetVersion: datasetRevision.datasetVersion,
           updatedAt: datasetRevision.revisedAt,
           model: {
-            ...model,
-            page: `https://modelregistry.tirup.in/models/${model.id}`,
-            methodology: "https://modelregistry.tirup.in/methodology",
+            ...toPublicModel(model),
+            page: `${SITE_URL}/models/${model.id}`,
+            methodology: `${SITE_URL}/methodology`,
           },
         }),
       }
@@ -345,7 +356,7 @@ export async function callTool(name: string, args: Record<string, unknown> | und
 
     case "get_changes": {
       const since = params.since
-      if (typeof since !== "string" || !isValidDate(since)) {
+      if (typeof since !== "string" || !isIsoCalendarDate(since)) {
         return toolErrorResult(
           "invalid_params",
           `'since' must be a valid YYYY-MM-DD date (got ${JSON.stringify(since) ?? "undefined"}).`,
@@ -353,7 +364,7 @@ export async function callTool(name: string, args: Record<string, unknown> | und
         )
       }
       const untilRaw = params.until
-      if (untilRaw !== undefined && (typeof untilRaw !== "string" || !isValidDate(untilRaw))) {
+      if (untilRaw !== undefined && (typeof untilRaw !== "string" || !isIsoCalendarDate(untilRaw))) {
         return toolErrorResult("invalid_params", `'until' must be a valid YYYY-MM-DD date (got ${JSON.stringify(untilRaw)}).`, "Optional inclusive upper bound.")
       }
       const until = typeof untilRaw === "string" ? untilRaw : null
@@ -364,9 +375,8 @@ export async function callTool(name: string, args: Record<string, unknown> | und
       const DEFAULT_LIMIT = 100
       let limit = DEFAULT_LIMIT
       if (params.limit !== undefined) {
-        const parsed =
-          typeof params.limit === "number" ? params.limit : Number.parseInt(String(params.limit), 10)
-        if (!Number.isInteger(parsed) || parsed < 1) {
+        const parsed = parseStrictInt(params.limit)
+        if (parsed === null || parsed < 1) {
           return toolErrorResult("invalid_params", "'limit' must be an integer >= 1.", "1-500; the default is 100.")
         }
         limit = Math.min(parsed, MAX_LIMIT)

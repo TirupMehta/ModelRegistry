@@ -1,4 +1,4 @@
-import type { ModelItem } from "@/data/models"
+import type { ModelCore } from "@/lib/model-list"
 
 /**
  * Quickstart snippets shown on a model page.
@@ -26,17 +26,17 @@ const PLACEHOLDER = "<provider-model-id>"
 const PROMPT = "Explain quantum error correction in two sentences."
 
 /** Models whose provider API takes a chat or text-generation request. */
-function isChatModel(model: ModelItem): boolean {
+function isChatModel(model: ModelCore): boolean {
   if (model.pricingUnit) return false
   if (model.category === "audio" || model.category === "image" || model.category === "video") return false
   return model.categoryLabel !== "Decision Model"
 }
 
-function docsHint(model: ModelItem): string {
+function docsHint(model: ModelCore): string {
   return model.links.apiDocs ?? model.links.announcement ?? "the provider documentation linked on this page"
 }
 
-function pythonSnippet(model: ModelItem, apiId: string | null, verifiedIds: string[]): ModelSnippet {
+function pythonSnippet(model: ModelCore, apiId: string | null, verifiedIds: string[]): ModelSnippet {
   const id = apiId ?? PLACEHOLDER
   const hasVerifiedId = Boolean(apiId && verifiedIds.includes(apiId))
 
@@ -151,7 +151,7 @@ print(response.choices[0].message.content)`,
   }
 }
 
-function localSnippet(model: ModelItem): ModelSnippet {
+function localSnippet(model: ModelCore): ModelSnippet {
   if (!model.openWeights) {
     return {
       id: "local",
@@ -182,7 +182,7 @@ vllm serve ${repo} --tensor-parallel-size 4`,
   }
 }
 
-export function buildModelSnippets(model: ModelItem, verifiedApiIds: readonly string[]): ModelSnippet[] {
+export function buildModelSnippets(model: ModelCore, verifiedApiIds: readonly string[]): ModelSnippet[] {
   const uniqueIds = [...new Set(verifiedApiIds)]
   // One provider id per model in the registry today; if that changes, the
   // first verified string is the default and the rest are listed in API IDs.

@@ -124,7 +124,12 @@ check("health reports upstream separately", health.includes("upstreamAvailabilit
 // 6. API honesty: revision-based updatedAt + ETag + dataset version.
 const api = read("app/api/v1/models/route.ts")
 check("api updatedAt is revision-based", api.includes("datasetRevision.revisedAt") && !api.includes("new Date().toISOString()"))
-check("api supports ETag/304", api.includes("if-none-match") && api.includes("304"))
+const httpCache = read("lib/http-cache.ts")
+check(
+  "api supports ETag/304",
+  (api.includes("if-none-match") && api.includes("304")) ||
+    (api.includes("conditionalDocument") && httpCache.includes("if-none-match") && httpCache.includes("304")),
+)
 check("api exposes datasetVersion", api.includes("datasetVersion"))
 
 // 7. JSON Feed mirrors RSS from the same data.
