@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto rule-t bg-white/45 dark:bg-white/[0.015]">
       <div className="page-x pt-8 sm:pt-11 pb-6">
-        <div className="flex flex-col sm:grid sm:grid-cols-[1.6fr_1fr_1fr_1fr] sm:items-start sm:gap-x-6 sm:gap-y-8 pb-6 sm:pb-9 text-left lg:grid-cols-[1.95fr_1fr_1fr_1fr]">
+        <div className="flex flex-col sm:grid sm:grid-cols-[1.5fr_1.2fr_1fr_1fr] sm:items-start sm:gap-x-6 sm:gap-y-8 pb-6 sm:pb-9 text-left lg:grid-cols-[1.8fr_1.2fr_1fr_1fr]">
           <div className="border-b border-black/[0.07] pb-5 dark:border-white/[0.07] sm:border-0 sm:pb-0">
             <Link href="/" className="inline-flex items-center gap-2 text-heading sm:text-title lg:text-heading font-display font-semibold text-fg-strong transition-colors">
               <svg viewBox="7 7 18 18" width={25} height={25} aria-hidden="true" className="shrink-0 text-fg-strong">
@@ -26,13 +26,13 @@ export default function Footer() {
               </svg>
               <span>Model<span className="font-bold text-accent-ink">Registry</span></span>
             </Link>
-            <p className="mt-2 max-w-64 text-small leading-relaxed text-fg-muted sm:max-w-48">
+            <p className="mt-2 max-w-64 text-small leading-relaxed text-fg-muted sm:max-w-60">
               An open index of AI models, their sources, and release history.
             </p>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 text-caption font-sans tabular-nums text-fg-muted">
               <span>{modelsData.length} models</span>
               <span className="h-3 w-px bg-black/10 dark:bg-white/15" aria-hidden="true" />
-              <span>Dataset revised {revisedLabel}</span>
+              <span className="whitespace-nowrap">Revised {revisedLabel}</span>
             </p>
             {/* Peerlist listing badge. Two anchors instead of one image
                 swapped by script: the theme is a class on <html>, so each

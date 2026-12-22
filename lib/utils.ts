@@ -175,3 +175,8 @@ export function splitValue(text: string): { head: string; note: string } {
   if (open < 0) return { head: text, note: "" }
   return { head: text.slice(0, open), note: text.slice(open + 2).replace(/[)]$/, "") }
 }
+
+/** For on-screen prices: a lone decimal reads as money ("$0.3" -> "$0.30"). Machine outputs keep the raw figure. */
+export function padCents(label: string): string {
+  return label.replace(/([$₹€£¥]\d+\.\d)(?!\d)/g, "$10")
+}

@@ -7,7 +7,7 @@ import ModelDetailsModal from "@/components/model-details-modal"
 import type { ModelListItem } from "@/lib/model-list"
 import { companies } from "@/data/companies"
 import { datasetRevision } from "@/data/revision"
-import { formatDate, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
+import { formatDate, padCents, formatPriceCompact, formatPriceLong, priceUnitCaption } from "@/lib/utils"
 import { folioFor, newestReleaseMonth } from "@/lib/registry"
 import { selectFeedback, tapFeedback, successFeedback } from "@/lib/feedback"
 import { useCopy } from "@/lib/use-copy"
@@ -525,9 +525,9 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                           </p>
                           <p
                             className="text-small font-sans font-semibold tabular-nums text-fg-strong mt-0.5 truncate"
-                            title={formatPriceLong(model)}
+                            title={padCents(formatPriceLong(model))}
                           >
-                            {formatPriceCompact(model)}
+                            {padCents(formatPriceCompact(model))}
                           </p>
                         </div>
                         <div className="px-2.5 min-w-0">
@@ -560,7 +560,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                         </span>
                         <span className="shrink-0 text-small text-fg-muted">{model.companyName}</span>
                         <span className="ml-auto shrink-0 text-small tabular-nums text-fg">
-                          {formatPriceLong(model)}
+                          {padCents(formatPriceLong(model))}
                         </span>
                         <time dateTime={model.releaseDate} className="w-28 shrink-0 text-right text-small tabular-nums text-fg-muted">
                           {formatDate(model.releaseDate)}
@@ -588,7 +588,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                         >
                           {specializedDrop.name}
                         </Link>{" "}
-                        ({specializedDrop.categoryLabel})
+                        <span className="hidden sm:inline">({specializedDrop.categoryLabel})</span>
                       </p>
                     )}
                   </div>
