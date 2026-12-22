@@ -215,7 +215,7 @@ export default function AlertsPopup() {
 
           <h2
             id="alerts-popup-title"
-            className="text-balance font-display text-heading font-semibold tracking-tight text-fg-strong sm:text-heading"
+            className="text-balance font-display text-heading font-semibold text-fg-strong sm:text-heading"
           >
             Every AI model update that matters, in your inbox.
           </h2>

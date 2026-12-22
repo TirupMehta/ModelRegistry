@@ -76,7 +76,10 @@ export const metadata: Metadata = {
 // The page color, so browser chrome matches the paper. The boot script below
 // rewrites it when the stored or system theme is dark.
 export const viewport: Viewport = {
-  themeColor: "#f3f0e9",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f0e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+  ],
   // Lets the page paint under the notch/home indicator so env(safe-area-inset-*)
   // reports real values (the share preview relies on it). resizes-content makes
   // Android Chrome shrink the layout viewport when the keyboard opens, so

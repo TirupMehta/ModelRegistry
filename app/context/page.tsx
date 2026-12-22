@@ -71,7 +71,7 @@ export default function ContextPage() {
         }}
       />
       <section className="page">
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           AI model context window comparison
         </h1>
         <p className="mb-5 flex items-center gap-2 text-small font-sans text-fg-muted">
@@ -111,7 +111,7 @@ export default function ContextPage() {
           ))}
         </div>
 
-        <h2 className="mt-10 mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mt-10 mb-3 font-display text-heading font-semibold text-fg-strong">
           Context window questions
         </h2>
         <div className="rule-t">

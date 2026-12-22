@@ -32,7 +32,7 @@ export default function QuickAnswers() {
             >
               <span className="min-w-0">
                 <span className="block text-small text-fg-muted">{item.label}</span>
-                <span className="mt-1 block truncate text-title font-semibold tracking-tight text-fg-strong transition-colors group-hover:text-accent-ink">
+                <span className="mt-1 block truncate text-title font-semibold text-fg-strong transition-colors group-hover:text-accent-ink">
                   {item.model.name}
                 </span>
               </span>

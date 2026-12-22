@@ -24,7 +24,7 @@ export function PageHeader({
 }) {
   return (
     <header className={`mb-10 ${className}`}>
-      <h1 className="font-display text-page font-semibold tracking-tight text-fg-strong">{title}</h1>
+      <h1 className="font-display text-page font-semibold text-fg-strong">{title}</h1>
       {lead && <p className="mt-2 max-w-2xl text-title leading-7 text-fg">{lead}</p>}
       {meta && <p className="mt-3 text-small text-fg-muted">{meta}</p>}
     </header>
@@ -51,7 +51,7 @@ export function Section({
   return (
     <section id={id} aria-labelledby={headingId} className={`scroll-mt-24 ${className}`}>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id={headingId} className="font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 id={headingId} className="font-display text-heading font-semibold text-fg-strong">
           {title}
         </h2>
         {action && (

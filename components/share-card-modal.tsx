@@ -837,7 +837,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
       aria-modal="true"
       aria-label="Social card studio"
       onClick={onClose}
-      className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md animate-in fade-in duration-150"
+      className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md dialog-scrim"
     >
       <div className="min-h-full flex justify-center p-2 sm:p-5">
       <div
@@ -1049,7 +1049,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
           role="dialog"
           aria-label="Expanded share card preview"
           tabIndex={-1}
-          className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm overflow-auto overscroll-contain flex items-center justify-center p-4 cursor-zoom-out animate-in fade-in duration-150"
+          className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm overflow-auto overscroll-contain flex items-center justify-center p-4 cursor-zoom-out dialog-scrim"
           onClick={(e) => {
             e.stopPropagation()
             closeZoom()

@@ -28,7 +28,7 @@ export default function Error({
         <p className="font-mono text-caption tabular-nums text-fg-muted">
           {error.digest ? `Reference ${error.digest}` : "Server error"}
         </p>
-        <h1 className="mt-3 font-display text-page font-semibold tracking-tight text-fg-strong">
+        <h1 className="mt-3 font-display text-page font-semibold text-fg-strong">
           This page could not be rendered.
         </h1>
         <p className="mt-3 text-title leading-7 text-fg">

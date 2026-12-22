@@ -136,14 +136,14 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md transition-opacity duration-150 animate-in fade-in"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md dialog-scrim"
       onClick={handleClose}
     >
       <div className="min-h-full flex justify-center p-3 sm:p-6">
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="relative m-auto w-full max-w-2xl outline-none bg-[var(--surface-raised)] dark:bg-[var(--surface-raised)] border border-black/10 dark:border-white/[0.08] rounded-2xl shadow-xl p-4 sm:p-7 sm:max-h-[92dvh] sm:overflow-y-auto sm:overscroll-contain transition-colors duration-150 ease-out"
+        className="dialog-panel relative m-auto w-full max-w-2xl outline-none bg-[var(--surface-raised)] dark:bg-[var(--surface-raised)] border border-black/10 dark:border-white/[0.08] rounded-2xl shadow-xl p-4 sm:p-7 sm:max-h-[92dvh] sm:overflow-y-auto sm:overscroll-contain transition-colors duration-150 ease-out"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Bar */}
@@ -214,7 +214,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
 
         {/* Model Title & SOTA Badge */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
-          <h2 id="modal-title" className="text-headline font-display font-semibold tracking-tight text-fg-strong">
+          <h2 id="modal-title" className="text-headline font-display font-semibold text-fg-strong">
             {model.name}
           </h2>
           <span className="text-caption font-sans px-2 py-0.5 rounded border border-accent/40 text-accent-ink bg-accent/5 font-medium">

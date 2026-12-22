@@ -222,7 +222,7 @@ export default function SpecialistBoardPage({ board }: { board: SpecialistBoard 
         <section aria-labelledby="other-specialist-boards">
           <h2
             id="other-specialist-boards"
-            className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong"
+            className="mb-3 font-display text-heading font-semibold text-fg-strong"
           >
             Other specialist boards
           </h2>

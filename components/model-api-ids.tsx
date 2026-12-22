@@ -12,7 +12,7 @@ export default function ModelApiIds({ model }: { model: ModelItem }) {
 
   return (
     <section className="mb-8">
-      <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+      <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
         API model ID
       </h2>
       <p className="mb-3 max-w-[68ch] text-small text-fg-muted">

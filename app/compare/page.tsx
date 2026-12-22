@@ -121,13 +121,13 @@ export default function CompareIndexPage() {
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span>/</span>
           <span className="font-medium text-accent-ink">Comparisons</span>
         </nav>
 
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           AI model comparisons
         </h1>
         <p className="mb-5 flex items-center gap-2 text-small font-sans text-fg-muted">

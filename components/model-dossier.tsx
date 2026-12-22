@@ -438,7 +438,7 @@ export function ModelPositions({ model }: { model: ModelItem }) {
                   <span className="text-body font-sans text-fg-muted">
                     ModelRegistry Score
                   </span>
-                  <span className="text-title font-display font-semibold tracking-tight text-fg-strong tabular-nums leading-none">
+                  <span className="text-title font-display font-semibold text-fg-strong tabular-nums leading-none">
                     {rated.standing}
                   </span>
                   <span className="text-body font-sans tabular-nums text-fg-muted">
@@ -649,7 +649,7 @@ export function ModelPositions({ model }: { model: ModelItem }) {
                 <span className="text-body font-sans text-fg-muted">
                   ModelRegistry Score
                 </span>
-                <span className="text-title font-display font-semibold tracking-tight text-fg-strong tabular-nums leading-none">
+                <span className="text-title font-display font-semibold text-fg-strong tabular-nums leading-none">
                   {standing.standing}
                 </span>
                 <span className="text-body font-sans tabular-nums text-fg-muted">

@@ -45,7 +45,7 @@ export default function TimelineClient({ models }: { models: ModelListItem[] }) 
           {Object.entries(groupedTimeline).map(([monthYear, models]) => (
             <TextWithBlur key={monthYear}>
               <section id={monthYear.toLowerCase().replace(/[^a-z0-9]+/g, "-")} aria-label={monthYear} className="scroll-mt-24">
-                <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">
+                <h2 className="mb-1 font-display text-heading font-semibold text-fg-strong">
                   {monthYear}
                   <span className="ml-2 text-small font-normal text-fg-muted">
                     {models.length} {models.length === 1 ? "release" : "releases"}
@@ -64,7 +64,7 @@ export default function TimelineClient({ models }: { models: ModelListItem[] }) 
                           {parseLocalDate(model.releaseDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                         </time>
                         <span className="min-w-0">
-                          <span className="block truncate font-display text-title font-semibold tracking-tight text-fg-strong transition-colors group-hover:text-accent-ink">
+                          <span className="block truncate font-display text-title font-semibold text-fg-strong transition-colors group-hover:text-accent-ink">
                             {model.name}
                           </span>
                           <span className="block truncate text-small text-fg-muted">

@@ -54,7 +54,7 @@ function Table({ caption, rows, self, today }: { caption: string; rows: Alternat
   if (rows.length === 0) return null
   return (
     <section className="mb-10">
-      <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">{caption}</h2>
+      <h2 className="mb-3 font-display text-heading font-semibold text-fg-strong">{caption}</h2>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[480px] border-collapse text-left">
           <thead>

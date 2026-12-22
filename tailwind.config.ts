@@ -29,15 +29,15 @@ const config: Config = {
       // The type scale. Nothing on the site is smaller than caption.
       // page, heading and display step up on wider screens (see globals.css).
       fontSize: {
-        caption: ["0.75rem", { lineHeight: "1rem" }],
-        small: ["0.875rem", { lineHeight: "1.25rem" }],
-        body: ["1rem", { lineHeight: "1.5rem" }],
-        title: ["1.0625rem", { lineHeight: "1.5rem" }],
+        caption: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.004em" }],
+        small: ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0" }],
+        body: ["1rem", { lineHeight: "1.5rem", letterSpacing: "-0.006em" }],
+        title: ["1.0625rem", { lineHeight: "1.5rem", letterSpacing: "-0.009em" }],
         // Brand wordmark and modal titles: the old 3xl step, kept so the logo does not shrink.
-        headline: ["var(--fs-headline)", { lineHeight: "1.1" }],
-        heading: ["var(--fs-heading)", { lineHeight: "var(--lh-heading)" }],
-        page: ["var(--fs-page)", { lineHeight: "var(--lh-page)" }],
-        display: ["var(--fs-display)", { lineHeight: "var(--lh-display)" }],
+        headline: ["var(--fs-headline)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
+        heading: ["var(--fs-heading)", { lineHeight: "var(--lh-heading)", letterSpacing: "-0.017em" }],
+        page: ["var(--fs-page)", { lineHeight: "var(--lh-page)", letterSpacing: "-0.024em" }],
+        display: ["var(--fs-display)", { lineHeight: "var(--lh-display)", letterSpacing: "-0.032em" }],
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
@@ -53,9 +53,19 @@ const config: Config = {
           "monospace",
         ],
       },
+      // One corner family, so a control inside a card inside a sheet nests.
+      borderRadius: {
+        DEFAULT: "0.375rem",
+        md: "0.5rem",
+        lg: "0.625rem",
+        xl: "0.875rem",
+        "2xl": "1.125rem",
+      },
+      transitionDuration: { DEFAULT: "200ms" },
       // The one motion curve. Named so a component asks for "settle" instead
       // of retyping the bezier and drifting onto Tailwind's default ease.
       transitionTimingFunction: {
+        DEFAULT: "cubic-bezier(0.32, 0.72, 0, 1)",
         settle: "cubic-bezier(0.32, 0.72, 0, 1)",
       },
     },

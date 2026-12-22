@@ -274,7 +274,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
         {/* Hero: the claim, one sentence, then the provenance that separates a
             cited registry from another list of models. */}
         <div>
-          <h1 className="max-w-[22ch] font-display text-display font-semibold leading-[1.05] tracking-[-0.03em] text-fg-strong">
+          <h1 className="max-w-[22ch] font-display text-display font-semibold leading-[1.05] text-fg-strong">
             Compare every frontier AI model, with its sources.
           </h1>
           <p className="mt-3 max-w-[52ch] text-title font-normal leading-[1.55] text-fg sm:mt-4 sm:text-title">
@@ -481,7 +481,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
                       {/* Title + badge */}
                       <div className="flex items-start justify-between gap-2 mb-1">
-                        <span className="font-display font-semibold text-title leading-snug tracking-tight text-fg-strong min-w-0">
+                        <span className="font-display font-semibold text-title leading-snug text-fg-strong min-w-0">
                           {model.name}
                         </span>
                       </div>
@@ -528,7 +528,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                     {/* Desktop ledger row (lg and up): name and facts on one line, summary below. */}
                     <div className="hidden lg:block">
                       <div className="flex items-baseline gap-3">
-                        <span className="min-w-0 truncate font-display text-title font-semibold tracking-tight text-fg-strong transition-colors duration-150 group-hover:text-accent-ink">
+                        <span className="min-w-0 truncate font-display text-title font-semibold text-fg-strong transition-colors duration-150 group-hover:text-accent-ink">
                           {model.name}
                         </span>
                         <span className="shrink-0 text-small text-fg-muted">{model.companyName}</span>
@@ -592,7 +592,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
         <TextWithBlur>
           <section aria-labelledby="data-heading" className="mt-16">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 id="data-heading" className="font-display text-heading font-semibold tracking-tight text-fg-strong">
+              <h2 id="data-heading" className="font-display text-heading font-semibold text-fg-strong">
                 Use the data
               </h2>
               <Link href="/docs" className="shrink-0 text-small font-medium text-accent-ink underline-offset-4 hover:underline">

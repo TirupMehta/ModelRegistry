@@ -112,7 +112,7 @@ export default function HeaderPrompt() {
           aria-hidden="true"
           onMouseEnter={showHint}
           onMouseLeave={hideHint}
-          className="hidden sm:block fixed z-[60] w-64 rounded-xl border border-black/10 dark:border-white/10 bg-[var(--surface-raised)] dark:bg-[var(--surface-hover)] px-3.5 py-3 shadow-2xl ring-1 ring-black/5 dark:ring-white/5 animate-in fade-in duration-150"
+          className="hidden sm:block fixed z-[60] w-64 rounded-xl border border-black/10 dark:border-white/10 bg-[var(--surface-raised)] dark:bg-[var(--surface-hover)] px-3.5 py-3 shadow-2xl ring-1 ring-black/5 dark:ring-white/5 dialog-scrim"
           style={{ top: hintPos.top, right: hintPos.right }}
         >
           <p className="text-small font-sans font-semibold text-fg-strong">

@@ -21,8 +21,8 @@ export default function Header() {
         <div className="page-x flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="block min-w-0 truncate">
-              <span className="font-medium text-fg">Curated dataset</span>
-              <span className="mx-2 inline-block h-3 w-px translate-y-px bg-black/10 dark:bg-white/15" aria-hidden="true" />
+              <span className="hidden font-medium text-fg min-[420px]:inline">Curated dataset</span>
+              <span className="mx-2 hidden h-3 w-px translate-y-px bg-black/10 min-[420px]:inline-block dark:bg-white/15" aria-hidden="true" />
               <span className="tabular-nums text-fg-muted">{modelsData.length} models</span>
               <span className="mx-2 hidden h-3 w-px translate-y-px bg-black/10 sm:inline-block dark:bg-white/15" aria-hidden="true" />
               <span className="hidden text-fg-muted sm:inline">Revised {revisedLabel}</span>

@@ -109,7 +109,7 @@ export default function ChangelogClient({ entries }: { entries: ChangelogEntry[]
               {entry.date}
             </time>
             <div className="min-w-0">
-              <Link href={`/models/${entry.modelId}`} className="font-display text-title font-semibold tracking-tight text-fg-strong transition-colors hover:text-accent-ink">
+              <Link href={`/models/${entry.modelId}`} className="font-display text-title font-semibold text-fg-strong transition-colors hover:text-accent-ink">
                 {entry.modelName}
               </Link>
               <span className="ml-2 text-small text-fg-muted">{entry.companyName}</span>

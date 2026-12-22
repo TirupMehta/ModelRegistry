@@ -65,7 +65,7 @@ export default function ModelPicker({ tests, models }: { tests: PickerTest[]; mo
     >
       <h2
         id="picker-heading"
-        className="mb-4 font-display text-heading font-semibold tracking-tight text-fg-strong"
+        className="mb-4 font-display text-heading font-semibold text-fg-strong"
       >
         Find a model for your job
       </h2>

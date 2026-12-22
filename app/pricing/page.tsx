@@ -90,7 +90,7 @@ export default function PricingPage() {
           </p>
         </Disclosure>
 
-        <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">Billed per token</h2>
+        <h2 className="mb-1 font-display text-heading font-semibold text-fg-strong">Billed per token</h2>
         <p className="mb-3 text-small text-fg-muted">Cheapest input first.</p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[460px] border-collapse text-left">
@@ -143,7 +143,7 @@ export default function PricingPage() {
 
         {unitModels.length > 0 && (
           <div className="mt-12">
-            <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">Billed by another unit</h2>
+            <h2 className="mb-1 font-display text-heading font-semibold text-fg-strong">Billed by another unit</h2>
             <p className="mb-3 text-small text-fg-muted">Billed per unit or in another currency, so these are shown as published and are not comparable with the table above.</p>
             <ul className="rule-t">
               {unitModels.map((m) => {
@@ -171,7 +171,7 @@ export default function PricingPage() {
           </div>
         )}
 
-        <h2 className="mt-10 mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mt-10 mb-3 font-display text-heading font-semibold text-fg-strong">
           Pricing questions
         </h2>
         <div className="rule-t">
