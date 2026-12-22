@@ -62,8 +62,8 @@ async function pageText(url) {
   const p = pageHtml(url).then((html) =>
     html
       ? html
-          .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
-          .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
+          .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ")
+          .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ")
           .replace(/<[^>]+>/g, " ")
           .replace(/&nbsp;|&#160;/g, " ")
           .replace(/&amp;/g, "&")

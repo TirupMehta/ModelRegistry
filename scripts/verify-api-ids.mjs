@@ -90,9 +90,9 @@ async function prove(url, candidate) {
     }
     const html = await res.text()
     const visible = html
-      .replace(/<head\b[\s\S]*?<\/head\s*>/gi, " ")
-      .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
-      .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
+      .replace(/<head\b[\s\S]*?<\/head\b[^>]*>/gi, " ")
+      .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ")
       .replace(/<[^>]+>/g, " ")
     if (!visible.includes(candidate)) return { ok: false, reason: "string not on page" }
     return { ok: true }

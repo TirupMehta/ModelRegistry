@@ -43,8 +43,8 @@ async function pageText(url) {
       if (!res.ok) return { status: res.status, text: "" }
       const html = await res.text()
       const text = html
-        .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
-        .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
+        .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ")
+        .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ")
         .replace(/<[^>]+>/g, " ")
         .replace(/&nbsp;|&#160;/g, " ")
         .replace(/&amp;/g, "&")

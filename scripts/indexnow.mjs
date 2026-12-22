@@ -74,11 +74,12 @@ if (xml === null) {
 const decodeXml = (value) =>
   value
     .trim()
-    .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
+    // Last, so "&amp;lt;" decodes to the text "&lt;" and not to "<".
+    .replace(/&amp;/g, "&")
 
 const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decodeXml(m[1])).filter(Boolean)
 

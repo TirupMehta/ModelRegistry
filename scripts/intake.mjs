@@ -51,7 +51,7 @@ const m = spec.maintainer
 const normText = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()
 const toText = (html) =>
-  normText(html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ").replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ").replace(/<[^>]+>/g, " "))
+  normText(html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ").replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ").replace(/<[^>]+>/g, " "))
 /**
  * The same page as data: nothing is stripped, and the escapes a script-rendered page uses
  * (\\n, \\", \\u0026) are undone. Model catalogs such as Microsoft Foundry ship their model
