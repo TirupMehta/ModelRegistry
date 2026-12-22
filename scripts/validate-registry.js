@@ -148,8 +148,8 @@ modelsData.forEach((model, index) => {
       errors.push(`${prefix}: Unknown modality '${mod}'. Valid: ${Array.from(validModalities).join(", ")}`)
     }
   })
-  if (model.pricingUnit !== undefined && model.pricingUnit !== "per second") {
-    errors.push(`${prefix}: Unknown pricingUnit '${model.pricingUnit}'. Only 'per second' is allowed (token pricing is the default).`)
+  if (model.pricingUnit !== undefined && model.pricingUnit !== "per second" && model.pricingUnit !== "per 1M characters") {
+    errors.push(`${prefix}: Unknown pricingUnit '${model.pricingUnit}'. Only 'per second' and 'per 1M characters' are allowed (token pricing is the default).`)
   }
   if (model.pricingCurrency !== undefined && model.pricingCurrency !== "INR" && model.pricingCurrency !== "CNY") {
     errors.push(`${prefix}: Unknown pricingCurrency '${model.pricingCurrency}'. Only 'INR' and 'CNY' are allowed (USD is the default).`)

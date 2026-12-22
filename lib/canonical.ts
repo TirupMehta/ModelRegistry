@@ -335,7 +335,11 @@ export function huggingFaceRepoFromLink(url: string | undefined): string | null 
 /* ------------------------------------------------------------------ */
 
 function priceUnitOf(model: ModelItem): PriceUnit {
-  return model.pricingUnit === "per second" ? "per_second" : "per_1m_tokens"
+  if (model.pricingUnit === "per second") return "per_second"
+  // Non-token units with no dedicated enum value (e.g. "per 1M characters"
+  // for text-to-speech) keep their exact pricingUnit string on the record
+  // and canonicalize as "other" rather than masquerading as token pricing.
+  return model.pricingUnit === undefined ? "per_1m_tokens" : "other"
 }
 
 function sourceTierOf(source: SourceRef, provider: string): SourceTier {

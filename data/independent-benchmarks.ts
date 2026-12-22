@@ -677,6 +677,12 @@ const mediaExtras: Record<string, IndependentExtra[]> = {
   "voxtral-transcribe-3": [
     { label: "AA speech-to-text (non-streaming)", value: "Voxtral Small Transcribe 3: AA-WER 2.09%, speed factor 67.7, $4.00 per 1,000 minutes; Voxtral Mini Transcribe 3: AA-WER 2.22%, speed factor 76.5, $3.50 per 1,000 minutes", note: "Printed as Voxtral Small Transcribe 3 and Voxtral Mini Transcribe 3.", sourceUrl: AA_STT },
   ],
+  "voxtral-transcribe-3-1": [
+    { label: "AA speech-to-text (non-streaming)", value: "Voxtral Small Transcribe 3.1: AA-WER 1.96%, speed factor 47.6, $4.00 per 1,000 minutes; Voxtral Mini Transcribe 3.1: AA-WER 1.98%, speed factor 95.4, $3.50 per 1,000 minutes", note: "Printed as Voxtral Small Transcribe 3.1 and Voxtral Mini Transcribe 3.1.", sourceUrl: AA_STT },
+  ],
+  "voxtral-mini-tts-3-1": [
+    { label: "AA Text-to-Speech (Speech Arena)", value: "Mistral Voxtral 3 TTS via Mistral: quality Elo 1212, $13 per 1M characters", note: "Printed as Mistral Voxtral 3 TTS via Mistral; AA's quality-for-price summary calls the representative endpoint Mistral Voxtral 3.1 TTS, and its model record lists the Voxtral 3 family release date of 2026-10-20 at the same $13 per 1M characters.", sourceUrl: "https://artificialanalysis.ai/text-to-speech/models/voxtral-3-tts" },
+  ],
   // A decision model returns probabilities for fixed options, so the language-model tests do not apply.
   // Artificial Analysis scores it on its own Decision Index (35 decision models as of Dec 20, 2026), which is not part of Meridian.
   "microsoft-decision-1-1": [

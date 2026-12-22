@@ -1,10 +1,10 @@
 {
   "snapshotVersion": "1.0",
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.22-r2",
+  "datasetVersion": "2026.12.22-r3",
   "revisedAt": "2026-12-22",
   "generatedAt": "2026-12-22",
-  "recordCount": 103,
+  "recordCount": 105,
   "files": [
     {
       "path": "data/api-ids.ts",
@@ -23,8 +23,8 @@
     },
     {
       "path": "data/companies.ts",
-      "sha256": "77ef2a3da702c35469708283afa30a9959a0c2bc3319a39314dc25c2965d62ba",
-      "bytes": 14542
+      "sha256": "0f9329a88659763bfcc59e24648d8e0d3597313543e3026ec59f4cc46b792b96",
+      "bytes": 14708
     },
     {
       "path": "data/epoch-eci.ts",
@@ -38,8 +38,8 @@
     },
     {
       "path": "data/independent-benchmarks.ts",
-      "sha256": "16e8d207e1b614b34a3bc055f09db423e772e19a08d7cb0ac2cc2bb21c3f8ad9",
-      "bytes": 46190
+      "sha256": "9e519456a4d821e6c7cfac8f790437af6a03986f8f2442cb0c0d9120cee5b8a9",
+      "bytes": 47066
     },
     {
       "path": "data/irt-anchors.ts",
@@ -48,7 +48,7 @@
     },
     {
       "path": "data/irt-scores.ts",
-      "sha256": "46af6b422cd0488bab31d2426f3bec7e3ed03ec709929c466d59ab7c6c735b5f",
+      "sha256": "2a06a18775fb915447940dda9dc6bdd77b58006ff620c8e16dbe57a32553d50f",
       "bytes": 22730
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "path": "data/models.ts",
-      "sha256": "d20878c55ddb0ceb2725ff66fc51cb13abcedc9fc650aeab97af192c9c454b05",
-      "bytes": 748714
+      "sha256": "33d31706ad9546f86dba734d35d75a5c7a7cd92831dde33c348f0a4963a3d11d",
+      "bytes": 765816
     },
     {
       "path": "data/price-history.ts",
@@ -83,14 +83,14 @@
     },
     {
       "path": "data/revision.ts",
-      "sha256": "ad39cc0de90854550c159f3cb08e004ac322fa4d26008abecee09702303bac08",
+      "sha256": "1f420f51896db434f94379ef7803b1eea85994387464689fae87763f757b49fb",
       "bytes": 410
     }
   ],
   "canonicalDataset": {
-    "sha256": "2d320599babbca332e9630848baf35de0d43d7b34eb490a1342f0f5871377636",
-    "bytes": 708460,
-    "records": 103
+    "sha256": "91e8b2511da7f6cc839bb7484e65aadaf96ed617f7a9a4e464f222e8d7b63c32",
+    "bytes": 724758,
+    "records": 105
   },
   "scores": {
     "methodVersion": "5.0.0",
@@ -99,5 +99,5 @@
     "models": 35,
     "observations": 322
   },
-  "rootSha256": "59df1756b12cce3695e4b411fb75166e20bfd3a984e69b5e2c21dea6f0ff37f9"
+  "rootSha256": "c66f5b9ca8110977b74bb57d73cf2ad9ec5582cdee3299da31d017defed0cbb1"
 }
