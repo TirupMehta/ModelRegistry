@@ -196,13 +196,13 @@ export default function WhyPage() {
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span>/</span>
           <span className="font-medium text-accent-ink">Why</span>
         </nav>
 
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           Why ModelRegistry exists
         </h1>
         <p className="mb-6 flex flex-wrap items-center gap-2 text-small font-sans text-fg-muted">
@@ -215,7 +215,7 @@ export default function WhyPage() {
         </p>
 
         <div className="tile p-5 sm:p-6 mb-4">
-          <p className="font-display text-heading font-semibold tracking-tight text-fg-strong leading-snug mb-3">
+          <p className="font-display text-heading font-semibold text-fg-strong leading-snug mb-3">
             A model launches. You open fifteen tabs.
           </p>
           <p className="text-title text-fg-muted leading-7">
@@ -234,7 +234,7 @@ export default function WhyPage() {
             { value: "1", label: "call instead of 15 tabs" },
           ].map((stat) => (
             <div key={stat.label} className="tile p-4">
-              <div className="text-heading font-display font-semibold tracking-tight text-fg-strong tabular-nums">
+              <div className="text-heading font-display font-semibold text-fg-strong tabular-nums">
                 {stat.value}
               </div>
               <div className="mt-1 text-small font-sans text-fg-muted leading-snug">{stat.label}</div>

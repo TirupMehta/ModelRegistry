@@ -181,7 +181,7 @@ export default async function CompanyPage({ params }: Props) {
               className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150 shrink-0"
             >
               <ArrowLeft size={13} />
-              <span>Ledger</span>
+              <span>All models</span>
             </Link>
             <span className="shrink-0">/</span>
             <Link
@@ -198,7 +198,7 @@ export default async function CompanyPage({ params }: Props) {
         {/* Lab header: name, where, link, one line of counts, then the description. */}
         <TextWithBlur>
           <header className="mb-10">
-            <h1 className="font-display text-page font-semibold tracking-tight text-fg-strong">{lab.name}</h1>
+            <h1 className="font-display text-page font-semibold text-fg-strong">{lab.name}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-fg-muted">
               <span>{lab.headquarters}</span>
               <a
@@ -237,7 +237,7 @@ export default async function CompanyPage({ params }: Props) {
         </TextWithBlur>
 
         <TextWithBlur>
-          <h2 className="mb-5 font-display text-heading font-semibold tracking-tight text-fg-strong">Releases</h2>
+          <h2 className="mb-5 font-display text-heading font-semibold text-fg-strong">Releases</h2>
         </TextWithBlur>
 
         <div className="space-y-8">
@@ -255,7 +255,7 @@ export default async function CompanyPage({ params }: Props) {
                         className="tile-link group block p-4 sm:p-5"
                       >
                         <div className="flex items-baseline gap-3">
-                          <span className="min-w-0 truncate font-display text-title font-semibold tracking-tight text-fg-strong transition-colors group-hover:text-accent-ink">
+                          <span className="min-w-0 truncate font-display text-title font-semibold text-fg-strong transition-colors group-hover:text-accent-ink">
                             {model.name}
                           </span>
                           {model.isCompanyFlagship && <span className="shrink-0 text-small font-medium text-accent-ink">Flagship</span>}

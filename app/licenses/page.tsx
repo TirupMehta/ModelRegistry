@@ -69,7 +69,7 @@ export default function LicensesPage() {
         }}
       />
       <section className="page">
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           Open weight AI models and licenses
         </h1>
         <p className="mb-5 flex items-center gap-2 text-small font-sans text-fg-muted">
@@ -86,7 +86,7 @@ export default function LicensesPage() {
         <div className="space-y-6">
           {[...groups.entries()].map(([license, list]) => (
             <div key={license} className="border border-black/10 dark:border-white/[0.08] rounded-xl p-4 sm:p-5">
-              <h2 className="text-body sm:text-title font-medium tracking-tight text-fg-strong mb-1 break-words">
+              <h2 className="text-body sm:text-title font-medium text-fg-strong mb-1 break-words">
                 {license}
               </h2>
               <p className="text-caption font-sans text-fg-muted mb-3">
@@ -117,7 +117,7 @@ export default function LicensesPage() {
           ))}
         </div>
 
-        <h2 className="mt-10 mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mt-10 mb-3 font-display text-heading font-semibold text-fg-strong">
           Open weight questions
         </h2>
         <div className="rule-t">

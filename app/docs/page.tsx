@@ -151,7 +151,7 @@ export default function DocsPage() {
               className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150 shrink-0"
             >
               <ArrowLeft size={13} />
-              <span>Ledger</span>
+              <span>All models</span>
             </Link>
             <span className="shrink-0">/</span>
             <span className="truncate font-medium text-accent-ink">Docs</span>
@@ -166,7 +166,7 @@ export default function DocsPage() {
         <div className="min-w-0 [&_p]:max-w-[54ch]">
           <div id="overview" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h1 className="mb-3 font-display text-heading font-semibold tracking-tight text-black sm:text-page dark:text-white">
+              <h1 className="mb-3 font-display text-heading font-semibold text-black sm:text-page dark:text-white">
                 ModelRegistry API Reference
               </h1>
               <div className="space-y-4 text-body md:text-title font-normal text-fg-muted leading-relaxed">
@@ -220,7 +220,7 @@ export default function DocsPage() {
 
           <div id="authentication" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Authentication
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -240,7 +240,7 @@ export default function DocsPage() {
 
           <div id="rate-limits" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Rate limits & caching
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -269,7 +269,7 @@ export default function DocsPage() {
 
           <div id="errors" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Errors
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -396,7 +396,7 @@ export default function DocsPage() {
 
           <div id="model-object" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 The model object
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -424,7 +424,7 @@ export default function DocsPage() {
 
           <div id="examples" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-2">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-2">
                 Examples
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -468,7 +468,7 @@ const { total, models } = await (
 
             <div id="agent-prompts" className="scroll-mt-24 mb-12">
               <TextWithBlur>
-                <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-2">
+                <h2 className="text-heading font-display font-semibold text-fg-strong mb-2">
                   Agent prompts
                 </h2>
                 <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -501,7 +501,7 @@ const { total, models } = await (
 
             <div id="agent-access" className="scroll-mt-24 mb-12">
               <TextWithBlur>
-                <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-2">
+                <h2 className="text-heading font-display font-semibold text-fg-strong mb-2">
                   Agent access
                 </h2>
                 <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -538,7 +538,7 @@ curl -s ${SITE_URL}/openapi.json | head -c 400`}
 
             <div id="cli" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-2">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-2">
                 CLI & plain text
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -614,7 +614,7 @@ node ModelRegistry/cli/index.mjs markdown /docs`}
 
           <div id="mcp" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-2">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-2">
                 MCP server
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -683,7 +683,7 @@ node ModelRegistry/cli/index.mjs markdown /docs`}
 
           <div id="feeds" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Feeds
               </h2>
               <div className="divide-y divide-black/5 dark:divide-white/[0.06] rounded-md border border-black/10 dark:border-white/[0.08]">
@@ -712,7 +712,7 @@ node ModelRegistry/cli/index.mjs markdown /docs`}
 
           <div id="badges" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Badges & health
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -730,7 +730,7 @@ ${SITE_URL}/api/check-updates`}
 
           <div id="versioning" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Versioning
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -756,7 +756,7 @@ ${SITE_URL}/api/check-updates`}
 
           <div id="labs" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Laboratories
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -781,7 +781,7 @@ ${SITE_URL}/api/check-updates`}
 
           <div id="citing" className="scroll-mt-24 mb-12">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Citing this registry
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed mb-4 max-w-2xl">
@@ -800,7 +800,7 @@ ${SITE_URL}/api/check-updates`}
 
           <div id="support" className="scroll-mt-24 mb-4">
             <TextWithBlur>
-              <h2 className="text-heading font-display font-medium tracking-tight text-fg-strong mb-3">
+              <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
                 Support
               </h2>
               <p className="text-body font-normal text-fg-muted leading-relaxed max-w-2xl">

@@ -51,7 +51,7 @@ export default function InsightsPage() {
           {stories.map((story) => (
             <li key={story.href}>
               <Link href={story.href} className="tile-link group block p-5">
-                <span className="block font-display text-heading font-semibold tracking-tight text-fg-strong transition-colors group-hover:text-accent-ink">{story.title}</span>
+                <span className="block font-display text-heading font-semibold text-fg-strong transition-colors group-hover:text-accent-ink">{story.title}</span>
                 <span className="mt-1 block text-body leading-6 text-fg">{story.line}</span>
               </Link>
             </li>

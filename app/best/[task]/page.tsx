@@ -171,7 +171,7 @@ export default async function BestTaskPage({ params }: { params: Promise<{ task:
           </p>
         )}
 
-        <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">Other questions</h2>
+        <h2 className="mb-3 font-display text-heading font-semibold text-fg-strong">Other questions</h2>
         <ul className="mb-10 grid gap-2 sm:grid-cols-2">
           {others.map((other) => (
             <li key={other.id}>

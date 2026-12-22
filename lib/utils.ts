@@ -168,3 +168,10 @@ export function withoutReleasePrefix(text: string): string {
   const stripped = text.replace(/^(released|rolled out|shipped|launched)[^;:]{0,40}[;:]\s*/i, "")
   return stripped ? stripped.charAt(0).toUpperCase() + stripped.slice(1) : text
 }
+
+/** "57.0% (Terminal-Bench 4.1, cheating-adjusted)" -> headline "57.0%", note "Terminal-Bench 4.1, cheating-adjusted". */
+export function splitValue(text: string): { head: string; note: string } {
+  const open = text.indexOf(" (")
+  if (open < 0) return { head: text, note: "" }
+  return { head: text.slice(0, open), note: text.slice(open + 2).replace(/[)]$/, "") }
+}

@@ -131,7 +131,7 @@ export default function BestPage() {
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span>/</span>
           <span className="font-medium text-accent-ink">Best by task</span>
@@ -180,7 +180,7 @@ export default function BestPage() {
               id={answer.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}
               className="tile scroll-mt-24 p-5 sm:p-6"
             >
-              <h2 className="mb-1.5 font-display text-heading font-semibold tracking-tight text-fg-strong">
+              <h2 className="mb-1.5 font-display text-heading font-semibold text-fg-strong">
                 {answer.question}
               </h2>
               <p className="mb-4 max-w-2xl text-body leading-6 text-fg">
@@ -242,7 +242,7 @@ export default function BestPage() {
         </div>
 
         <section id="specialist-boards" className="mt-12 scroll-mt-24">
-          <h2 className="mb-2 font-display text-heading font-semibold tracking-tight text-fg-strong">
+          <h2 className="mb-2 font-display text-heading font-semibold text-fg-strong">
             Specialist boards: voice, video and decision models
           </h2>
           <p className="mb-4 max-w-2xl text-body leading-6 text-fg">
@@ -260,7 +260,7 @@ export default function BestPage() {
                   >
                     <span>
                       <span className="block text-small text-fg-muted">{board.kicker}</span>
-                      <span className="mt-1 block text-title font-semibold tracking-tight text-fg-strong">
+                      <span className="mt-1 block text-title font-semibold text-fg-strong">
                         {board.shortTitle}
                       </span>
                     </span>
@@ -276,7 +276,7 @@ export default function BestPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-title font-display font-semibold tracking-tight text-fg-strong mb-2">
+          <h2 className="text-title font-display font-semibold text-fg-strong mb-2">
             What is the best AI model overall?
           </h2>
           <p className="max-w-2xl text-body leading-7 text-fg">

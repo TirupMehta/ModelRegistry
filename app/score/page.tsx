@@ -208,7 +208,7 @@ export default function ScorePage() {
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span>/</span>
           <span className="font-medium text-accent-ink">Standing</span>
@@ -216,7 +216,7 @@ export default function ScorePage() {
 
         <RankingsSwitcher current="/score" />
 
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           AI model benchmark comparison
         </h1>
         <p className="text-title text-fg-muted leading-7 max-w-2xl mb-5">
@@ -269,7 +269,7 @@ export default function ScorePage() {
               key={stat.label}
               className="tile p-4"
             >
-              <div className="text-heading font-display font-semibold tracking-tight text-fg-strong tabular-nums">
+              <div className="text-heading font-display font-semibold text-fg-strong tabular-nums">
                 {stat.value}
               </div>
               <div className="mt-1 text-small font-sans text-fg-muted leading-snug">
@@ -280,7 +280,7 @@ export default function ScorePage() {
         </div>
 
         {/* Standing table */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           ModelRegistry Score
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -303,7 +303,7 @@ export default function ScorePage() {
                 </span>
                 {/* The name and chips wrap inside their own column; the score stays on the right of the first line. */}
                 <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                  <span className="text-body sm:text-title font-medium tracking-tight text-fg-strong group-hover:text-accent-ink transition-colors">
+                  <span className="text-body sm:text-title font-medium text-fg-strong group-hover:text-accent-ink transition-colors">
                     {row.model.name}
                   </span>
                   <span className="hidden sm:inline-flex items-center gap-1.5 text-small font-sans text-fg-muted">
@@ -369,7 +369,7 @@ export default function ScorePage() {
         </p>
 
         {/* Public against private tests: the benchmark-tuning check */}
-        <h2 id="public-vs-private" className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 id="public-vs-private" className="text-heading font-display font-semibold text-fg-strong mb-1">
           Public tests against private tests
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -427,7 +427,7 @@ export default function ScorePage() {
         </div>
 
         {/* A different evaluator, a different method: does it order the models the same way? */}
-        <h2 id="second-evaluator" className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 id="second-evaluator" className="text-heading font-display font-semibold text-fg-strong mb-1">
           Agreement with a second evaluator
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -485,7 +485,7 @@ export default function ScorePage() {
         </div>
 
         {/* Independent evidence: where laboratory figures and independent runs part ways */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           Laboratory claims against independent runs
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -530,7 +530,7 @@ export default function ScorePage() {
         )}
 
         {/* Cost of a point */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           What a point costs
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -573,7 +573,7 @@ export default function ScorePage() {
         {standing.singleTest.length > 0 && (
           <>
         {/* Single-test models */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           Ranked on one test only
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -649,7 +649,7 @@ export default function ScorePage() {
         {/* Superseded */}
         <h2
           id="superseded"
-          className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1 scroll-mt-24"
+          className="text-heading font-display font-semibold text-fg-strong mb-1 scroll-mt-24"
         >
           Superseded, kept for the record
         </h2>
@@ -699,7 +699,7 @@ export default function ScorePage() {
           </summary>
           <div className="mt-6">
         {/* Per-test tables */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           Every test, ranked on its own
         </h2>
         <p className="text-body font-sans text-fg-muted mb-5 max-w-2xl">
@@ -711,7 +711,7 @@ export default function ScorePage() {
           {boards.map((board) => (
             <div key={board.id}>
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mb-1">
-                <h3 className="text-title font-display font-semibold tracking-tight text-fg-strong">
+                <h3 className="text-title font-display font-semibold text-fg-strong">
                   {board.test}
                 </h3>
                 <span className="text-small font-sans text-fg-muted">
@@ -737,7 +737,7 @@ export default function ScorePage() {
                       <span className="text-small font-sans tabular-nums text-fg-muted w-5 shrink-0">
                         {entry.rank}
                       </span>
-                      <span className="text-body sm:text-title font-medium tracking-tight text-fg-strong group-hover:text-accent-ink transition-colors">
+                      <span className="text-body sm:text-title font-medium text-fg-strong group-hover:text-accent-ink transition-colors">
                         {entry.model.name}
                       </span>
                       <span className="hidden sm:inline-flex items-center gap-1.5 text-small font-sans text-fg-muted">
@@ -757,7 +757,7 @@ export default function ScorePage() {
         {/* Cross-test matrix */}
         {multi.length > 0 && (
           <>
-            <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+            <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
               Position on each test
             </h2>
             <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -837,7 +837,7 @@ export default function ScorePage() {
         </details>
 
         {/* Rules */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-4">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-4">
           How the numbers are made
         </h2>
         <div className="rule-t mb-12">
@@ -1041,13 +1041,13 @@ export default function ScorePage() {
         </div>
 
         {/* FAQ */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-4">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-4">
           Questions
         </h2>
         <div className="rule-t mb-12">
           {faq.map((item) => (
             <div key={item.q} className="py-4 rule-b">
-              <h3 className="text-title font-medium tracking-tight text-fg-strong mb-1.5">
+              <h3 className="text-title font-medium text-fg-strong mb-1.5">
                 {item.q}
               </h3>
               <p className="text-body font-sans text-fg-muted leading-6 max-w-2xl">
@@ -1057,7 +1057,7 @@ export default function ScorePage() {
           ))}
         </div>
 
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           What changed in the score
         </h2>
         <ul className="mb-8 max-w-2xl space-y-1.5 text-body font-sans text-fg-muted leading-6">

@@ -35,7 +35,7 @@ export const revalidate = 86400
 
 function H2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-8 mb-3">
+    <h2 className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
       {children}
     </h2>
   )
@@ -177,7 +177,7 @@ export default async function OpenSourcePage() {
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <section className="page">
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-2">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           Built in the open
         </h1>
         <p className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-small font-sans text-fg-muted">

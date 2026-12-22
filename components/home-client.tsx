@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect, useCallback } from "react"
+import { useState, useMemo, useEffect, useCallback, useRef } from "react"
 import Link from "next/link"
 import TextWithBlur from "@/components/text-with-blur"
 import ModelDetailsModal from "@/components/model-details-modal"
@@ -80,7 +80,22 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
   const [showAll, setShowAll] = useState(false)
   const [urlRead, setUrlRead] = useState(false)
   const [now, setNow] = useState(REVISION_NOW_MS)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<{ x: number; width: number } | null>(null)
   useEffect(() => setNow(Date.now()), [])
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const measure = () => {
+      const tab = track.querySelector<HTMLElement>('[aria-pressed="true"]')
+      if (tab) setPill({ x: tab.offsetLeft, width: tab.offsetWidth })
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(track)
+    for (const tab of track.querySelectorAll("button")) observer.observe(tab)
+    return () => observer.disconnect()
+  }, [activeTab])
 
   const handleTab = (tab: ViewTab) => {
     // Fire on every tap, even re-tapping the active tab - a button that
@@ -274,7 +289,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
         {/* Hero: the claim, one sentence, then the provenance that separates a
             cited registry from another list of models. */}
         <div>
-          <h1 className="max-w-[22ch] font-display text-display font-semibold leading-[1.05] tracking-[-0.03em] text-fg-strong">
+          <h1 className="max-w-[22ch] font-display text-display font-semibold leading-[1.05] text-fg-strong">
             Compare every frontier AI model, with its sources.
           </h1>
           <p className="mt-3 max-w-[52ch] text-title font-normal leading-[1.55] text-fg sm:mt-4 sm:text-title">
@@ -298,12 +313,20 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
             {/* Unified Segmented Filter Track - grid-cols-5 so the five tabs
                 always fill the track exactly on every screen width (no
                 trailing blank space, no squeeze, no scroll). */}
-            <div className="flex h-9 w-full items-center gap-0.5 rounded-lg border border-[var(--field-edge)] bg-[var(--surface-inset)] p-0.5 lg:w-auto lg:shrink-0">
+            <div ref={trackRef} className="relative isolate flex h-9 w-full items-center gap-0.5 rounded-lg border border-[var(--field-edge)] bg-[var(--surface-inset)] p-0.5 lg:w-auto lg:shrink-0">
+              {pill && (
+                <span
+                  aria-hidden="true"
+                  className="segment-pill ink-solid absolute inset-y-0.5 left-0 -z-10 rounded-md shadow-sm"
+                  style={{ translate: `${pill.x}px 0`, width: pill.width }}
+                />
+              )}
               <button
                 onClick={() => handleTab("flagships")}
-                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
+                aria-pressed={activeTab === "flagships"}
+                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-200 select-none cursor-pointer ${
                   activeTab === "flagships"
-                    ? "ink-solid font-medium shadow-sm"
+                    ? pill ? "font-medium text-[color:var(--on-ink)]" : "ink-solid font-medium shadow-sm"
                     : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
@@ -312,10 +335,11 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
               <button
                 onClick={() => handleTab("latest-drops")}
+                aria-pressed={activeTab === "latest-drops"}
                 title={`Released in the last ${NEW_DROPS_WINDOW_DAYS} days, newest first`}
-                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
+                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-200 select-none cursor-pointer ${
                   activeTab === "latest-drops"
-                    ? "ink-solid font-medium shadow-sm"
+                    ? pill ? "font-medium text-[color:var(--on-ink)]" : "ink-solid font-medium shadow-sm"
                     : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
@@ -324,9 +348,10 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
               <button
                 onClick={() => handleTab("open-weights")}
-                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
+                aria-pressed={activeTab === "open-weights"}
+                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-200 select-none cursor-pointer ${
                   activeTab === "open-weights"
-                    ? "ink-solid font-medium shadow-sm"
+                    ? pill ? "font-medium text-[color:var(--on-ink)]" : "ink-solid font-medium shadow-sm"
                     : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
@@ -336,9 +361,10 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
               <button
                 onClick={() => handleTab("visual")}
-                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
+                aria-pressed={activeTab === "visual"}
+                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-200 select-none cursor-pointer ${
                   activeTab === "visual"
-                    ? "ink-solid font-medium shadow-sm"
+                    ? pill ? "font-medium text-[color:var(--on-ink)]" : "ink-solid font-medium shadow-sm"
                     : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
@@ -347,9 +373,10 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
               <button
                 onClick={() => handleTab("all")}
-                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-150 select-none cursor-pointer ${
+                aria-pressed={activeTab === "all"}
+                className={`h-full flex-auto whitespace-nowrap px-2.5 lg:flex-none rounded-md text-small font-sans tracking-tight transition-colors duration-200 select-none cursor-pointer ${
                   activeTab === "all"
-                    ? "ink-solid font-medium shadow-sm"
+                    ? pill ? "font-medium text-[color:var(--on-ink)]" : "ink-solid font-medium shadow-sm"
                     : "text-fg-muted hover:text-fg-strong hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 }`}
               >
@@ -433,7 +460,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                     setFilters(DEFAULT_MODEL_FILTERS)
                     setActiveTab("all")
                   }}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-[var(--surface-raised)] dark:bg-white/[0.04] px-3 py-1.5 text-small font-medium text-fg-strong hover:border-accent/50 hover:text-accent-ink active:scale-[0.98] transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-[var(--surface-raised)] dark:bg-white/[0.04] px-3 py-1.5 text-small font-medium text-fg-strong hover:border-accent/50 hover:text-accent-ink transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
                 >
                   <X size={12} />
                   Clear filter
@@ -462,7 +489,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                       type="button"
                       onClick={() => openModel(model)}
                       aria-label={`View details for ${model.name}`}
-                      className="group block w-full cursor-pointer text-left active:scale-[0.985] sm:active:scale-100"
+                      className="group block w-full cursor-pointer text-left"
                     >
                     {/* Card layout below the wide ledger breakpoint */}
                     <div className="lg:hidden">
@@ -481,7 +508,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
 
                       {/* Title + badge */}
                       <div className="flex items-start justify-between gap-2 mb-1">
-                        <span className="font-display font-semibold text-title leading-snug tracking-tight text-fg-strong min-w-0">
+                        <span className="font-display font-semibold text-title leading-snug text-fg-strong min-w-0">
                           {model.name}
                         </span>
                       </div>
@@ -528,7 +555,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                     {/* Desktop ledger row (lg and up): name and facts on one line, summary below. */}
                     <div className="hidden lg:block">
                       <div className="flex items-baseline gap-3">
-                        <span className="min-w-0 truncate font-display text-title font-semibold tracking-tight text-fg-strong transition-colors duration-150 group-hover:text-accent-ink">
+                        <span className="min-w-0 truncate font-display text-title font-semibold text-fg-strong transition-colors duration-150 group-hover:text-accent-ink">
                           {model.name}
                         </span>
                         <span className="shrink-0 text-small text-fg-muted">{model.companyName}</span>
@@ -578,7 +605,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
                   tapFeedback()
                   setShowAll((value) => !value)
                 }}
-                className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-[var(--field-edge)] bg-[var(--surface-raised)] px-4 text-small font-medium text-fg-strong transition-[color,border-color,transform] hover:border-accent/50 hover:text-accent-ink active:scale-[0.98]"
+                className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-[var(--field-edge)] bg-[var(--surface-raised)] px-4 text-small font-medium text-fg-strong transition-[color,border-color,transform] hover:border-accent/50 hover:text-accent-ink"
               >
                 {collapsed ? `Show all ${filteredModels.length}` : "Show fewer"}
               </button>
@@ -592,7 +619,7 @@ export default function HomeClient({ models, demoCards, quickAnswers }: { models
         <TextWithBlur>
           <section aria-labelledby="data-heading" className="mt-16">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 id="data-heading" className="font-display text-heading font-semibold tracking-tight text-fg-strong">
+              <h2 id="data-heading" className="font-display text-heading font-semibold text-fg-strong">
                 Use the data
               </h2>
               <Link href="/docs" className="shrink-0 text-small font-medium text-accent-ink underline-offset-4 hover:underline">

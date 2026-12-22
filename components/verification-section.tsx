@@ -37,7 +37,7 @@ export default function VerificationSection({ model }: { model: ModelItem }) {
       </h3>
       <p className="text-small font-sans text-fg leading-5 mb-3">
         <strong className="font-semibold text-fg-strong">
-          {isRetired ? "Retired record" : `${model.sources.length} primary source${model.sources.length === 1 ? "" : "s"} cited`}
+          {isRetired ? "Retired record" : `${model.sources.length} primary source${model.sources.length === 1 ? "" : "s"} cited.`}
         </strong>
         <span className="text-fg-muted">
           {" "}
@@ -81,10 +81,14 @@ export default function VerificationSection({ model }: { model: ModelItem }) {
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-fg hover:text-accent-ink transition-colors break-words"
+              className="text-fg hover:text-accent-ink transition-colors break-words"
             >
-              <span className="font-medium">{s.title}</span>
-              <ExternalLink size={11} className="shrink-0 opacity-50" />
+              <span className="font-medium">{s.title.slice(0, s.title.lastIndexOf(" ") + 1)}</span>
+              {/* The last word carries the icon, so it can never wrap onto a line alone. */}
+              <span className="whitespace-nowrap font-medium">
+                {s.title.slice(s.title.lastIndexOf(" ") + 1)}
+                <ExternalLink size={11} aria-hidden="true" className="ml-1 inline-block align-[-1px] opacity-50" />
+              </span>
             </a>
             <span className="text-fg-muted">, {s.publisher}, checked {formatDate(s.accessedAt)}</span>
           </li>

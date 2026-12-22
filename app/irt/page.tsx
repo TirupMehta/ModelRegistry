@@ -98,7 +98,7 @@ export default function IrtPage() {
         }}
       />
       <section className="page">
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-2">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           IRT ability board
         </h1>
         <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-small font-sans text-fg-muted">
@@ -148,7 +148,7 @@ export default function IrtPage() {
           ))}
         </div>
 
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-10 mb-3">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
           Ability and interval
         </h2>
         <p className="mb-4 max-w-[68ch] text-body text-fg leading-6 sm:leading-7">
@@ -222,7 +222,7 @@ export default function IrtPage() {
           </table>
         </div>
 
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-10 mb-3">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
           How the fit decides
         </h2>
         <p className="mb-3 max-w-[68ch] text-body text-fg leading-6 sm:leading-7">
@@ -238,7 +238,7 @@ export default function IrtPage() {
           the test suite asserts exactly that.
         </p>
 
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-10 mb-3">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
           Cohorts and hygiene
         </h2>
         <p className="mb-4 max-w-[68ch] text-body text-fg leading-6 sm:leading-7">
@@ -282,7 +282,7 @@ export default function IrtPage() {
           </div>
         ) : null}
 
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-10 mb-3">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
           What this board does not claim
         </h2>
         <ul className="mb-3 max-w-[68ch] list-disc space-y-2 pl-5 text-body text-fg leading-6 sm:leading-7">

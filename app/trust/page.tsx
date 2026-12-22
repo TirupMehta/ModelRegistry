@@ -147,13 +147,13 @@ export default function TrustPage() {
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span>/</span>
           <span className="font-medium text-accent-ink">Trust and sourcing</span>
         </nav>
 
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           Why you can trust ModelRegistry
         </h1>
         <p className="mb-6 flex flex-wrap items-center gap-2 text-small font-sans text-fg-muted">
@@ -167,7 +167,7 @@ export default function TrustPage() {
 
         {/* The claim, stated plainly */}
         <div className="tile p-5 sm:p-6 mb-4">
-          <p className="font-display text-heading font-semibold tracking-tight text-fg-strong leading-snug mb-3">
+          <p className="font-display text-heading font-semibold text-fg-strong leading-snug mb-3">
             Every record is sourced, dated and checkable.
           </p>
           <p className="text-title text-fg-muted leading-7">
@@ -190,7 +190,7 @@ export default function TrustPage() {
               key={stat.label}
               className="tile p-4"
             >
-              <div className="text-heading font-display font-semibold tracking-tight text-fg-strong tabular-nums">
+              <div className="text-heading font-display font-semibold text-fg-strong tabular-nums">
                 {stat.value}
               </div>
               <div className="mt-1 text-small font-sans text-fg-muted leading-snug">
@@ -201,7 +201,7 @@ export default function TrustPage() {
         </div>
 
         {/* How a record gets published */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           How a record gets published
         </h2>
         <p className="text-body font-sans text-fg-muted mb-4 max-w-2xl">
@@ -294,7 +294,7 @@ export default function TrustPage() {
         </div>
 
         {/* Objections */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-1">
           The hard questions
         </h2>
         <p className="text-body font-sans text-fg-muted mb-5">
@@ -385,7 +385,7 @@ export default function TrustPage() {
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                    <span className="text-title font-medium tracking-tight text-fg-strong">
+                    <span className="text-title font-medium text-fg-strong">
                       {item.title}
                     </span>
                     <span className="inline-flex items-center rounded border border-black/10 dark:border-white/15 px-1.5 py-0.5 text-small font-sans text-fg-muted">
@@ -415,7 +415,7 @@ export default function TrustPage() {
         {/* Cross-checking */}
         <h2
           id="evidence"
-          className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1 scroll-mt-24"
+          className="text-heading font-display font-semibold text-fg-strong mb-1 scroll-mt-24"
         >
           How much cross-checking each record has
         </h2>
@@ -435,7 +435,7 @@ export default function TrustPage() {
               key={stat.label}
               className="tile p-4"
             >
-              <div className="text-heading font-display font-semibold tracking-tight text-fg-strong tabular-nums">
+              <div className="text-heading font-display font-semibold text-fg-strong tabular-nums">
                 {stat.value}
               </div>
               <div className="mt-1 text-small font-sans text-fg-muted leading-snug">
@@ -484,7 +484,7 @@ export default function TrustPage() {
         {/* Badges */}
         <h2
           id="badges"
-          className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-1 scroll-mt-24"
+          className="text-heading font-display font-semibold text-fg-strong mb-1 scroll-mt-24"
         >
           Badges say what kind of claim they are
         </h2>
@@ -531,7 +531,7 @@ export default function TrustPage() {
         </div>
 
         {/* Cite */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-3">
           How to cite this registry
         </h2>
         <div className="tile p-4 mb-3">
@@ -556,13 +556,13 @@ export default function TrustPage() {
         </p>
 
         {/* FAQ */}
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mb-4">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mb-4">
           Questions
         </h2>
         <div className="rule-t mb-12">
           {faq.map((item) => (
             <div key={item.q} className="py-4 rule-b">
-              <h3 className="text-title font-medium tracking-tight text-fg-strong mb-1.5">
+              <h3 className="text-title font-medium text-fg-strong mb-1.5">
                 {item.q}
               </h3>
               <p className="text-body font-sans text-fg-muted leading-6 max-w-2xl">

@@ -181,7 +181,7 @@ export default function AlertsPopup() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="alerts-popup-title"
-      className="alerts-popup-backdrop fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md"
+      className="alerts-popup-backdrop fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/55 backdrop-blur-sm"
       onClick={close}
     >
       <div className="min-h-full flex justify-center p-3 sm:p-6">
@@ -207,7 +207,7 @@ export default function AlertsPopup() {
                 close()
               }}
               aria-label="Close waitlist popup"
-              className="inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-fg-muted transition-colors duration-150 hover:bg-black/5 hover:text-black active:scale-[0.985] dark:hover:bg-white/[0.06] dark:hover:text-white"
+              className="inline-flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-fg-muted transition-colors duration-150 hover:bg-black/5 hover:text-black dark:hover:bg-white/[0.06] dark:hover:text-white"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -215,7 +215,7 @@ export default function AlertsPopup() {
 
           <h2
             id="alerts-popup-title"
-            className="text-balance font-display text-heading font-semibold tracking-tight text-fg-strong sm:text-heading"
+            className="text-balance font-display text-heading font-semibold text-fg-strong sm:text-heading"
           >
             Every AI model update that matters, in your inbox.
           </h2>

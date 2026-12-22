@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { sans, display } from "./fonts"
 import "./globals.css"
 import FeedbackInit from "@/components/feedback-init"
+import PressSpring from "@/components/press-spring"
 import PostHogAnalytics from "@/components/posthog-analytics"
 import Footer from "@/components/footer"
 import { modelsData } from "@/data/models"
@@ -76,7 +77,10 @@ export const metadata: Metadata = {
 // The page color, so browser chrome matches the paper. The boot script below
 // rewrites it when the stored or system theme is dark.
 export const viewport: Viewport = {
-  themeColor: "#f3f0e9",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f0e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+  ],
   // Lets the page paint under the notch/home indicator so env(safe-area-inset-*)
   // reports real values (the share preview relies on it). resizes-content makes
   // Android Chrome shrink the layout viewport when the keyboard opens, so
@@ -208,6 +212,7 @@ window.setTimeout(function(){document.documentElement.classList.remove('no-trans
           Skip to main content
         </a>
         <FeedbackInit />
+        <PressSpring />
         <div className="flex-1 flex flex-col [&>main]:!min-h-0">{children}</div>
         <Footer />
         <PostHogAnalytics />

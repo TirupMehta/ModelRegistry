@@ -2,7 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@supports not (animation-timing-function: linear(0, 1)) {
+  :root {
+    --spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1) !important;
+    --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+}
+
 :root {
+  --spring-bouncy: linear(0, 0.108, 0.338, 0.59, 0.805, 0.96, 1.051, 1.09, 1.092, 1.072, 1.046, 1.022, 1.004, 0.995, 0.991, 0.992, 0.994, 0.997, 0.999, 1);
+  --spring-soft: linear(0, 0.129, 0.374, 0.608, 0.783, 0.899, 0.968, 1.005, 1.022, 1.027, 1.025, 1.019, 1.014, 1.009, 1.005, 1.003, 1.001, 1);
   /* Two accents, two jobs. `--accent` is a fill and display colour; it does
      not carry small text on paper (2.85:1 against the cream). `--accent-ink`
      is the text-safe step of the same hue (4.8:1). Tailwind reads the rgb
@@ -190,7 +199,7 @@ html.dark {
 }
 
 .alerts-popup-panel {
-  animation: alerts-popup-panel-in 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: alerts-popup-panel-in 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 /* The panel itself takes programmatic focus so the first Tab lands on the
@@ -236,7 +245,8 @@ body {
      tracking on mixed-case copy breaks word cohesion (the "weird" feeling).
      Airiness belongs in word-spacing + line-height, not letter-spacing. */
   letter-spacing: normal;
-  word-spacing: 0.02em;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -244,19 +254,15 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   text-wrap: balance;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.012em;
   line-height: 1.25;
-  word-spacing: 0.02em;
 }
 
 p {
   text-wrap: pretty;
-  letter-spacing: normal;
-  line-height: 1.75;
-  word-spacing: 0.08em;
+  line-height: 1.7;
 }
 
-/* Dark mode utility overrides */
 .dark body {
   background-color: var(--bg);
   color: var(--fg);
@@ -463,8 +469,8 @@ summary {
  */
 @keyframes reveal-in {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.55;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -477,7 +483,7 @@ summary {
     .reveal {
       animation: reveal-in linear both;
       animation-timeline: view();
-      animation-range: entry 5% entry 35%;
+      animation-range: entry 0% entry 18%;
     }
   }
 }
@@ -693,5 +699,105 @@ summary {
   }
   .analytics-ripple {
     display: none;
+  }
+}
+
+/* ── Finish ─────────────────────────────────────────────────────────────
+   Small things that are the same everywhere, set once. */
+
+/* Figures line up in columns and do not jitter when they change. */
+table,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+}
+
+input,
+textarea {
+  caret-color: var(--accent);
+}
+
+/* "Show more" opens instead of snapping, where the browser can do it. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    /* Room for focus rings at the edges. */
+    overflow-clip-margin: 6px;
+    transition:
+      block-size 220ms cubic-bezier(0.32, 0.72, 0, 1),
+      content-visibility 220ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+  /* A dialog springs out from the direction of the press and drops back. */
+  .dialog-scrim {
+    animation: dialog-fade 160ms ease-out both;
+  }
+  .dialog-panel {
+    animation:
+      dialog-fade 120ms ease-out backwards,
+      dialog-spring 400ms var(--spring-soft) backwards;
+  }
+  .dialog-leaving {
+    pointer-events: none;
+    animation: dialog-fade 150ms ease-in reverse both;
+  }
+  .dialog-panel-leaving {
+    animation: dialog-spring 150ms cubic-bezier(0.4, 0, 1, 1) reverse both;
+  }
+  /* Menus and popovers bubble out of their control. */
+  .pop-in {
+    transform-origin: top right;
+    animation:
+      dialog-fade 90ms ease-out backwards,
+      pop-spring 300ms var(--spring-bouncy) backwards;
+  }
+}
+
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-spring {
+  from {
+    translate: var(--tap-x, 0px) calc(var(--tap-y, 0px) + 16px);
+    scale: 0.92;
+  }
+}
+@keyframes pop-spring {
+  from {
+    translate: 0 -6px;
+    scale: 0.9;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --rule: rgba(60, 45, 20, 0.4);
+    --border-color: rgba(60, 45, 20, 0.4);
+    --text-muted: var(--text-secondary);
+  }
+  html.dark {
+    --rule: rgba(255, 255, 255, 0.4);
+    --border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* The selected filter's pill glides to the new tab and settles with a bounce. */
+@media (prefers-reduced-motion: no-preference) {
+  .segment-pill {
+    transition:
+      translate 360ms var(--spring-soft),
+      width 360ms var(--spring-soft);
   }
 }

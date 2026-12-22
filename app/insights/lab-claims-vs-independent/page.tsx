@@ -111,7 +111,7 @@ export default function LabClaimsPage() {
           </div>
         )}
 
-        <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">Every pair</h2>
+        <h2 className="mb-3 font-display text-heading font-semibold text-fg-strong">Every pair</h2>
         {EMPTY ? (
           <p className="mb-10 max-w-2xl text-body text-fg-muted">
             No pair meets the like-for-like rule yet. The CSV carries the header and no rows until a

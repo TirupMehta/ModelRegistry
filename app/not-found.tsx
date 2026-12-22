@@ -50,7 +50,7 @@ export default function NotFound() {
             />
           </svg>
           <div className="min-w-0">
-            <h1 className="max-w-[26ch] font-display text-page font-semibold tracking-tight text-fg-strong">
+            <h1 className="max-w-[26ch] font-display text-page font-semibold text-fg-strong">
               This page is not in the registry.
             </h1>
           </div>
@@ -96,7 +96,7 @@ export default function NotFound() {
 
         <section aria-labelledby="recent-heading" className="mt-8">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 id="recent-heading" className="font-display text-heading font-semibold tracking-tight text-fg-strong">
+            <h2 id="recent-heading" className="font-display text-heading font-semibold text-fg-strong">
               Recently released
             </h2>
             <Link href="/" className="shrink-0 text-small font-medium text-accent-ink underline-offset-4 hover:underline">

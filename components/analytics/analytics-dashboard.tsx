@@ -271,7 +271,7 @@ export default function AnalyticsDashboard() {
             </p>
             <h2
               id="analytics-traffic-title"
-              className="mt-1.5 font-display text-heading font-semibold tracking-tight text-[color:var(--panel-fg)]"
+              className="mt-1.5 font-display text-heading font-semibold text-[color:var(--panel-fg)]"
             >
               Traffic over time
             </h2>
@@ -297,7 +297,7 @@ export default function AnalyticsDashboard() {
                 <p className="text-caption font-medium uppercase tracking-wide text-[color:var(--panel-muted)]">
                   {primary.label}
                 </p>
-                <p className="mt-2.5 font-display text-display font-semibold leading-none tracking-tight tabular-nums text-[color:var(--panel-fg)]">
+                <p className="mt-2.5 font-display text-display font-semibold leading-none tabular-nums text-[color:var(--panel-fg)]">
                   <CountUp value={primary.value} format={(value) => formatMetric(primary.kind, value)} />
                 </p>
                 {primary.previous > 0 ? (
@@ -321,7 +321,7 @@ export default function AnalyticsDashboard() {
                     <p className="min-h-8 text-caption font-medium uppercase leading-4 tracking-wide text-[color:var(--panel-muted)]">
                       {metric.label}
                     </p>
-                    <p className="mt-2 font-display text-heading font-semibold leading-none tracking-tight tabular-nums text-[color:var(--panel-fg)] lg:text-page">
+                    <p className="mt-2 font-display text-heading font-semibold leading-none tabular-nums text-[color:var(--panel-fg)] lg:text-page">
                       <CountUp
                         value={metric.value}
                         format={(value) => formatMetric(metric.kind, value)}
@@ -412,7 +412,7 @@ export default function AnalyticsDashboard() {
             <p className="font-mono text-caption uppercase tracking-wide text-fg-muted">Method</p>
             <h2
               id="analytics-method-title"
-              className="mt-2 font-display text-title font-semibold tracking-tight text-fg-strong"
+              className="mt-2 font-display text-title font-semibold text-fg-strong"
             >
               How these numbers are counted
             </h2>
@@ -516,7 +516,7 @@ function DetailLedger({ current, replayKey }: { current: AnalyticsPayload; repla
   return (
     <section aria-label="Traffic detail" className="mt-12 sm:mt-16">
       <div className="rule-t flex items-end justify-between gap-4 pt-5 sm:pt-6">
-        <h2 className="font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="font-display text-heading font-semibold text-fg-strong">
           Traffic detail
         </h2>
         <span className="font-mono text-caption uppercase tracking-wide text-fg-muted">
@@ -541,7 +541,7 @@ function PagesPanel({ rows, replayKey }: { rows: AnalyticsPageRow[]; replayKey: 
       <div className="flex items-baseline justify-between gap-4">
         <h3
           id="analytics-pages-title"
-          className="font-display text-title font-semibold tracking-tight text-fg-strong"
+          className="font-display text-title font-semibold text-fg-strong"
         >
           Most viewed pages
         </h3>
@@ -605,7 +605,7 @@ function PageRowContent({
           >
             {row.label}
           </span>
-          <span className="shrink-0 font-display text-title font-semibold tabular-nums tracking-tight text-fg-strong">
+          <span className="shrink-0 font-display text-title font-semibold tabular-nums text-fg-strong">
             {formatCount(row.views)}
           </span>
         </span>
@@ -633,7 +633,7 @@ function SourcesPanel({ rows, replayKey }: { rows: AnalyticsSourceRow[]; replayK
       <div className="flex items-baseline justify-between gap-4">
         <h3
           id="analytics-sources-title"
-          className="font-display text-title font-semibold tracking-tight text-fg-strong"
+          className="font-display text-title font-semibold text-fg-strong"
         >
           Referrers
         </h3>
@@ -688,7 +688,7 @@ function EventsPanel({ rows }: { rows: AnalyticsEventRow[] }) {
       <div className="flex items-baseline justify-between gap-4">
         <h3
           id="analytics-events-title"
-          className="font-display text-title font-semibold tracking-tight text-fg-strong"
+          className="font-display text-title font-semibold text-fg-strong"
         >
           Product events
         </h3>
@@ -775,7 +775,7 @@ function AnalyticsErrorPanel({
         <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--panel-rule-strong)] bg-[var(--tile)] text-[color:var(--panel-muted)]">
           <Icon size={18} aria-hidden="true" />
         </span>
-        <h2 className="mt-4 font-display text-heading font-semibold tracking-tight text-[color:var(--panel-fg)]">
+        <h2 className="mt-4 font-display text-heading font-semibold text-[color:var(--panel-fg)]">
           {copy.title}
         </h2>
         <p className="mt-2 text-body leading-6 text-[color:var(--panel-muted)]">{copy.body}</p>
@@ -783,7 +783,7 @@ function AnalyticsErrorPanel({
           <button
             type="button"
             onClick={onRetry}
-            className="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[color:var(--panel-fg)] px-3.5 py-2 text-small font-semibold text-[color:var(--panel-bg)] shadow-sm transition-[background-color,color,transform] duration-200 ease-settle hover:bg-[rgb(var(--panel-accent-rgb))] hover:text-white active:scale-[0.97]"
+            className="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[color:var(--panel-fg)] px-3.5 py-2 text-small font-semibold text-[color:var(--panel-bg)] shadow-sm transition-[background-color,color,transform] duration-200 ease-settle hover:bg-[rgb(var(--panel-accent-rgb))] hover:text-white"
           >
             <RefreshCw size={13} aria-hidden="true" />
             Try again

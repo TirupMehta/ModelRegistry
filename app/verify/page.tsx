@@ -66,7 +66,7 @@ function readArtifacts(): { manifest: Manifest | null; signed: boolean } {
 
 function H2({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <h2 id={id} className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-10 mb-3">
+    <h2 id={id} className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
       {children}
     </h2>
   )
@@ -133,7 +133,7 @@ export default function VerifyPage() {
         }}
       />
       <section className="page">
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-2">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           Verify the snapshot
         </h1>
         <p className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-small font-sans text-fg-muted">

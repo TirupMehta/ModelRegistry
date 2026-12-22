@@ -72,7 +72,7 @@ export default function CompaniesClient({ models }: { models: ModelListItem[] })
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <Link
                   href={`/companies/${company.id}`}
-                  className="font-display text-heading font-semibold tracking-tight text-fg-strong transition-colors hover:text-accent-ink"
+                  className="font-display text-heading font-semibold text-fg-strong transition-colors hover:text-accent-ink"
                 >
                   {company.name}
                 </Link>

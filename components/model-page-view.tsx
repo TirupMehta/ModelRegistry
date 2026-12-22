@@ -3,9 +3,9 @@
 import { useState } from "react"
 import Link from "next/link"
 import type { ModelCore } from "@/lib/model-list"
-import { formatPriceLong, formatDate, priceSymbol } from "@/lib/utils"
+import { formatPriceLong, formatDate, priceSymbol, splitValue } from "@/lib/utils"
 import { buildModelSnippets, type SnippetTab } from "@/lib/snippets"
-import { ShareCardModal } from "@/components/share-card-modal"
+import dynamic from "next/dynamic"
 import { reportIssueUrl } from "@/components/verification-section"
 import { ProviderAvailability } from "@/components/provider-availability"
 import { useCopy } from "@/lib/use-copy"
@@ -25,6 +25,9 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { tapFeedback, selectFeedback, successFeedback } from "@/lib/feedback"
+
+// The card studio is heavy (canvas drawing); it downloads when it is first opened.
+const ShareCardModal = dynamic(() => import("@/components/share-card-modal").then((m) => m.ShareCardModal), { ssr: false })
 
 interface ModelPageViewProps {
   model: ModelCore
@@ -48,13 +51,6 @@ interface ModelPageViewProps {
   children?: React.ReactNode
   // Sources strip, rendered as the last row inside the datasheet card.
   footer?: React.ReactNode
-}
-
-/** "57.0% (Terminal-Bench 4.1, cheating-adjusted)" -> headline "57.0%", note "Terminal-Bench 4.1, cheating-adjusted". */
-function splitValue(text: string): { head: string; note: string } {
-  const open = text.indexOf(" (")
-  if (open < 0) return { head: text, note: "" }
-  return { head: text.slice(0, open), note: text.slice(open + 2).replace(/[)]$/, "") }
 }
 
 function Bar({ label, value, tone }: { label: string; value: string; tone: "lab" | "independent" }) {
@@ -127,7 +123,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150 shrink-0"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span className="shrink-0">/</span>
           <Link
@@ -191,7 +187,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
 
           {/* Model Title & SOTA Badge */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 sm:mb-5">
-            <h1 className="text-page font-display font-semibold tracking-tight leading-snug sm:leading-tight text-fg-strong">
+            <h1 className="text-page font-display font-semibold leading-snug sm:leading-tight text-fg-strong">
               {model.name}
             </h1>
             <span className="chip !px-2.5 !py-1 font-medium">
@@ -279,7 +275,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
           {/* Verified Benchmarks Section */}
           {Object.keys(model.benchmarks).length > 0 && (
             <div className="mb-6 border-t border-black/10 pt-5 sm:mb-8 dark:border-white/[0.08]">
-              <h2 className="mb-1 font-display text-title font-semibold tracking-tight text-fg-strong">
+              <h2 className="mb-1 font-display text-title font-semibold text-fg-strong">
                 Published benchmarks, lab reported
               </h2>
               <p className="-mt-1 mb-4 text-body font-sans text-fg-muted">
@@ -316,7 +312,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
           {/* Shipped Variants (e.g. API twins) */}
           {model.variants && model.variants.length > 0 && (
             <div className="mb-6 border-t border-black/10 pt-5 sm:mb-8 dark:border-white/[0.08]">
-              <h2 className="mb-3.5 font-display text-title font-semibold tracking-tight text-fg-strong">
+              <h2 className="mb-3.5 font-display text-title font-semibold text-fg-strong">
                 Shipped variants
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 font-sans text-small">
@@ -525,13 +521,15 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
       </main>
 
       {/* Share Studio Modal */}
-      <ShareCardModal
-        isOpen={isShareStudioOpen}
-        onClose={() => setIsShareStudioOpen(false)}
-        model={model}
-        folio={folio}
-        folioId={folioId}
-      />
+      {isShareStudioOpen && (
+        <ShareCardModal
+          isOpen={isShareStudioOpen}
+          onClose={() => setIsShareStudioOpen(false)}
+          model={model}
+          folio={folio}
+          folioId={folioId}
+        />
+      )}
     </div>
   )
 }

@@ -191,7 +191,7 @@ export default async function ComparePage({ params }: Props) {
             className="inline-flex items-center gap-1 hover:text-accent-ink transition-colors duration-150 shrink-0"
           >
             <ArrowLeft size={13} />
-            <span>Ledger</span>
+            <span>All models</span>
           </Link>
           <span className="shrink-0">/</span>
           <Link href="/compare" className="hover:text-accent-ink transition-colors duration-150 shrink-0">
@@ -203,7 +203,7 @@ export default async function ComparePage({ params }: Props) {
           </span>
         </nav>
 
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-3">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           {a.name} vs {b.name}
         </h1>
         <p className="mb-5 flex flex-wrap items-center gap-2 text-small font-sans text-fg-muted">
@@ -230,7 +230,7 @@ export default async function ComparePage({ params }: Props) {
         </div>
 
         {/* Where they differ, with the size of each gap */}
-        <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mb-1 font-display text-heading font-semibold text-fg-strong">
           Where they differ
         </h2>
         <p className="text-body font-sans text-fg-muted mb-3">
@@ -297,7 +297,7 @@ export default async function ComparePage({ params }: Props) {
               className="tile-link group block p-5"
             >
               <div className="text-small text-fg-muted">{model.companyName}</div>
-              <div className="mt-0.5 font-display text-heading font-semibold tracking-tight text-fg-strong transition-colors group-hover:text-accent-ink">
+              <div className="mt-0.5 font-display text-heading font-semibold text-fg-strong transition-colors group-hover:text-accent-ink">
                 {model.name}
               </div>
               <div className="mt-1 text-small text-fg-muted">
@@ -309,7 +309,7 @@ export default async function ComparePage({ params }: Props) {
         </div>
 
         {/* Spec table */}
-        <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mb-3 font-display text-heading font-semibold text-fg-strong">
           Specification
         </h2>
         <div className="overflow-x-auto mb-9 -mx-1 px-1">
@@ -361,7 +361,7 @@ export default async function ComparePage({ params }: Props) {
         </div>
 
         {/* Benchmarks */}
-        <h2 className="mb-1 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mb-1 font-display text-heading font-semibold text-fg-strong">
           Benchmarks both laboratories published
         </h2>
         <p className="text-body font-sans text-fg-muted mb-3">
@@ -462,7 +462,7 @@ export default async function ComparePage({ params }: Props) {
               key={model.id}
               className="tile p-4"
             >
-              <h2 className="text-title font-display font-semibold tracking-tight text-fg-strong mb-2.5">
+              <h2 className="text-title font-display font-semibold text-fg-strong mb-2.5">
                 Where {model.name} leads
               </h2>
               <ul className="space-y-2">
@@ -478,7 +478,7 @@ export default async function ComparePage({ params }: Props) {
         </div>
 
         {/* FAQ */}
-        <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">
+        <h2 className="mb-3 font-display text-heading font-semibold text-fg-strong">
           Common questions
         </h2>
         <div className="rule-t mb-9">
@@ -497,7 +497,7 @@ export default async function ComparePage({ params }: Props) {
         {/* Related */}
         {related.length > 0 && (
           <>
-            <h2 className="mb-3 font-display text-heading font-semibold tracking-tight text-fg-strong">
+            <h2 className="mb-3 font-display text-heading font-semibold text-fg-strong">
               Related comparisons
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0 rule-t mb-8">

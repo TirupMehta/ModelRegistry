@@ -68,7 +68,7 @@ export default function AlertsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLdBreadcrumb) }} />
 
       <section className="page">
-        <h1 className="text-page font-display font-semibold tracking-tight text-fg-strong mb-2">
+        <h1 className="text-page font-display font-semibold text-fg-strong mb-3">
           Model Alerts
         </h1>
         <p className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-small font-sans text-fg-muted">
@@ -110,7 +110,7 @@ export default function AlertsPage() {
           ))}
         </div>
 
-        <h2 className="text-heading font-display font-semibold tracking-tight text-fg-strong mt-10 mb-3">
+        <h2 className="text-heading font-display font-semibold text-fg-strong mt-10 mb-3">
           What this is, for now
         </h2>
         <div className="text-body text-fg leading-6 sm:leading-7 space-y-2 max-w-2xl">
