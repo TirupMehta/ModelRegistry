@@ -729,6 +729,8 @@ textarea {
   details::details-content {
     block-size: 0;
     overflow: clip;
+    /* Room for focus rings at the edges. */
+    overflow-clip-margin: 6px;
     transition:
       block-size 280ms cubic-bezier(0.32, 0.72, 0, 1),
       content-visibility 280ms allow-discrete;
@@ -741,7 +743,7 @@ textarea {
     animation: alerts-popup-backdrop-in 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
   }
   .dialog-panel {
-    animation: alerts-popup-panel-in 360ms cubic-bezier(0.32, 0.72, 0, 1) both;
+    animation: alerts-popup-panel-in 360ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
   }
 }
 

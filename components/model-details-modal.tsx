@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import type { ModelListItem } from "@/lib/model-list"
-import { formatPriceLong, formatDate } from "@/lib/utils"
+import { formatPriceLong, formatDate, splitValue } from "@/lib/utils"
 import {
   X,
   ExternalLink,
@@ -302,8 +302,11 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
                           i === 0 ? "text-accent-ink" : "text-fg-strong"
                         }`}
                       >
-                        {value}
+                        {splitValue(String(value)).head}
                       </span>
+                      {splitValue(String(value)).note && (
+                        <span className="mt-0.5 block text-caption text-fg-muted break-words">{splitValue(String(value)).note}</span>
+                      )}
                       <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
                         <span
                           className={`block h-full rounded-full ${i === 0 ? "bg-accent" : "bg-black/30 dark:bg-white/30"}`}

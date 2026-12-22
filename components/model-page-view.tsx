@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import type { ModelCore } from "@/lib/model-list"
-import { formatPriceLong, formatDate, priceSymbol } from "@/lib/utils"
+import { formatPriceLong, formatDate, priceSymbol, splitValue } from "@/lib/utils"
 import { buildModelSnippets, type SnippetTab } from "@/lib/snippets"
 import { ShareCardModal } from "@/components/share-card-modal"
 import { reportIssueUrl } from "@/components/verification-section"
@@ -48,13 +48,6 @@ interface ModelPageViewProps {
   children?: React.ReactNode
   // Sources strip, rendered as the last row inside the datasheet card.
   footer?: React.ReactNode
-}
-
-/** "57.0% (Terminal-Bench 4.1, cheating-adjusted)" -> headline "57.0%", note "Terminal-Bench 4.1, cheating-adjusted". */
-function splitValue(text: string): { head: string; note: string } {
-  const open = text.indexOf(" (")
-  if (open < 0) return { head: text, note: "" }
-  return { head: text.slice(0, open), note: text.slice(open + 2).replace(/[)]$/, "") }
 }
 
 function Bar({ label, value, tone }: { label: string; value: string; tone: "lab" | "independent" }) {
