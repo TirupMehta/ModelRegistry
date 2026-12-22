@@ -29,7 +29,7 @@ export default function ExitGhost({ children }: { children: ReactNode }) {
       ;[ghost, ...ghost.querySelectorAll<HTMLElement>("*")].forEach((el, i) => {
         if (scrolled[i]) el.scrollTop = scrolled[i]
       })
-      window.setTimeout(() => ghost.remove(), 220)
+      window.setTimeout(() => ghost.remove(), 170)
     }
   }, [])
 

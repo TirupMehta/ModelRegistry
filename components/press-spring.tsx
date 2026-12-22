@@ -25,9 +25,9 @@ export default function PressSpring() {
       down.cancel()
       const frames = [{ scale: from === "none" ? "1" : from }, { scale: "1" }]
       try {
-        el.animate(frames, { duration: 520, easing: SPRING.bouncy })
+        el.animate(frames, { duration: 380, easing: SPRING.bouncy })
       } catch {
-        el.animate(frames, { duration: 380, easing: SPRING.fallback })
+        el.animate(frames, { duration: 280, easing: SPRING.fallback })
       }
     }
 
@@ -42,7 +42,7 @@ export default function PressSpring() {
       // A wide row moves a few pixels; a small chip can give much more.
       const width = el.getBoundingClientRect().width
       const depth = width > 420 ? 0.988 : width > 180 ? 0.972 : 0.93
-      const down = el.animate([{ scale: String(depth) }], { duration: 110, easing: "ease-out", fill: "forwards" })
+      const down = el.animate([{ scale: String(depth) }], { duration: 70, easing: "ease-out", fill: "forwards" })
       held = { el, depth, down }
     }
 

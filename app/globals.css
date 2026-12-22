@@ -199,7 +199,7 @@ html.dark {
 }
 
 .alerts-popup-panel {
-  animation: alerts-popup-panel-in 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: alerts-popup-panel-in 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 /* The panel itself takes programmatic focus so the first Tab lands on the
@@ -469,8 +469,8 @@ summary {
  */
 @keyframes reveal-in {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.55;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -483,7 +483,7 @@ summary {
     .reveal {
       animation: reveal-in linear both;
       animation-timeline: view();
-      animation-range: entry 5% entry 35%;
+      animation-range: entry 0% entry 18%;
     }
   }
 }
@@ -732,34 +732,34 @@ textarea {
     /* Room for focus rings at the edges. */
     overflow-clip-margin: 6px;
     transition:
-      block-size 280ms cubic-bezier(0.32, 0.72, 0, 1),
-      content-visibility 280ms allow-discrete;
+      block-size 220ms cubic-bezier(0.32, 0.72, 0, 1),
+      content-visibility 220ms allow-discrete;
   }
   details[open]::details-content {
     block-size: auto;
   }
   /* A dialog springs out from the direction of the press and drops back. */
   .dialog-scrim {
-    animation: dialog-fade 220ms ease-out both;
+    animation: dialog-fade 160ms ease-out both;
   }
   .dialog-panel {
     animation:
-      dialog-fade 160ms ease-out backwards,
-      dialog-spring 520ms var(--spring-soft) backwards;
+      dialog-fade 120ms ease-out backwards,
+      dialog-spring 400ms var(--spring-soft) backwards;
   }
   .dialog-leaving {
     pointer-events: none;
-    animation: dialog-fade 200ms ease-in reverse both;
+    animation: dialog-fade 150ms ease-in reverse both;
   }
   .dialog-panel-leaving {
-    animation: dialog-spring 200ms cubic-bezier(0.4, 0, 1, 1) reverse both;
+    animation: dialog-spring 150ms cubic-bezier(0.4, 0, 1, 1) reverse both;
   }
   /* Menus and popovers bubble out of their control. */
   .pop-in {
     transform-origin: top right;
     animation:
-      dialog-fade 120ms ease-out backwards,
-      pop-spring 420ms var(--spring-bouncy) backwards;
+      dialog-fade 90ms ease-out backwards,
+      pop-spring 300ms var(--spring-bouncy) backwards;
   }
 }
 
@@ -797,7 +797,7 @@ textarea {
 @media (prefers-reduced-motion: no-preference) {
   .segment-pill {
     transition:
-      translate 460ms var(--spring-soft),
-      width 460ms var(--spring-soft);
+      translate 360ms var(--spring-soft),
+      width 360ms var(--spring-soft);
   }
 }

@@ -5,7 +5,7 @@ import Link from "next/link"
 import type { ModelCore } from "@/lib/model-list"
 import { formatPriceLong, formatDate, priceSymbol, splitValue } from "@/lib/utils"
 import { buildModelSnippets, type SnippetTab } from "@/lib/snippets"
-import { ShareCardModal } from "@/components/share-card-modal"
+import dynamic from "next/dynamic"
 import { reportIssueUrl } from "@/components/verification-section"
 import { ProviderAvailability } from "@/components/provider-availability"
 import { useCopy } from "@/lib/use-copy"
@@ -25,6 +25,9 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { tapFeedback, selectFeedback, successFeedback } from "@/lib/feedback"
+
+// The card studio is heavy (canvas drawing); it downloads when it is first opened.
+const ShareCardModal = dynamic(() => import("@/components/share-card-modal").then((m) => m.ShareCardModal), { ssr: false })
 
 interface ModelPageViewProps {
   model: ModelCore
@@ -518,13 +521,15 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
       </main>
 
       {/* Share Studio Modal */}
-      <ShareCardModal
-        isOpen={isShareStudioOpen}
-        onClose={() => setIsShareStudioOpen(false)}
-        model={model}
-        folio={folio}
-        folioId={folioId}
-      />
+      {isShareStudioOpen && (
+        <ShareCardModal
+          isOpen={isShareStudioOpen}
+          onClose={() => setIsShareStudioOpen(false)}
+          model={model}
+          folio={folio}
+          folioId={folioId}
+        />
+      )}
     </div>
   )
 }

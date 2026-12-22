@@ -17,10 +17,13 @@ import {
   Terminal,
   Share2,
 } from "lucide-react"
-import { ShareCardModal } from "./share-card-modal"
+import dynamic from "next/dynamic"
 import ModelEvidence from "./model-evidence"
 import { tapFeedback, successFeedback } from "@/lib/feedback"
 import { useCopy } from "@/lib/use-copy"
+
+// The card studio is heavy (canvas drawing); it downloads when it is first opened.
+const ShareCardModal = dynamic(() => import("@/components/share-card-modal").then((m) => m.ShareCardModal), { ssr: false })
 
 interface ModelDetailsModalProps {
   model: ModelListItem | null
@@ -138,7 +141,7 @@ export default function ModelDetailsModal({ model, onClose, folio, folioId }: Mo
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md dialog-scrim"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/55 backdrop-blur-sm dialog-scrim"
       onClick={handleClose}
     >
       <div className="min-h-full flex justify-center p-3 sm:p-6">

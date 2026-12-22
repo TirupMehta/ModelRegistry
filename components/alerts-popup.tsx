@@ -181,7 +181,7 @@ export default function AlertsPopup() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="alerts-popup-title"
-      className="alerts-popup-backdrop fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md"
+      className="alerts-popup-backdrop fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/55 backdrop-blur-sm"
       onClick={close}
     >
       <div className="min-h-full flex justify-center p-3 sm:p-6">

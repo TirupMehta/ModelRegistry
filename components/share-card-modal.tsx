@@ -837,7 +837,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
       aria-modal="true"
       aria-label="Social card studio"
       onClick={onClose}
-      className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-md dialog-scrim"
+      className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/55 backdrop-blur-sm dialog-scrim"
     >
       <div className="min-h-full flex justify-center p-2 sm:p-5">
       <div
@@ -889,7 +889,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
               <div className="flex items-center gap-2">
                 <Sparkles size={16} className="text-accent-ink" />
                 <h3 className="text-body font-medium tracking-tight text-fg-strong">
-                  Social Card Studio
+                  Share card
                 </h3>
               </div>
               <button
@@ -904,7 +904,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
             {/* Format / Aspect Ratio Selector */}
             <div className="mb-5">
               <label className="text-caption font-sans text-fg-muted block mb-2 font-medium">
-                FORMAT & RATIO
+                Format
               </label>
               <div className="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-black/[0.03] dark:bg-white/[0.04] border border-black/5 dark:border-white/[0.06]">
                 <button
@@ -946,7 +946,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
             {/* Card Theme Palette */}
             <div className="mb-6">
               <label className="text-caption font-sans text-fg-muted block mb-2 font-medium">
-                CARD PALETTE
+                Card palette
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -960,7 +960,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                       : "border-black/10 dark:border-white/[0.08] text-fg-muted hover:border-black/30 dark:hover:border-white/20"
                   }`}
                 >
-                  <span>Obsidian Noir</span>
+                  <span>Dark</span>
                   {/* The swatch shows the card's own paper, not the page's. */}
                   <span className="w-3.5 h-3.5 rounded-full bg-[#0C0D10] border border-white/20 shrink-0" />
                 </button>
@@ -975,7 +975,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
                       : "border-black/10 dark:border-white/[0.08] text-fg-muted hover:border-black/30 dark:hover:border-white/20"
                   }`}
                 >
-                  <span>Vellum Archival</span>
+                  <span>Light</span>
                   <span className="w-3.5 h-3.5 rounded-full bg-[#F7F7F4] border border-black/20 shrink-0" />
                 </button>
               </div>
@@ -997,7 +997,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>COPY IMAGE (CTRL+V ON X/LINKEDIN)</span>
+                  <span>Copy image</span>
                 </>
               )}
             </button>
@@ -1033,7 +1033,7 @@ function ShareCardModalInner({ model, isOpen, onClose, folio, folioId }: ShareCa
               ) : (
                 <>
                   <Code2 size={12} />
-                  <span>Copy GitHub README Badge Markdown</span>
+                  <span>Copy README badge</span>
                 </>
               )}
             </button>
