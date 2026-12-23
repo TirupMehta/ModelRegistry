@@ -62,7 +62,7 @@ function Bar({ label, value, tone }: { label: string; value: string; tone: "lab"
       <span className="h-2 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]" aria-hidden="true">
         {isPercent && (
           <span
-            className={`block h-full rounded-full ${tone === "independent" ? "bg-black dark:bg-[var(--surface-raised)]" : "bg-accent"}`}
+            className={`block h-full rounded-full ${tone === "independent" ? "bg-[var(--ink)]" : "bg-accent"}`}
             style={{ width: `${pct}%` }}
           />
         )}
@@ -133,7 +133,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
             {model.companyName}
           </Link>
           <span className="shrink-0">/</span>
-          <span className="text-accent-ink font-medium truncate">{model.id}</span>
+          <span className="text-accent-ink font-medium truncate" aria-current="page">{model.name}</span>
         </div>
 
         {/* Datasheet Container */}
@@ -278,7 +278,7 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
               <h2 className="mb-1 font-display text-title font-semibold text-fg-strong">
                 Published benchmarks, lab reported
               </h2>
-              <p className="-mt-1 mb-4 text-body font-sans text-fg-muted">
+              <p className="-mt-1 mb-4 text-small font-sans text-fg-muted">
                 Figures published by the lab, not reproduced independently.
               </p>
               {(() => {
@@ -322,17 +322,17 @@ export default function ModelPageView({ model, siblings, folio, folioId, promoEn
                     className="tile p-4 sm:p-[18px] leading-relaxed flex flex-col"
                   >
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-2">
-                      <span className="text-small sm:text-body font-semibold text-fg-strong tracking-wide">
+                      <span className="text-small sm:text-body font-semibold text-fg-strong">
                         {variant.name}
                       </span>
                       <span className="chip">
                         {variant.role}
                       </span>
                     </div>
-                    <p className="text-small sm:text-body text-fg-muted leading-[1.7]">
+                    <p className="text-small text-fg-muted leading-6">
                       {variant.detail}
                     </p>
-                    <p className="tabular-nums text-small sm:text-body text-fg font-medium mt-2.5 pt-2.5 border-t border-dashed border-black/10 dark:border-white/10 leading-6 break-words">
+                    <p className="tabular-nums text-small text-fg font-medium mt-2.5 pt-2.5 border-t border-dashed border-black/10 dark:border-white/10 leading-6 break-words">
                       {variant.pricingNote}
                     </p>
                     {variant.link && (
