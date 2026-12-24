@@ -862,6 +862,10 @@ async function main() {
   await expectPng("/api/og?lab=openai")
   await expectPng(`/api/og?a=${EXPECTED.openaiFlagship}&b=${EXPECTED.newestId}`)
   await expectPng("/api/og")
+  await expectPng("/og/site.png")
+  await expectPng(`/og/model/${EXPECTED.openaiFlagship}.png`)
+  await expectPng("/og/page/best/voice.png")
+  await expectPng("/api/og?theme=dark")
 
   // Official CLI (cli/): the packaged client must work against this build, not
   // just against production. Each call is a real child process.

@@ -7,7 +7,7 @@ import { companies } from "@/data/companies"
 import { modelsData } from "@/data/models"
 import { datasetRevision } from "@/data/revision"
 import { formatDate, safeJsonLd } from "@/lib/utils"
-import { articleShareFields } from "@/lib/share"
+import { ogImageUrl, articleShareFields } from "@/lib/share"
 import {
   SITE,
   breadcrumbList,
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...articleShareFields(),
       images: [
         {
-          url: `${SITE}/api/og?a=${a.id}&b=${b.id}`,
+          url: ogImageUrl({ a: a.id, b: b.id }),
           width: 1200,
           height: 630,
           alt: `${a.name} vs ${b.name}`,
@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${a.name} vs ${b.name}`,
       description,
-      images: [`${SITE}/api/og?a=${a.id}&b=${b.id}`],
+      images: [ogImageUrl({ a: a.id, b: b.id })],
     },
   }
 }
@@ -115,7 +115,7 @@ export default async function ComparePage({ params }: Props) {
     "@id": `${canonical}#comparison`,
     headline: `${a.name} vs ${b.name}`,
     description: comparison.summary,
-    image: `${SITE}/api/og?a=${a.id}&b=${b.id}`,
+    image: ogImageUrl({ a: a.id, b: b.id }),
     datePublished: isoDateTime(a.releaseDate < b.releaseDate ? b.releaseDate : a.releaseDate),
     dateModified: isoDateTime(datasetRevision.revisedAt),
     author: { "@id": `${SITE}/#organization` },

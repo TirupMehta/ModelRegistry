@@ -22,7 +22,7 @@ export const metadata: Metadata = withShare({
     url: `${SITE_URL}/about`,
     siteName: "ModelRegistry",
     type: "website",
-    images: [{ url: "/api/og?theme=light", width: 1200, height: 630, alt: "About ModelRegistry" }],
+    images: [{ url: "/og/site.png", width: 1200, height: 630, alt: "About ModelRegistry" }],
   },
 }, { page: "/about" }, "/about")
 

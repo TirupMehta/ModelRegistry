@@ -39,7 +39,7 @@ for (const rel of walk("app")) {
   if (NOT_INDEXED.has(rel)) continue
   const src = read(rel)
   if (!/export const metadata|export async function generateMetadata|export function generateMetadata/.test(src)) continue
-  const ok = rel === ROOT_LAYOUT ? src.includes("/api/og?") : src.includes("withShare(") || /images:\s*\[/.test(src)
+  const ok = rel === ROOT_LAYOUT ? src.includes("/og/site.png") : src.includes("withShare(") || /images:\s*\[/.test(src)
   check(`share-image ${rel}`, ok, "has metadata but no share image")
 }
 
@@ -59,8 +59,8 @@ for (const rel of walk("app")) {
 
 // 2. Every page card a route asks for exists in lib/share.ts.
 console.log("Page cards")
-const share = read("lib/share.ts")
-const cards = new Set([...share.matchAll(/case "([^"]+)":/g)].map((m) => m[1]))
+const shareSource = read("lib/share.ts")
+const cards = new Set([...shareSource.matchAll(/case "([^"]+)":/g)].map((m) => m[1]))
 const used = new Set()
 for (const rel of walk("app")) {
   for (const m of read(rel).matchAll(/withShare\([\s\S]*?\{ page: "([^"]+)" \}/g)) used.add(m[1])
@@ -68,12 +68,15 @@ for (const rel of walk("app")) {
 for (const p of used) check(`page-card ${p}`, cards.has(p), "withShare asks for a card that does not exist")
 
 // 3. The image route renders page and task cards.
-const og = read("app/api/og/route.tsx")
+const og = read("lib/og-render.tsx")
 check("og route renders page cards", og.includes("pageCard("))
 check("og route renders task cards", og.includes('searchParams.get("task")'))
 check("og route renders model pair cards", og.includes('searchParams.get("a")') && og.includes('searchParams.get("b")'))
 const compare = read("app/compare/[slug]/page.tsx")
-check("compare pages share the pair image, not model A alone", compare.includes("/api/og?a=${a.id}&b=${b.id}") && !compare.includes("/api/og?model="))
+check("compare pages share the pair image, not model A alone", compare.includes("ogImageUrl({ a: a.id, b: b.id })") && !compare.includes("ogImageUrl({ model:"))
+const listed = shareSource.slice(shareSource.indexOf("OG_PAGE_KEYS = ["), shareSource.indexOf("]", shareSource.indexOf("OG_PAGE_KEYS = [")))
+const unlisted = [...shareSource.matchAll(/case "(\/[^"]*)"/g)].map((m) => m[1]).filter((key) => !listed.includes(`"${key}"`))
+check("every page card is prerendered", unlisted.length === 0, unlisted.join(", "))
 
 // 4. Public model JSON never leaks an internal verification status.
 console.log("Public status parity")

@@ -10,7 +10,7 @@ import { resolveCompanyFallback } from "@/lib/model-fallback"
 import { independentFor } from "@/lib/independent"
 import { specialistBoardForModel } from "@/lib/specialist"
 import { modelSiblings, modelFolio } from "@/lib/registry"
-import { articleShareFields } from "@/lib/share"
+import { ogImageUrl, articleShareFields } from "@/lib/share"
 import { ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from "@/lib/entities"
 import { isoDateTime, measuredProperties } from "@/lib/seo"
 import { buildAlternatives } from "@/lib/alternatives"
@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...articleShareFields(),
       images: [
         {
-          url: `https://modelregistry.tirup.in/api/og?model=${model.id}`,
+          url: ogImageUrl({ model: model.id }),
           width: 1200,
           height: 630,
           alt: `${model.name} Datasheet`,
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${model.name} - Technical Specs & Benchmarks`,
       description,
-      images: [`https://modelregistry.tirup.in/api/og?model=${model.id}`],
+      images: [ogImageUrl({ model: model.id })],
     },
   }
 }
@@ -115,7 +115,7 @@ export default async function ModelPage({ params }: Props) {
     "@id": `https://modelregistry.tirup.in/models/${model.id}#datasheet`,
     headline: `${model.name} - specs, context and benchmarks`,
     description: model.highlight,
-    image: `https://modelregistry.tirup.in/api/og?model=${model.id}`,
+    image: ogImageUrl({ model: model.id }),
     datePublished: isoDateTime(model.releaseDate),
     dateModified: isoDateTime(model.lastVerifiedAt),
     author: { "@id": ORGANIZATION_ID },

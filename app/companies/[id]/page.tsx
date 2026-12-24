@@ -6,7 +6,7 @@ import TextWithBlur from "@/components/text-with-blur"
 import { companies } from "@/data/companies"
 import { modelsData } from "@/data/models"
 import { formatDate, getRelativeTimeString, parseLocalDate, safeJsonLd } from "@/lib/utils"
-import { articleShareFields } from "@/lib/share"
+import { ogImageUrl, articleShareFields } from "@/lib/share"
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react"
 
 interface Props {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...articleShareFields(),
       images: [
         {
-          url: `${SITE_URL}/api/og?lab=${lab.id}`,
+          url: ogImageUrl({ lab: lab.id }),
           width: 1200,
           height: 630,
           alt: `${lab.name} Laboratory Profile`,
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${lab.name} - Models & Checkpoints`,
       description,
-      images: [`${SITE_URL}/api/og?lab=${lab.id}`],
+      images: [ogImageUrl({ lab: lab.id })],
     },
   }
 }

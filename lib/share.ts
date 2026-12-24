@@ -8,6 +8,8 @@ import { buildSpecialistBoard, specialistLeadValue } from "@/lib/specialist"
 import { IRT_SCORES } from "@/data/irt-scores"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 import { ANALYTICS_CACHE_SECONDS } from "@/lib/analytics-types"
+import { buildBestAnswers, bestSlug } from "@/lib/best"
+import { publishedComparisons } from "@/lib/seo"
 
 /**
  * Share previews: one place that decides what Open Graph and Twitter say for a
@@ -136,7 +138,94 @@ export function pageCard(path: string): PageCard | null {
 
 export type ShareImage = { page: string } | { model: string } | { lab: string } | { task: string } | { a: string; b: string }
 
+/** Every route `pageCard` draws. scripts/test-share.js fails if a case is missing here. */
+export const OG_PAGE_KEYS = [
+  "/about",
+  "/alerts",
+  "/analytics",
+  "/best",
+  "/best/voice",
+  "/best/video",
+  "/best/decisions",
+  "/changelog",
+  "/cli",
+  "/companies",
+  "/compare",
+  "/contact",
+  "/context",
+  "/docs",
+  "/editorial-policy",
+  "/flagships",
+  "/insights",
+  "/insights/cost-of-intelligence",
+  "/insights/lab-claims-vs-independent",
+  "/licenses",
+  "/methodology",
+  "/modalities",
+  "/open-source",
+  "/pricing",
+  "/privacy",
+  "/terms",
+  "/retired",
+  "/score",
+  "/irt",
+  "/suggest",
+  "/timeline",
+  "/trust",
+  "/why",
+  "/verify",
+]
+
+const taskSlugs = () => buildBestAnswers().map((answer) => bestSlug(answer.id))
+
+/** Address of a prerendered card below /og/, as path segments, or null if this one is not prerendered. */
+function ogSlug(image: ShareImage): string[] | null {
+  if ("model" in image) return modelsData.some((m) => m.id === image.model) ? ["model", `${image.model}.png`] : null
+  if ("lab" in image) return Object.hasOwn(companies, image.lab) ? ["lab", `${image.lab}.png`] : null
+  if ("task" in image) return taskSlugs().includes(image.task) ? ["task", `${image.task}.png`] : null
+  if ("page" in image) return OG_PAGE_KEYS.includes(image.page) ? ["page", ...`${image.page.slice(1)}.png`.split("/")] : null
+  const published = publishedComparisons(modelsData).some(({ a, b }) => a.id === image.a && b.id === image.b)
+  return published ? ["compare", image.a, `${image.b}.png`] : null
+}
+
+export function prerenderedOgSlugs(): string[][] {
+  const images: ShareImage[] = [
+    ...modelsData.map((m) => ({ model: m.id })),
+    ...Object.keys(companies).map((lab) => ({ lab })),
+    ...taskSlugs().map((task) => ({ task })),
+    ...OG_PAGE_KEYS.map((page) => ({ page })),
+    ...publishedComparisons(modelsData).map(({ a, b }) => ({ a: a.id, b: b.id })),
+  ]
+  return [["site.png"], ...images.flatMap((image) => { const slug = ogSlug(image); return slug ? [slug] : [] })]
+}
+
+/** The card query a prerendered address stands for. */
+export function ogParamsFromPath(slug: string[]): URLSearchParams | null {
+  const parts = [...slug]
+  const last = parts.pop()?.replace(/\.png$/, "")
+  if (!last) return null
+  const [kind, ...rest] = parts
+  if (!kind) return last === "site" ? new URLSearchParams() : null
+  if (kind === "page") return new URLSearchParams({ page: `/${[...rest, last].join("/")}` })
+  if (kind === "compare") return rest.length === 1 ? new URLSearchParams({ a: rest[0], b: last }) : null
+  return ["model", "lab", "task"].includes(kind) && rest.length === 0 ? new URLSearchParams({ [kind]: last }) : null
+}
+
+/** Where an `/api/og` query has a prerendered twin. A dark or unknown card has none. */
+export function prerenderedOgPath(query: URLSearchParams): string | null {
+  const rest = new URLSearchParams(query)
+  if (rest.get("theme") === "light") rest.delete("theme")
+  const entries = [...rest]
+  if (entries.length === 0) return "/og/site.png"
+  const keys = entries.map(([key]) => key).sort().join(",")
+  if (!["model", "lab", "task", "page", "a,b"].includes(keys)) return null
+  const slug = ogSlug(Object.fromEntries(entries) as ShareImage)
+  return slug ? `/og/${slug.join("/")}` : null
+}
+
 export function ogImageUrl(image: ShareImage): string {
+  const slug = ogSlug(image)
+  if (slug) return `${SITE_URL}/og/${slug.join("/")}`
   const q = new URLSearchParams(image as Record<string, string>)
   return `${SITE_URL}/api/og?${q.toString()}`
 }
