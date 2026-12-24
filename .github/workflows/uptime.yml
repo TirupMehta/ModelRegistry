@@ -60,7 +60,8 @@ jobs:
           check "/robots.txt" 200
           check "/api/v1/models" 200
           check "/api/check-updates" 200
-          check "/api/og?page=%2Fdocs" 200
+          check "/og/page/docs.png" 200
+          check "/api/og?page=%2Fdocs" 302
           check "/.well-known/mcp/server-card.json" 200
           check "/.well-known/agent-card.json" 200
           check "/.well-known/agent-skills/index.json" 200
