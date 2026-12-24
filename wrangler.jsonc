@@ -29,6 +29,20 @@
       "service": "modelregistry"
     }
   ],
+  "build": {
+    "command": "node scripts/ensure-worker.mjs"
+  },
+  // Branch previews (`wrangler preview`). Public values only: no secrets, and no
+  // self-reference binding, which would point a preview at the live Worker.
+  "previews": {
+    "vars": {
+      "NEXT_PUBLIC_SITE_URL": "https://modelregistry.tirup.in",
+      "NEXT_PUBLIC_POSTHOG_HOST": "https://us.i.posthog.com"
+    },
+    "observability": {
+      "enabled": true
+    }
+  },
   "observability": {
     "enabled": true
   }
