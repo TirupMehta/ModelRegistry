@@ -6,19 +6,19 @@
  * Adding a model never changes these numbers. They change only when the
  * evaluator publishes a new test or suite, or when a new calibration epoch is
  * declared on purpose (which bumps MERIDIAN_VERSION and rewrites the ledger).
- * Reference field: 35 current models reporting at least 7 tests on 2026-12-20.
+ * Reference field: 35 current models reporting at least 7 tests on 2026-12-24.
  */
 import type { Calibration } from "@/lib/meridian"
 
 export const meridianCalibration: Calibration = {
-  version: "5.0.0",
-  suite: "Intelligence Index v5.1",
-  calibratedAt: "2026-12-20",
+  version: "5.1.0",
+  suite: "Intelligence Index v5.1.1",
+  calibratedAt: "2026-12-24",
   tests: {
     "independent::terminalBench41": {
       transform: "logit",
       location: -0.182587,
-      scale: 0.971386,
+      scale: 1.018593,
       n: 36
     },
     "independent::hleDiamond": {
@@ -30,7 +30,7 @@ export const meridianCalibration: Calibration = {
     "independent::aaBriefcase": {
       transform: "identity",
       location: 1567.5,
-      scale: 161.6034,
+      scale: 158.6382,
       n: 36
     },
     "independent::omniscience": {
@@ -47,20 +47,20 @@ export const meridianCalibration: Calibration = {
     },
     "independent::terminalBenchScience": {
       transform: "logit",
-      location: -1.213966,
-      scale: 2.339442,
+      location: -1.191448,
+      scale: 2.517469,
       n: 35
     },
     "independent::automationBench": {
       transform: "logit",
-      location: 0.721785,
-      scale: 0.700532,
+      location: 0.786131,
+      scale: 0.807971,
       n: 35
     },
     "independent::gdpPdf": {
       transform: "logit",
-      location: -0.430529,
-      scale: 0.280756,
+      location: -0.438913,
+      scale: 0.269093,
       n: 31
     },
     "independent::frontierPhysics": {
@@ -71,14 +71,14 @@ export const meridianCalibration: Calibration = {
     },
     "independent::arenaText": {
       transform: "identity",
-      location: 1464,
-      scale: 56.3388,
-      n: 15
+      location: 1448,
+      scale: 38.5476,
+      n: 13
     }
   },
   composite: {
-    mean: -0.118842,
-    sd: 0.864752
+    mean: -0.081597,
+    sd: 0.882281
   },
-  noise: 0.60229
+  noise: 0.625464
 }

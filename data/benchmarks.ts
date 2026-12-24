@@ -57,7 +57,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -71,7 +71,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -85,8 +85,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -99,7 +99,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -114,7 +114,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
@@ -127,7 +127,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -142,7 +142,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
@@ -155,7 +155,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -169,7 +169,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -183,7 +183,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -197,7 +197,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -211,7 +211,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -225,7 +225,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -239,7 +239,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -253,7 +253,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -267,7 +267,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -281,7 +281,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -295,7 +295,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -309,7 +309,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -323,7 +323,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -337,7 +337,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -351,7 +351,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -365,7 +365,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -379,7 +379,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-minimax-m3-1-flash"
   },
   {
@@ -393,7 +393,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -407,7 +407,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -421,7 +421,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -435,7 +435,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -449,7 +449,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -463,8 +463,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
@@ -477,7 +477,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -491,7 +491,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -505,7 +505,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -519,7 +519,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -533,7 +533,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -547,8 +547,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -561,7 +561,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -575,7 +575,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -589,7 +589,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -603,8 +603,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -617,7 +617,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -632,7 +632,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
@@ -645,7 +645,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -660,7 +660,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
@@ -673,7 +673,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -687,7 +687,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -701,7 +701,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -715,7 +715,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -729,7 +729,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -743,7 +743,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -757,7 +757,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -771,7 +771,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -785,7 +785,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -799,7 +799,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -813,7 +813,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -827,7 +827,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -841,7 +841,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -855,7 +855,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -869,7 +869,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -883,7 +883,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -897,7 +897,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-minimax-m3-1-flash"
   },
   {
@@ -911,7 +911,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -925,7 +925,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -939,7 +939,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -953,7 +953,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -967,7 +967,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -981,8 +981,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
@@ -995,7 +995,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -1009,7 +1009,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -1023,7 +1023,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -1037,7 +1037,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -1051,7 +1051,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -1065,8 +1065,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -1079,7 +1079,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -1093,7 +1093,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -1107,7 +1107,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -1121,8 +1121,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -1135,7 +1135,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -1150,7 +1150,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
@@ -1163,7 +1163,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -1178,20 +1178,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
     "benchmarkId": "frontierPhysics",
     "label": "FrontierPhysics",
     "domain": "reasoning",
-    "rawScore": 26,
+    "rawScore": 27,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -1205,7 +1205,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -1219,7 +1219,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -1233,7 +1233,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -1247,7 +1247,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -1261,7 +1261,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -1275,7 +1275,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -1289,7 +1289,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -1303,7 +1303,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -1317,7 +1317,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -1331,7 +1331,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -1345,7 +1345,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -1359,7 +1359,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -1373,7 +1373,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -1387,7 +1387,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -1401,7 +1401,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -1415,7 +1415,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -1429,7 +1429,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -1443,7 +1443,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -1457,7 +1457,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -1471,7 +1471,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -1485,7 +1485,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -1499,8 +1499,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -1513,7 +1513,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "tools",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -1527,7 +1527,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -1541,7 +1541,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -1555,8 +1555,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -1569,7 +1569,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -1584,7 +1584,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
@@ -1597,7 +1597,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -1612,7 +1612,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
@@ -1625,7 +1625,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -1639,7 +1639,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -1653,7 +1653,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -1667,7 +1667,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -1681,7 +1681,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -1695,7 +1695,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -1709,7 +1709,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -1723,7 +1723,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -1737,7 +1737,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -1751,7 +1751,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -1765,7 +1765,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -1779,7 +1779,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -1793,7 +1793,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -1807,7 +1807,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -1821,7 +1821,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -1835,7 +1835,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -1849,7 +1849,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -1863,7 +1863,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -1877,8 +1877,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
@@ -1891,7 +1891,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -1905,7 +1905,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -1919,7 +1919,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -1933,7 +1933,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -1947,7 +1947,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -1961,8 +1961,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -1975,7 +1975,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -2017,7 +2017,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -2031,7 +2031,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -2045,8 +2045,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -2059,7 +2059,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -2074,7 +2074,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
@@ -2087,7 +2087,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -2102,7 +2102,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
@@ -2115,7 +2115,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -2129,7 +2129,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -2143,7 +2143,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -2157,7 +2157,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -2171,7 +2171,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -2185,7 +2185,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -2199,7 +2199,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -2213,7 +2213,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -2227,7 +2227,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -2241,7 +2241,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -2255,7 +2255,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -2269,7 +2269,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -2283,7 +2283,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -2297,7 +2297,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -2311,7 +2311,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -2325,7 +2325,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -2339,7 +2339,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-minimax-m3-1-flash"
   },
   {
@@ -2353,7 +2353,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -2367,7 +2367,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -2381,7 +2381,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -2395,7 +2395,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -2409,7 +2409,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -2423,8 +2423,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
@@ -2437,7 +2437,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -2451,7 +2451,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -2465,7 +2465,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -2479,7 +2479,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -2493,7 +2493,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -2507,7 +2507,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -2521,8 +2521,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -2535,7 +2535,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -2549,7 +2549,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -2563,7 +2563,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -2577,8 +2577,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -2591,7 +2591,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -2606,7 +2606,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
@@ -2619,7 +2619,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -2634,7 +2634,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
@@ -2647,7 +2647,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -2661,7 +2661,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -2675,7 +2675,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -2689,7 +2689,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -2703,7 +2703,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -2717,7 +2717,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -2731,7 +2731,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -2745,7 +2745,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -2759,7 +2759,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -2773,7 +2773,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -2787,7 +2787,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -2801,7 +2801,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -2815,7 +2815,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -2829,7 +2829,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -2843,7 +2843,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -2857,7 +2857,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -2871,7 +2871,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-minimax-m3-1-flash"
   },
   {
@@ -2885,7 +2885,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -2899,7 +2899,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -2913,7 +2913,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -2927,7 +2927,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -2941,7 +2941,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -2955,8 +2955,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
@@ -2969,7 +2969,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -2983,7 +2983,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -2997,7 +2997,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -3011,7 +3011,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -3025,7 +3025,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -3039,7 +3039,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -3053,8 +3053,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -3067,7 +3067,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -3551,13 +3551,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 49,
+    "rawScore": 50,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -3571,7 +3571,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -3579,27 +3579,27 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 61.6,
+    "rawScore": 62.1,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 33.3,
+    "rawScore": 34.3,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -3614,20 +3614,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 73.2,
+    "rawScore": 73.7,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -3642,7 +3642,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
@@ -3655,7 +3655,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -3669,7 +3669,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -3683,7 +3683,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -3691,13 +3691,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 66.2,
+    "rawScore": 66.7,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -3705,13 +3705,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 55.1,
+    "rawScore": 56.1,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -3725,7 +3725,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -3733,13 +3733,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 61.6,
+    "rawScore": 62.1,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -3753,7 +3753,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -3767,7 +3767,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -3781,7 +3781,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -3795,7 +3795,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -3809,7 +3809,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -3817,13 +3817,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 24.2,
+    "rawScore": 25.3,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -3831,13 +3831,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 68.2,
+    "rawScore": 69.2,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -3851,7 +3851,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -3859,13 +3859,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 35.4,
+    "rawScore": 35.9,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -3879,7 +3879,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-minimax-m3-1-flash"
   },
   {
@@ -3887,13 +3887,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 56.1,
+    "rawScore": 58.6,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -3907,7 +3907,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -3915,13 +3915,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 32.8,
+    "rawScore": 33.8,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -3935,7 +3935,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -3949,7 +3949,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -3963,8 +3963,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
@@ -3977,7 +3977,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -3991,7 +3991,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -4005,7 +4005,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -4019,7 +4019,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -4027,13 +4027,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 21.2,
+    "rawScore": 21.7,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -4041,13 +4041,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBench41",
     "label": "Terminal-Bench 4.1",
     "domain": "agentic",
-    "rawScore": 47.5,
+    "rawScore": 49.5,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -4061,8 +4061,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -4075,7 +4075,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   },
   {
@@ -4083,13 +4083,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 19.5,
+    "rawScore": 20.5,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-amazon-ergo"
   },
   {
@@ -4103,7 +4103,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-reflection-beam"
   },
   {
@@ -4111,14 +4111,14 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 73.3,
+    "rawScore": 74.8,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "claude-haiku-5-5",
@@ -4131,7 +4131,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-claude-fable-5-2"
   },
   {
@@ -4146,20 +4146,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5"
   },
   {
     "modelSlug": "claude-opus-5-6",
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 77.6,
+    "rawScore": 80,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -4174,20 +4174,20 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
     "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5"
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
   },
   {
     "modelSlug": "claude-sonnet-5-6",
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 70.5,
+    "rawScore": 71,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6"
   },
   {
@@ -4201,7 +4201,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -4215,7 +4215,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -4223,13 +4223,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 64.8,
+    "rawScore": 65.7,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-carbon"
   },
   {
@@ -4237,13 +4237,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 49.5,
+    "rawScore": 55.2,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-hydrogen"
   },
   {
@@ -4251,13 +4251,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 70,
+    "rawScore": 71.9,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/claude-fable-5-2-vs-gemini-4-neon"
   },
   {
@@ -4265,13 +4265,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 59,
+    "rawScore": 62.4,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
   },
   {
@@ -4285,7 +4285,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/glm-5-3-flash-vs-qwen3-8-2-4t-a95b"
   },
   {
@@ -4299,7 +4299,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-glm-5-4"
   },
   {
@@ -4307,13 +4307,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 57.6,
+    "rawScore": 58.1,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gemini-4-argon"
   },
   {
@@ -4327,7 +4327,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-2-sol"
   },
   {
@@ -4341,7 +4341,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol"
   },
   {
@@ -4349,13 +4349,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 11.4,
+    "rawScore": 13.3,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-grok-4-7"
   },
   {
@@ -4369,7 +4369,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-kimi-k3-1-pro"
   },
   {
@@ -4383,7 +4383,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -4397,7 +4397,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mimo-v2-6-pro-vs-mimo-v2-6-flash"
   },
   {
@@ -4411,7 +4411,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-minimax-m3-1-flash"
   },
   {
@@ -4419,13 +4419,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 43.3,
+    "rawScore": 46.2,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/minimax-m4-vs-glm-5-4"
   },
   {
@@ -4433,13 +4433,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 22.9,
+    "rawScore": 23.3,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -4447,13 +4447,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 18.1,
+    "rawScore": 19,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano"
   },
   {
@@ -4467,7 +4467,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -4475,13 +4475,13 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 27.1,
+    "rawScore": 29,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/muse-ember-1-1-vs-claude-haiku-5-5"
   },
   {
@@ -4495,21 +4495,21 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/muse-spark-open-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "muse-wonder",
     "benchmarkId": "terminalBenchScience",
     "label": "Terminal-Bench-Science 0.1",
     "domain": "agentic",
-    "rawScore": 25.7,
+    "rawScore": 28.6,
     "floorScore": 0,
     "ceilingScore": 100,
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-muse-wonder"
   },
   {
@@ -4523,7 +4523,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/mistral-large-4-vs-nemotron-3-5-super-vl"
   },
   {
@@ -4537,7 +4537,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-nvidia-nemotron-3-ultra-550b-a55b"
   },
   {
@@ -4551,7 +4551,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-qwen4-35b-a3b"
   },
   {
@@ -4565,7 +4565,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/releases/comparisons/qwen4-max-vs-claude-fable-5-2"
   },
   {
@@ -4579,8 +4579,8 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
-    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-5"
+    "evaluatedAt": "2026-12-24",
+    "sourceUrl": "https://artificialanalysis.ai/models/comparisons/tencent-hy4-vs-claude-opus-5-6"
   },
   {
     "modelSlug": "tencent-hy4-flash",
@@ -4593,7 +4593,7 @@ export const benchmarkObservations: BenchmarkObservation[] = [
     "toolMode": "none",
     "sourceTier": "tier1_independent",
     "evaluatorName": "Artificial Analysis",
-    "evaluatedAt": "2026-12-22",
+    "evaluatedAt": "2026-12-24",
     "sourceUrl": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-tencent-hy4-flash"
   }
 ]
