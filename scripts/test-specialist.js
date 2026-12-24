@@ -223,7 +223,7 @@ check("mcp-exposes-specialist-resources", EXPECTED.every(([, , boardPath]) => mc
 const leaderboard = read("data/leaderboard.ts")
 check(
   "leaderboard-methodology-current-suite",
-  leaderboard.includes("Intelligence Index v5.1") &&
+  leaderboard.includes("Intelligence Index v5.1.1") &&
     !leaderboard.includes("Intelligence Index v5.0.2") &&
     (leaderboard.match(/evaluatedAt: "2026-12-20"/g) || []).length === 3,
 )

@@ -32,7 +32,7 @@ export interface LeaderboardSectionMethodology {
 export const leaderboardMethodology: Record<string, LeaderboardSectionMethodology> = {
   reasoning: {
     basis:
-      "Highest scores on the Artificial Analysis Intelligence Index v5.1 among current models, run by the evaluator on the same tasks for every model. Scores on v5.1 are not comparable with v5.0.2 because the evaluator changed its test suite. Not a universal 'best model' title.",
+      "Highest scores on the Artificial Analysis Intelligence Index v5.1.1 among current models, run by the evaluator on the same tasks for every model. Scores on v5.1 are not comparable with v5.0.2 because the evaluator changed its test suite. Not a universal 'best model' title.",
     evaluatedAt: "2026-12-20",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'highest published score in this comparison'. Never 'best reasoning model'.",
@@ -46,7 +46,7 @@ export const leaderboardMethodology: Record<string, LeaderboardSectionMethodolog
   },
   value: {
     basis:
-      "Models on the cost frontier: no other current model scores higher on the independent Intelligence Index v5.1 for less cost per task. Cost counts the reasoning tokens a model spends.",
+      "Models on the cost frontier: no other current model scores higher on the independent Intelligence Index v5.1.1 for less cost per task. Cost counts the reasoning tokens a model spends.",
     evaluatedAt: "2026-12-20",
     sources: ["https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"],
     claimGuidance: "Say 'on the cost frontier'. Never 'best value model'.",
