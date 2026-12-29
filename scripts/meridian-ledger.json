@@ -25,7 +25,7 @@
     "claude-opus-5-6": {
       "score": 656,
       "tests": 9,
-      "inputs": "797a52caef00"
+      "inputs": "b8d02a27a27d"
     },
     "claude-sonnet-5-6": {
       "score": 618,
