@@ -10,12 +10,12 @@
     "beam-1": {
       "score": 318,
       "tests": 10,
-      "inputs": "eb520849612b"
+      "inputs": "d592bda084a0"
     },
     "claude-fable-5-2": {
       "score": 640,
       "tests": 9,
-      "inputs": "887e83e53154"
+      "inputs": "7f3b650d6f31"
     },
     "claude-haiku-5-5": {
       "score": 482,
@@ -25,12 +25,12 @@
     "claude-opus-5-6": {
       "score": 656,
       "tests": 9,
-      "inputs": "797a52caef00"
+      "inputs": "b8d02a27a27d"
     },
     "claude-sonnet-5-6": {
       "score": 618,
       "tests": 9,
-      "inputs": "4b94565eb3cd"
+      "inputs": "08ff99299831"
     },
     "deepseek-v4-pro-0813": {
       "score": 419,
@@ -43,14 +43,14 @@
       "inputs": "4c1c205b01b8"
     },
     "gemini-4-carbon": {
-      "score": 607,
+      "score": 606,
       "tests": 10,
-      "inputs": "082446c867b0"
+      "inputs": "9c02c84a8cd5"
     },
     "gemini-4-hydrogen": {
       "score": 576,
       "tests": 9,
-      "inputs": "4f441fb261e2"
+      "inputs": "a3abf1d97e3c"
     },
     "gemini-4-neon": {
       "score": 622,
@@ -60,7 +60,7 @@
     "gemini-helium": {
       "score": 600,
       "tests": 9,
-      "inputs": "809b328b883a"
+      "inputs": "68283e266702"
     },
     "glm-5-3-flash": {
       "score": 427,
@@ -75,7 +75,7 @@
     "gpt-6-1-terra": {
       "score": 545,
       "tests": 9,
-      "inputs": "4cc1fbe40194"
+      "inputs": "b32b1db3110d"
     },
     "gpt-6-2-sol": {
       "score": 588,
@@ -85,7 +85,7 @@
     "gpt-6-3-astra": {
       "score": 634,
       "tests": 9,
-      "inputs": "51ccbc0480ac"
+      "inputs": "dd2bc0ee9837"
     },
     "grok-4-7": {
       "score": 514,
@@ -95,7 +95,7 @@
     "kimi-k3-1-pro": {
       "score": 565,
       "tests": 10,
-      "inputs": "764c371f7a02"
+      "inputs": "e8b4d2daf91c"
     },
     "mimo-v2-6-flash": {
       "score": 436,
@@ -120,22 +120,22 @@
     "mistral-5-flash": {
       "score": 526,
       "tests": 9,
-      "inputs": "bc6d7cdc2dce"
+      "inputs": "7dd5cf40789c"
     },
     "mistral-5-nano": {
       "score": 507,
       "tests": 9,
-      "inputs": "551b398eff76"
+      "inputs": "d2673960aed7"
     },
     "mistral-large-4": {
       "score": 423,
       "tests": 10,
-      "inputs": "b30ba68ce5a0"
+      "inputs": "0ea2c2604263"
     },
     "muse-ember-1-1": {
       "score": 514,
       "tests": 9,
-      "inputs": "273e14ce7ce5"
+      "inputs": "af21352785d6"
     },
     "muse-spark-open": {
       "score": 382,
@@ -143,9 +143,9 @@
       "inputs": "1b705cda7165"
     },
     "muse-wonder": {
-      "score": 553,
+      "score": 552,
       "tests": 10,
-      "inputs": "352143509733"
+      "inputs": "dd487c561439"
     },
     "nemotron-3-5-super-vl": {
       "score": 266,
