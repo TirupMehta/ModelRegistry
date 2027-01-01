@@ -1982,8 +1982,8 @@ export const modelsData: ModelItem[] = [
     parameters: "Undisclosed",
     openWeights: false,
     license: "Google AI Studio / Vertex AI",
-    pricing: { input: 0.75, output: 3.75 },
-    highlight: "Released Sept 2, 2026; Gemini 3.8 Flash takes text, image, video, audio and PDF input with a 1,048,576-token input limit and 65,536 tokens of output, at an introductory $0.75/$3.75 per 1M tokens through Dec 31, 2026, rising to $1.50/$7.50 from Jan 1, 2027. Google reports 54.9% on HLE-Verified (lab-reported).",
+    pricing: { input: 1.5, output: 7.5 },
+    highlight: "Released Sept 2, 2026; Gemini 3.8 Flash takes text, image, video, audio and PDF input with a 1,048,576-token input limit and 65,536 tokens of output, at $1.50/$7.50 per 1M tokens since Jan 1, 2027, after the introductory $0.75/$3.75 rate ended Dec 31, 2026. Google reports 54.9% on HLE-Verified (lab-reported).",
     modalities: ["Text", "Vision", "Audio", "Video", "Code"],
     benchmarks: {},
     links: {
@@ -2072,11 +2072,10 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://aistudio.google.com/docs/pricing",
           publisher: "Google DeepMind",
-          title: "Gemini 3.8 Flash: $0.75 input / $3.75 output per 1M tokens through Dec 31, 2026, then $1.50 / $7.50",
-          accessedAt: "2026-11-19",
+          title: "Gemini 3.8 Flash pricing: $1.50 input / $7.50 output per 1M tokens from Jan 1, 2027 (introductory $0.75/$3.75 rate ended Dec 31, 2026)",
+          accessedAt: "2027-01-01",
           sourceType: "pricing",
           live: true,
-          promoEndsAt: "2026-12-31",
         },
       ],
       modalities: [
@@ -2120,9 +2119,16 @@ export const modelsData: ModelItem[] = [
         },
       ],
     },
-    lastVerifiedAt: "2026-11-19",
+    lastVerifiedAt: "2027-01-01",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2027-01-01",
+        summary: "Re-read Google pricing after the introductory window closed: the $0.75/$3.75 rate ended Dec 31, 2026, and the record now carries Google list pricing of $1.50/$7.50 per 1M tokens from Jan 1, 2027. The old rate is retained in data/price-history.ts.",
+        sources: [
+          "https://ai.google.dev/gemini-api/docs/pricing",
+        ],
+      },
       {
         date: "2026-11-19",
         summary: "Re-read against Google's model page, pricing page and launch post: parameters recorded as undisclosed instead of a placeholder, the unsourced MMLU-Pro, SWE-bench and GPQA figures removed, and the introductory-price end date noted.",
@@ -16228,7 +16234,7 @@ export const modelsData: ModelItem[] = [
     pricing: { input: 0.000028, output: 0 },
     pricingUnit: "per second",
     highlight:
-      "Released Dec 3, 2026; Microsoft's multilingual speech-recognition model covering 65 languages with speaker diarization, word-level timestamps and up to 10,000 keyword-bias terms, transcribing an hour of audio in under 6 seconds at $0.10 per hour of audio (a promotional rate through the end of 2026). Microsoft reports a 23% relative word-error-rate reduction over MAI Transcribe 2 and a FLEURS average WER of 4.5% across 64 languages; Artificial Analysis measures AA-WER 1.95%, second lowest, at a speed factor of 330.2.",
+      "Released Dec 3, 2026; Microsoft's multilingual speech-recognition model covering 65 languages with speaker diarization, word-level timestamps and up to 10,000 keyword-bias terms, transcribing an hour of audio in under 6 seconds at $0.10 per hour of audio. Microsoft reports a 23% relative word-error-rate reduction over MAI Transcribe 2 and a FLEURS average WER of 4.5% across 64 languages; Artificial Analysis measures AA-WER 1.95%, second lowest, at a speed factor of 330.2.",
     modalities: ["Audio", "Text"],
     benchmarks: {},
     links: {
@@ -16248,7 +16254,7 @@ export const modelsData: ModelItem[] = [
         url: "https://microsoft.ai/models/mai-transcribe-2-5/",
         publisher: "Microsoft AI",
         title: "MAI Transcribe 2.5 model page: 65 languages, diarization, $0.10 per hour of audio",
-        accessedAt: "2026-12-06",
+        accessedAt: "2027-01-01",
         sourceType: "model-card",
         live: true,
       },
@@ -16307,11 +16313,10 @@ export const modelsData: ModelItem[] = [
         {
           url: "https://microsoft.ai/models/mai-transcribe-2-5/",
           publisher: "Microsoft AI",
-          title: "MAI Transcribe 2.5 pricing: $0.10 per hour of audio, promo price through 2026-12-31",
-          accessedAt: "2026-12-06",
+          title: "MAI Transcribe 2.5 pricing: $0.10 per hour of audio (re-read Jan 1, 2027; no promotional end date now stated)",
+          accessedAt: "2027-01-01",
           sourceType: "pricing",
           live: true,
-          promoEndsAt: "2026-12-31",
         },
       ],
       modalities: [
@@ -16355,9 +16360,16 @@ export const modelsData: ModelItem[] = [
         },
       ],
     },
-    lastVerifiedAt: "2026-12-06",
+    lastVerifiedAt: "2027-01-01",
     verificationStatus: "verified",
     changeLog: [
+      {
+        date: "2027-01-01",
+        summary: "Re-read the MAI Transcribe 2.5 model page on Jan 1, 2027 after year-end: it still lists $0.10 per hour of audio and states no promotional end date, so the promotional marker is dropped and the rate is carried as the current price.",
+        sources: [
+          "https://microsoft.ai/models/mai-transcribe-2-5/",
+        ],
+      },
       {
         date: "2026-12-06",
         summary: "Initial registry entry: release date, 60-minute audio limit, 65-language coverage, diarization and timestamp output, $0.10/hour promotional pricing and Microsoft AI API availability read from Microsoft's announcement and model page; independent speech-to-text results read from Artificial Analysis. MAI Code 2 keeps the flagship label but loses the latest-checkpoint label to this newer release.",

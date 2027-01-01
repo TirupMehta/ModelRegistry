@@ -74,6 +74,45 @@ jobs:
             echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # A promotional window closing is a scheduled re-read of a pricing
+      # record, not a defect in the independent values just read. On
+      # 2027-01-01 two windows closed at year-end, the full suite's hard
+      # expiry failure discarded 57 correctly re-read values, and no pull
+      # request was opened at all. So the expiry check runs in warn mode
+      # here: structural price-window problems still fail this run, expired
+      # windows are reported below as their own issue, and pnpm test on main
+      # and on human pull requests keeps the hard failure, so a stale rate
+      # still cannot merge silently.
+      - name: Flag expired promotional windows without blocking the refresh
+        id: promos
+        if: steps.refresh.outcome == 'success'
+        run: |
+          set +e
+          node scripts/test-price-windows.js --warn-expired | tee "$RUNNER_TEMP/promos.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          expired=$(grep '^EXPIRED_PROMOS:' "$RUNNER_TEMP/promos.log" | sed 's/^EXPIRED_PROMOS: //' || true)
+          echo "expired=$expired" >> "$GITHUB_OUTPUT"
+          if [ -n "$expired" ]; then
+            echo "::warning::Promotional price window(s) closed and not yet re-read: $expired. The independent refresh continues; the re-read is tracked by the next step."
+          fi
+          exit "$status"
+
+      - name: File the expired-window re-read task
+        if: steps.promos.outputs.expired != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROMOS_EXPIRED: ${{ steps.promos.outputs.expired }}
+        run: |
+          title="Promotional price window closed — re-read needed"
+          body=$(printf 'A promotional rate whose end date is on record has closed without the record being re-read since. Re-read the pricing page, update the price, and move the old rate into data/price-history.ts. This does not block the independent-results refresh, which tracks it separately here.\n\nExpired:\n%s\n\nFirst flagged by: %s/%s/actions/runs/%s\n' "$PROMOS_EXPIRED" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          number=$(gh issue list --state open --search "in:title Promotional price window closed" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
+
       # The snapshot manifest hashes data/independent-benchmarks.ts and
       # data/revision.ts, and test-snapshot refuses a stale or unsigned
       # snapshot, so a refresh that does not re-sign cannot pass the suite.
@@ -88,6 +127,10 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           REGISTRY_SIGNING_PRIVATE_KEY: ${{ secrets.REGISTRY_SIGNING_PRIVATE_KEY }}
+          # Expired promo windows warn here (and are filed as their own issue
+          # above) instead of discarding a good independent refresh. Every
+          # other check in the suite still fails this step.
+          PRICE_WINDOWS_WARN_EXPIRED: "1"
         run: |
           if [ -z "$(printf '%s' "$REGISTRY_SIGNING_PRIVATE_KEY" | tr -d '[:space:]')" ]; then
             echo "::error::REGISTRY_SIGNING_PRIVATE_KEY is not set. The refresh changes two files the snapshot manifest hashes, so the manifest must be re-signed before test-snapshot will pass. Add the repository secret (the PEM signing key, or its base64) and re-run this workflow."
@@ -111,6 +154,7 @@ jobs:
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROMOS_EXPIRED: ${{ steps.promos.outputs.expired }}
         run: |
           branch="refresh/independent-$(date -u +%Y%m%d)"
           git config user.name "github-actions[bot]"
@@ -136,6 +180,10 @@ jobs:
             echo
             echo "\`public/verify/manifest.json\` and \`.sig\` are regenerated and re-signed: the manifest hashes the two files this refresh touches, so it cannot be left behind. The suite passed in the workflow run that opened this pull request."
             echo
+            if [ -n "$PROMOS_EXPIRED" ]; then
+              echo "Promotional price windows that have closed and still need a pricing re-read (tracked separately, unrelated to this refresh): $PROMOS_EXPIRED"
+              echo
+            fi
             echo "arena.ai blocks automated reads, so the Text Arena Elo is not part of this and must be refreshed by hand."
           } > "$RUNNER_TEMP/pr-body.md"
 
