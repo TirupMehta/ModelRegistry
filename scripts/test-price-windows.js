@@ -22,7 +22,18 @@
  * Windows closing within 30 days are listed so the next move is scheduled
  * rather than discovered. Run with --today=YYYY-MM-DD to check another date.
  *
- * Usage: node scripts/test-price-windows.js [--today=2026-12-31]
+ * --warn-expired (or PRICE_WINDOWS_WARN_EXPIRED=1) downgrades rule 3 only:
+ * an expired window prints a warning and an EXPIRED_PROMOS: line instead of
+ * failing, while every structural check still fails. The scheduled
+ * independent-results refresh runs this way because a promotional window
+ * closing is a re-read task for the pricing record, not a defect in the
+ * independent values it just read: on 2027-01-01 two windows closed at
+ * year-end and the hard failure discarded 57 correctly re-read values and
+ * opened no pull request at all. pnpm test (main and human pull requests)
+ * keeps the hard failure, so a stale rate still cannot merge silently; the
+ * refresh workflow turns the warning into its own tracked issue.
+ *
+ * Usage: node scripts/test-price-windows.js [--today=2026-12-31] [--warn-expired]
  */
 const fs = require("fs")
 const path = require("path")
@@ -42,6 +53,8 @@ function load(rel) {
 
 const todayFlag = process.argv.find((a) => a.startsWith("--today="))
 const today = todayFlag ? new Date(todayFlag.slice("--today=".length) + "T00:00:00Z") : new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z")
+const warnExpired = process.argv.includes("--warn-expired") || process.env.PRICE_WINDOWS_WARN_EXPIRED === "1"
+const expiredPrices = []
 
 let failures = 0
 let checks = 0
@@ -111,11 +124,18 @@ for (const m of modelsData) {
 
     const closed = daysBetween(declared, today.toISOString().slice(0, 10)) > 0
     if (closed) {
-      check(
-        `${m.id} was re-read after the promotional rate ended`,
-        isDate(m.lastVerifiedAt) && m.lastVerifiedAt > declared,
-        `window closed ${declared}, lastVerifiedAt ${m.lastVerifiedAt}; re-read the page, update pricing and move the old rate into data/price-history.ts`,
-      )
+      const reread = isDate(m.lastVerifiedAt) && m.lastVerifiedAt > declared
+      if (!reread && warnExpired) {
+        checks++
+        expiredPrices.push(`${m.id} (window closed ${declared}, lastVerifiedAt ${m.lastVerifiedAt})`)
+        console.log(`  ⚠ ${m.id} promotional window closed ${declared} and was not re-read (lastVerifiedAt ${m.lastVerifiedAt}) - warning only, re-read tracked separately`)
+      } else {
+        check(
+          `${m.id} was re-read after the promotional rate ended`,
+          reread,
+          `window closed ${declared}, lastVerifiedAt ${m.lastVerifiedAt}; re-read the page, update pricing and move the old rate into data/price-history.ts`,
+        )
+      }
     } else {
       const due = daysBetween(today.toISOString().slice(0, 10), declared)
       if (due <= DUE_SOON_DAYS) upcoming.push(`${m.id} - ${declared} (${due} day${due === 1 ? "" : "s"})`)
@@ -229,8 +249,16 @@ if (upcoming.length) {
   for (const line of upcoming) console.log(`    - ${line}`)
 }
 
+if (expiredPrices.length) {
+  console.log(`EXPIRED_PROMOS: ${expiredPrices.join("; ")}`)
+}
+
 if (failures) {
   console.error(`\n❌ test-price-windows failed with ${failures} problem(s) in ${checks} checks.`)
   process.exit(1)
 }
-console.log(`\n✔ Price windows hold: ${checks} checks, no promotional rate outlived its citation.`)
+console.log(
+  expiredPrices.length
+    ? `\n✔ Price windows hold: ${checks} checks, ${expiredPrices.length} expired window(s) warned above for a separate re-read.`
+    : `\n✔ Price windows hold: ${checks} checks, no promotional rate outlived its citation.`,
+)
