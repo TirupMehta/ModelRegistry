@@ -84,4 +84,16 @@ export const recordedPriceHistory: Record<string, RecordedPrice[]> = {
       note: "Introductory rate through 2026-11-30; Google's list rate is $4/$20 per 1M tokens from 2026-12-01.",
     },
   ],
+  "gemini-3-8-flash": [
+    {
+      observedAt: "2026-11-19",
+      effectiveDate: null,
+      input: 0.75,
+      output: 3.75,
+      currency: "USD",
+      unit: "per_1m_tokens",
+      sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
+      note: "Introductory rate ended 2026-12-31; Google lists $1.50/$7.50 per 1M tokens from 2027-01-01.",
+    },
+  ],
 }
